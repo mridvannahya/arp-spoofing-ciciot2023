@@ -417,6 +417,18 @@ p(r"\FloatBarrier")
 # ----------------------------------------------------------- SECTION III
 p(r"\section{Method}\label{sec:method}")
 
+iiiintro = r"""This section documents the complete experimental protocol
+summarized in Fig.~\ref{fig:f1}: dataset preparation and partitioning
+(Section~\ref{sec:method}A--C), feature engineering and the train/validation/test
+split (Section~\ref{sec:method}D--E), the six compared model families and their
+equal-budget hyperparameter search (Section~\ref{sec:method}F), the evaluation
+protocol and final-configuration decision rule (Section~\ref{sec:method}G), and
+the explainability methods used to interpret the winning model
+(Section~\ref{sec:method}H)."""
+
+p(cp(iiiintro))
+p()
+
 p(r"""\begin{figure*}[!t]
 \centering
 \begin{tikzpicture}[

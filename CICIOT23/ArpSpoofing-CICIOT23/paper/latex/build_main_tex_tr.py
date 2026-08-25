@@ -480,6 +480,18 @@ p(r"\FloatBarrier")
 # ----------------------------------------------------------- BÖLÜM III
 p(r"\section{Yöntem}\label{sec:method}")
 
+iiiintro = r"""Bu bölüm, Şekil~\ref{fig:f1}'de özetlenen tam deneysel protokolü
+belgeler: veri kümesi hazırlığı ve bölümlenmesi (Bölüm~\ref{sec:method}A--C),
+öznitelik mühendisliği ve eğitim/doğrulama/test bölmesi
+(Bölüm~\ref{sec:method}D--E), karşılaştırılan altı model ailesi ve bunların
+eşit-bütçeli hiperparametre araması (Bölüm~\ref{sec:method}F), değerlendirme
+protokolü ve nihai-konfigürasyon karar kuralı (Bölüm~\ref{sec:method}G), ve
+kazanan modeli yorumlamak için kullanılan açıklanabilirlik yöntemleri
+(Bölüm~\ref{sec:method}H)."""
+
+p(cp(iiiintro))
+p()
+
 p(r"""\begin{figure*}[!t]
 \centering
 \begin{tikzpicture}[
