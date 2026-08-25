@@ -1,4 +1,29 @@
-\documentclass[10pt,conference]{IEEEtran}
+# -*- coding: utf-8 -*-
+"""main_turkce.tex'i (Türkçe dil, mainturkce.pdf'in LaTeX kaynağı) derler.
+build_main_tex.py'nin (İngilizce özgün, v2/Faz-4 sonrası) BİREBİR AYNI
+yapısını izler -- aynı sayılar, aynı atıflar (bibliyografya orijinal
+dilinde bırakılır -- akademik gelenek), aynı tablo/şekil verisi; SADECE
+düz metin (özet, bölüm gövdeleri, tablo başlıkları, şekil altyazıları,
+TikZ etiketleri) Türkçeye çevrilmiştir. Rakam/ondalık biçimi kasıtlı
+olarak İngilizce kaynaktaki gibi (nokta-ondalık, virgül-binlik)
+BIRAKILMIŞTIR -- bu, binlerce sayı üzerinde yanlışlıkla değer bozma
+riskini tamamen ortadan kaldırmak için bilinçli bir çeviri kararıdır.
+Bu sürüm, v1 çevirisinin (author-centric İlgili Çalışmalar, eski
+sayılar) TAMAMEN yerine v2/Faz-4 içeriğinin (concept-centric İlgili
+Çalışmalar, dedup-before-split, arama-tohumu sağlamlığı, eğitim-tohumu
+varyansı, çapraz-model SHAP, EK B) çevirisidir.
+Çalıştır: python build_main_tex_tr.py  (main_turkce.tex'i doğrudan yazar)
+"""
+import sys, io, re, os
+from md2tex import convert_prose as cp
+OUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "main_turkce.tex")
+
+W = []
+def p(s=""):
+    W.append(s)
+
+# ---------------------------------------------------------------- PREAMBLE
+p(r"""\documentclass[10pt,conference]{IEEEtran}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -86,9 +111,29 @@ etiketleri/açıklamaları da (Şekil 1'in TikZ akış şeması hariç) özgün
 İngilizce görsellerdir; bu şekilleri yeniden üretmek bu çevirinin
 kapsamı dışındadır.}
 \vspace{4pt}
+""")
 
-\begin{abstract}
-ARP spoofing tespit edicileri için raporlanan
+# Şekil yardımcıları -- İngilizce sürümle birebir aynı.
+def fig_wide(label, fname, caption):
+    p(r"\begin{figure*}[!t]")
+    p(r"\centering")
+    p(r"\includegraphics[width=0.85\textwidth]{" + fname + "}")
+    p(r"\caption{" + caption + "}")
+    p(r"\label{" + label + "}")
+    p(r"\end{figure*}")
+    p()
+
+def fig_narrow(label, fname, caption):
+    p(r"\begin{figure}[!t]")
+    p(r"\centering")
+    p(r"\includegraphics[width=0.92\columnwidth]{" + fname + "}")
+    p(r"\caption{" + caption + "}")
+    p(r"\label{" + label + "}")
+    p(r"\end{figure}")
+    p()
+
+# ---------------------------------------------------------------- ÖZ
+abstract = r"""ARP spoofing tespit edicileri için raporlanan
 başarım literatür genelinde büyük ölçüde değişkenlik gösterir;
 genellikle bir skorun daha iyi bir modeli mi yoksa daha az
 denetlenmiş bir değerlendirmeyi mi yansıttığını yargılamaya yetecek
@@ -121,15 +166,21 @@ uydurulmuş modelden çok veriyi yansıttığının kanıtı. SHAP ve LIME, kaza
 modelin nihai konfigürasyonu için keskin biçimde ayrışır
 ($\tau \approx -0.01$); bu, LIME'ın kendi ölçülen yeniden-çalıştırma
 kararsızlığından kaynaklanır, açıklayıcılardan birinin modelle
-uyuşmazlığından değil.
-\end{abstract}
+uyuşmazlığından değil."""
 
-\begin{IEEEkeywords}
-ARP spoofing, CICIoT2023, model seçimi, hiperparametre adilliği, bootstrap güven aralığı, açıklayıcı yöntem uyuşmazlığı.
-\end{IEEEkeywords}
+p(r"\begin{abstract}")
+p(cp(abstract))
+p(r"\end{abstract}")
+p()
+p(r"\begin{IEEEkeywords}")
+p("ARP spoofing, CICIoT2023, model seçimi, hiperparametre adilliği, bootstrap güven aralığı, açıklayıcı yöntem uyuşmazlığı.")
+p(r"\end{IEEEkeywords}")
+p()
 
-\section{Giriş}
-Adres Çözümleme Protokolü (ARP) sahtekârlığı (ARP spoofing), bir
+# ------------------------------------------------------------- BÖLÜM I
+p(r"\section{Giriş}")
+
+intro1 = r"""Adres Çözümleme Protokolü (ARP) sahtekârlığı (ARP spoofing), bir
 istemcinin kendi MAC adresini başka bir istemcinin --- tipik olarak
 varsayılan ağ geçidinin --- IP adresiyle ilişkilendirmek için sahte ARP
 yanıtları ürettiği, bağlantı katmanında (link-layer) gerçekleşen bir
@@ -140,9 +191,9 @@ doğrulama eksikliği dışında hiçbir güvenlik açığı gerektirmez, hat
 hızında (line rate) çalışır ve çok daha geniş bir MITM saldırı
 sınıfının standart ilk adımıdır; bu nedenle ağ-akışı özniteliklerinden
 güvenilir biçimde tespit edilmesi, iyi çalışılmış ama hâlâ çözülmemiş
-bir makine öğrenmesi problemidir.
+bir makine öğrenmesi problemidir."""
 
-Bu problem için raporlanan sonuçları çalışmalar arasında karşılaştırmak
+intro2 = r"""Bu problem için raporlanan sonuçları çalışmalar arasında karşılaştırmak
 zordur. Bölüm~\ref{sec:related}, ARP spoofing tespiti ve özellikle
 CICIoT2023 üzerine en yakın önceki çalışmaları incelemekte ve açıkça
 erişilebilir metinden metodolojisi doğrulanabilen çalışmalar arasında,
@@ -150,16 +201,16 @@ hem karşılaştırılan her modelde eşit-bütçeli bir hiperparametre araması
 hem de test bölümü üzerinde bootstrap tabanlı bir belirsizlik aralığı
 raporlayan, ve birden fazla bağımsız açıklanabilirlik yöntemini
 karşılaştıran hiçbir çalışma bulunmadığını tespit etmektedir.
-(Bölüm~\ref{sec:related}-E, bu iddianın kapsamı dışında kalan --- yani
+(Bölüm~\ref{sec:related}E, bu iddianın kapsamı dışında kalan --- yani
 ARP-spoofing-CICIoT2023 ortamı dışındaki --- genel saldırı tespitine
 birden fazla açıklanabilirlik yöntemi uygulayan çalışmaları ayrıca
 incelemektedir.) Bu literatürdeki daha yüksek raporlanan skorlar, bu
 nedenle daha iyi bir sınıflandırıcıdan çok denetlenmesi daha güç bir
 değerlendirmeyi yansıtıyor olabilir; ``en iyi model'' iddiası, o iddiaya
 ulaşırken neyin denetlendiği ve neyin denetlenmediği bilinmeden
-çürütülebilir (falsifiable) değildir.
+çürütülebilir (falsifiable) değildir."""
 
-Bu çalışmanın katkısı yeni bir model veya yeni bir öznitelik değildir.
+intro3 = r"""Bu çalışmanın katkısı yeni bir model veya yeni bir öznitelik değildir.
 Bir protokoldür: her ön işleme kararı, belirtilmiş bir alternatife ve
 önceden ilan edilmiş bir kabul ölçütüne karşı gerekçelendirilir; dört
 ağaç-topluluğu model ailesi, model başına elle seçilmiş tek bir
@@ -174,9 +225,9 @@ varsayılmak yerine ölçülür. Bu protokolün desteklediği tek cümlelik tez
 hangi modelin en iyi olduğunu iddia etmek değil, savunulabilir bir
 cevaba götüren her kararı gerekçelendirmek, ölçmek ve açıklamaktır ---
 kanıt gerektirdiğinde, istatistiksel olarak ayırt edilebilir bir farkın
-işlevsel olarak küçük olduğunu kabul etmek dahil.
+işlevsel olarak küçük olduğunu kabul etmek dahil."""
 
-Bu makalenin geri kalanı şu şekilde düzenlenmiştir. Bölüm~\ref{sec:related},
+intro4 = r"""Bu makalenin geri kalanı şu şekilde düzenlenmiştir. Bölüm~\ref{sec:related},
 bu çalışmayı ARP spoofing tespiti, özellikle CICIoT2023, adil model
 karşılaştırma metodolojisi ve ağ güvenliğinde açıklanabilir yapay zekâ
 üzerine en yakın önceki çalışmalara karşı konumlandırır ve ortaya çıkan
@@ -187,18 +238,24 @@ Bölüm~\ref{sec:results}, aynı sırayı izleyerek bulguları raporlar.
 Bölüm~\ref{sec:discussion}, kazanan mimarinin neden kazandığını tartışır,
 bulguları Bölüm~\ref{sec:related}'de incelenen literatüre karşı
 konumlandırır ve bu çalışmanın sınırlılıklarını belirtir.
-Bölüm~\ref{sec:conclusion} sonuçlandırır.
+Bölüm~\ref{sec:conclusion} sonuçlandırır."""
 
-\section{İlgili Çalışmalar}\label{sec:related}
-\textit{Bu bölüm, tek tek çalışmalar yerine temalar etrafında düzenlenmiştir
+for para in (intro1, intro2, intro3, intro4):
+    p(cp(para))
+    p()
+
+# ------------------------------------------------------------ BÖLÜM II
+p(r"\section{İlgili Çalışmalar}\label{sec:related}")
+p(r"""\textit{Bu bölüm, tek tek çalışmalar yerine temalar etrafında düzenlenmiştir
 (baskın model aileleri, veri kümesi/doğrulama uygulaması, dengesizlik
 işleme, açıklanabilirlik, verimlilik/dağıtım raporlaması ve
 tekrarlanabilirlik); her biri, ``X şunu yaptı, Y bunu yaptı'' türü
 kronolojik bir listeden çok, atıf gösterilen kanıtla neyin kurulduğu ve
-neyin kurulmadığıyla kapanır.}
+neyin kurulmadığıyla kapanır.}""")
+p()
+p(r"\subsection{Problem ve Teknik Bağlam}")
 
-\subsection{Problem ve Teknik Bağlam}
-Adres Çözümleme Protokolü (ARP) sahtekârlığı, yerel ve IoT ağlarında çok
+iia1 = r"""Adres Çözümleme Protokolü (ARP) sahtekârlığı, yerel ve IoT ağlarında çok
 daha geniş bir Ortadaki-Adam saldırı sınıfının düşük maliyetli,
 bağlantı-katmanı ön koşuludur; ARP'nin kimlik doğrulama eksikliği
 dışında hiçbir güvenlik açığı gerektirmediğinden, hem öğrenme-temelli
@@ -214,15 +271,19 @@ tarihli çalışma grubu CICIoT2023'ü~\cite{ref7} kullanır; bu, ARP-spoofing
 ve genel IoT saldırı tespiti için hızla fiili bir referans noktası hâline
 gelmiş, kamuya açık, 33-saldırılı, 105-cihazlı büyük bir IoT kıyaslama
 kümesidir~\cite{ref7,ref8,ref9,ref10,ref11,ref12}; bu çalışma ikinci gruba
-aittir.
+aittir."""
 
-\subsection{Baskın Model Aileleri ve Verimlilik/Dağıtım Boşluğu}
-Her iki çalışma grubu genelinde, ağaç-tabanlı topluluklar ve
+p(cp(iia1))
+p()
+
+p(r"\subsection{Baskın Model Aileleri ve Verimlilik/Dağıtım Boşluğu}")
+
+iib1 = r"""Her iki çalışma grubu genelinde, ağaç-tabanlı topluluklar ve
 gradyan-artırma yöntemleri baskın modelleme
 tercihidir~\cite{ref1,ref3,ref8,ref9,ref10,ref12}; derin mimariler
 (MLP, CNN, LSTM) ikincil, genellikle daha zayıf başarımlı bir
 karşılaştırma noktası olarak görünür~\cite{ref1,ref3,ref6} --- bu
-çalışmanın kendi altı-aileli karşılaştırmasının da (Bölüm~\ref{sec:results}-D)
+çalışmanın kendi altı-aileli karşılaştırmasının da (Bölüm~\ref{sec:results}D)
 yalnızca atıf göstermek yerine yeniden ürettiği bir örüntü. Ancak, bu
 literatürdeki raporlanan başarım tutarlı biçimde toplu bir doğruluk veya
 F1 skoru olarak ifade edilir; \textbf{Tablo~\ref{tab:related}'de incelenen
@@ -233,16 +294,20 @@ gecikmesi/verimini raporlamaz} ve hiçbiri sayıların hangi donanımda
 gereksinimine mi uyduğu --- bu nedenle, incelenen çalışmaların birçoğu
 açıkça IoT ve kenar-benzeri ortamları hedeflemesine
 rağmen~\cite{ref2,ref7,ref10,ref11}, bu literatür genelinde ele alınmadan
-kalmıştır.
+kalmıştır."""
 
-\subsection{Veri Kümeleri, Doğrulama Protokolü ve Sızıntı Boşluğu}
-Tablo~\ref{tab:related}'in Bölme/ÇD ve Sızıntı Kontrolü sütunları ikinci
+p(cp(iib1))
+p()
+
+p(r"\subsection{Veri Kümeleri, Doğrulama Protokolü ve Sızıntı Boşluğu}")
+
+iic1 = r"""Tablo~\ref{tab:related}'in Bölme/ÇD ve Sızıntı Kontrolü sütunları ikinci
 bir örüntüyü görünür kılar: çapraz doğrulama, en yakın on çalışmadan
 yalnızca ikisi tarafından raporlanır (\cite{ref8}, \cite{ref12}) ve
 yalnızca biri (\cite{ref10}) CICIoT2023'teki satır-düzeyi yinelemeyi
 açıkça niceler --- tam, 45-milyon-satırlık dosyanın \%53.34'ünün
 yinelenen satırlardan oluştuğunu bularak; bu çalışma bu rakamı
-kaynağına kadar izler ve Bölüm~\ref{sec:discussion}-B'de kendi,
+kaynağına kadar izler ve Bölüm~\ref{sec:discussion}B'de kendi,
 farklı kapsamlı ölçümüyle, niteliksiz bir karşılaştırılabilirlik
 varsaymak yerine uzlaştırır. Kapoor ve Narayanan~\cite{ref14}, makine
 öğrenmesi tabanlı bilimde tekrar eden sekiz alan-genel sızıntı örüntüsünü
@@ -251,36 +316,44 @@ yinelenenler'' --- kaldırılmamış yinelenen satırlardan kaynaklanan
 eğitim/test örtüşmesi bunun doğrudan bir örneğidir. Karşılaştırılan on
 çalışmadan hiçbiri, yinelemenin salt kozmetik bir veri-kalitesi
 notundan çok sızıntıya dönüştüğü tam nokta olan, eğitim/doğrulama/test'e
-bölünmeden \textit{önce} yinelenenleri kaldırdığını raporlamaz.
+bölünmeden \textit{önce} yinelenenleri kaldırdığını raporlamaz."""
 
-\subsection{Dengesizlik İşleme ve Değerlendirme Uygulaması}
-Sınıf-dengesizliği stratejisi hiç raporlandığında, müdahalesiz
+p(cp(iic1))
+p()
+
+p(r"\subsection{Dengesizlik İşleme ve Değerlendirme Uygulaması}")
+
+iid1 = r"""Sınıf-dengesizliği stratejisi hiç raporlandığında, müdahalesiz
 alternatife karşı kontrollü bir karşılaştırma olmadan uygulanır; Asry ve
 ark.~\cite{ref12} kısmi bir istisnadır, kendi ortamları için ``veri
 artırma gerekli değildir'' bulgusunu bağımsız olarak raporlar --- bu
 çalışmanın da farklı bir veri kümesi popülasyonu için, kontrollü üç
 yönlü bir karşılaştırma altında (müdahalesiz vs.\ sınıf ağırlıklandırması
-vs.\ SMOTE~\cite{ref15}; Bölüm~\ref{sec:results}-C) bağımsız olarak
+vs.\ SMOTE~\cite{ref15}; Bölüm~\ref{sec:results}C) bağımsız olarak
 ulaştığı bir sonuç. Değerlendirme tarafında, Dem\v{s}ar~\cite{ref13},
 Wilcoxon/Friedman sıra testlerini sınıflandırıcıları \textit{birden
 fazla} kıyaslama veri kümesi genelinde karşılaştırmanın standart aracı
 olarak kurmuştur --- CICIoT2023 literatürü ve bu çalışma boyunca
 kullanılan tek-büyük-test-bölümü tasarımından farklı bir deneysel ortam
 --- burada bunun yerine o ortama uygun eşleştirilmiş bir bootstrap güven
-aralığı~\cite{ref16} uygun araçtır (Bölüm~\ref{sec:method}-G). Davis ve
+aralığı~\cite{ref16} uygun araçtır (Bölüm~\ref{sec:method}G). Davis ve
 Goadrich~\cite{ref17} ve Saito ve Rehmsmeier~\cite{ref18}, sınıf
 dengesizliği altında kesinlik-duyarlılık eğrilerinin neden ROC
 eğrilerinden daha bilgilendirici olduğunu bağımsız olarak kurar --- burada
 PR-AUC'nin tercih edilen destekleyici ölçüt olarak raporlanmasının temeli
-olarak benimsenmiştir (Bölüm~\ref{sec:method}-G) --- \cite{ref18} ayrıca
+olarak benimsenmiştir (Bölüm~\ref{sec:method}G) --- \cite{ref18} ayrıca
 dengesiz veri üzerindeki çalışmaların çoğunluğunun yine de daha az
 bilgilendirici ROC ölçütüne varsayılan olarak yöneldiğini belgeler; bu
 örüntü, PR-AUC veya sınıf-başına duyarlılığın Tablo~\ref{tab:related}
-genelinde ne kadar tutarsız raporlandığında da görülebilir.
+genelinde ne kadar tutarsız raporlandığında da görülebilir."""
 
-\subsection{Açıklanabilirlik: Tek-Yöntemli Raporlama ve Kararlılık Boşluğu}
-SHAP~\cite{ref21} ve LIME~\cite{ref22}, bu çalışmada karşılaştırılan iki
-açıklanabilirlik yöntemidir (matematiksel temeller Bölüm~\ref{sec:method}-H'de).
+p(cp(iid1))
+p()
+
+p(r"\subsection{Açıklanabilirlik: Tek-Yöntemli Raporlama ve Kararlılık Boşluğu}")
+
+iie1 = r"""SHAP~\cite{ref21} ve LIME~\cite{ref22}, bu çalışmada karşılaştırılan iki
+açıklanabilirlik yöntemidir (matematiksel temeller Bölüm~\ref{sec:method}H'de).
 En yakın on çalışmadan yalnızca \cite{ref8} ve \cite{ref12} herhangi bir
 sonradan-açıklama (post-hoc) raporlar ve ikisi de yalnızca SHAP kullanır;
 Alani ve ark.~\cite{ref2}, benzer biçimde, dedektörüne tek bir
@@ -294,31 +367,38 @@ tarafından özellikle LIME için tanıtılan türden nicel bir
 çalıştırmadan-çalıştırmaya kararlılık kontrolü raporlamaz, bu nedenle
 yayımlanmış metinlerinden kendi SHAP--LIME uyuşması veya uyuşmazlığının
 LIME'ın kendi kararsızlığıyla karıştırılıp karıştırılmadığı belirlenemez
---- bu çalışmanın tasarımının (Bölüm~\ref{sec:method}-H, \ref{sec:results}-G)
+--- bu çalışmanın tasarımının (Bölüm~\ref{sec:method}H, \ref{sec:results}G)
 çözmek üzere kurulduğu bir ayrım --- ve Mohale ve Obagbuwa'nın sistematik
 derlemesinin~\cite{ref26} nitel düzeyde bağımsız olarak doğruladığı bir
 ayrım: LIME'ın ``birden fazla veri kümesi veya daha büyük sistemler
 genelinde uygulandığında tutarsızlıklar'' eğilimini belgelenmiş bir
 sınırlılık olarak tanımlar, ancak bunu niceleyen veya ortaya çıkan
 uyuşmazlığı kontrollü bir örneklem altında bağımsız bir açıklayıcıya
-karşı karşılaştıran bir çalışmaya atıf yapmadan.
+karşı karşılaştıran bir çalışmaya atıf yapmadan."""
 
-\subsection{Tekrarlanabilirlik ve Bu Çalışmanın Konumlandırılması}
-En yakın on çalışmadan hiçbiri bir tohum manifestosu, bir bölme
+p(cp(iie1))
+p()
+
+p(r"\subsection{Tekrarlanabilirlik ve Bu Çalışmanın Konumlandırılması}")
+
+iif1 = r"""En yakın on çalışmadan hiçbiri bir tohum manifestosu, bir bölme
 belirtimi veya karşılaştırılan her modelde eşit-bütçeli bir
 hiperparametre araması yayımlamaz ve hiçbiri kendi hiperparametre
 aramasının sonucunun bağımsız arama tohumları genelinde kararlı olup
 olmadığını sınamaz. Cawley ve Talbot'un hakemli sonucu~\cite{ref20} ---
 bir model-seçim ölçütündeki yüksek \textit{varyansın} tek başına seçimde
 aşırı uyuma yol açmaya yeterli olduğu --- bu çalışmanın kendi
-eşit-bütçeli aramasındaki (Bölüm~\ref{sec:results}-D, \ref{sec:discussion}-A)
+eşit-bütçeli aramasındaki (Bölüm~\ref{sec:results}D, \ref{sec:discussion}A)
 planlanmamış bir bulguyu temellendirir: adillik-denetimli eşit bir
 \textit{bütçe} bir yanlılık kaynağını kontrol eder, ancak bu riski tek
 başına ortadan kaldırmaz; bu çalışmanın protokolünün, bu doğrudan
 kontrol olarak aynı aramanın ikinci, bağımsız-tohumlu bir tekrarını
-(Bölüm~\ref{sec:method}-F) eklemesinin tam olarak nedeni budur.
+(Bölüm~\ref{sec:method}F) eklemesinin tam olarak nedeni budur."""
 
-\textbf{Tablo~\ref{tab:related}, bu çalışmayı yukarıda belirlenen en yakın
+p(cp(iif1))
+p()
+
+iif2 = r"""\textbf{Tablo~\ref{tab:related}, bu çalışmayı yukarıda belirlenen en yakın
 on çalışmaya karşı konumlandırır} (tüm kaynakça genelinde daha geniş,
 $\sim$30-kaynaklı bir derleme yukarıdaki örüntü iddialarını
 temellendirmiştir; Tablo~\ref{tab:related}'in kendisi yalnızca görev,
@@ -345,9 +425,12 @@ uyuşmasını tek bir açıklanmış protokol altında birlikte değerlendiren b
 CICIoT2023 veya ARP-spoofing çalışması belirleyemedik; bu çalışmanın
 hedeflediği bileşim tam olarak budur (kendi-değerlendirmeli bir Boşluk
 Doğrulama Skoru, bu iddiaya nasıl ulaşıldığı konusunda saydamlık için,
-değişiklik günlüğüyle birlikte Ek~B'de raporlanmıştır).
+değişiklik günlüğüyle birlikte Ek~B'de raporlanmıştır)."""
 
-\begin{table*}[!t]
+p(cp(iif2))
+p()
+
+p(r"""\begin{table*}[!t]
 \centering
 \caption{En Yakın İlgili Çalışmalara Göre Konumlandırma}
 \label{tab:related}
@@ -387,13 +470,17 @@ benzer işaretli girdiler buna göre değerlendirilmeli ve burada yanlış bir
 kesinlikle sunulmak yerine açıkça belirtilmiştir. Model boyutu,
 gecikme/verim, donanım ve tekrarlanabilirlik sütunları, yer kısıtı
 nedeniyle bu yoğunlaştırılmış tablodan çıkarılmıştır; karşılaştırılan on
-çalışmadan hiçbiri bunları raporlamaz (Bölüm~\ref{sec:related}-B), bu
+çalışmadan hiçbiri bunları raporlamaz (Bölüm~\ref{sec:related}B), bu
 çalışmanın kendi değerleri Bölüm~\ref{sec:results}'te raporlanmıştır.}
 \end{table*}
+""")
 
-\FloatBarrier
-\section{Yöntem}\label{sec:method}
-\begin{figure*}[!t]
+p(r"\FloatBarrier")
+
+# ----------------------------------------------------------- BÖLÜM III
+p(r"\section{Yöntem}\label{sec:method}")
+
+p(r"""\begin{figure*}[!t]
 \centering
 \begin{tikzpicture}[
   x=1mm, y=1mm,
@@ -502,13 +589,16 @@ nedeniyle bu yoğunlaştırılmış tablodan çıkarılmıştır; karşılaştı
 \node[lbl] at (0, -107) {Açıklana-\\bilirlik};
 
 \end{tikzpicture}
-\caption{Yöntem akış şeması: veri temininden açıklanabilirliğe. Silindirler saklanan veri bölümlerini; kehribar paneller yalnızca doğrulama bölümü üzerinde alınan kararları; yeşil şerit, yalnızca her model ailesinin konfigürasyonu donduktan sonra girilen, test bölümünün tek ve nihai kullanımını gösterir; kesikli mavi ok test bölümünün açıldığı tek noktayı işaretler.}
+\caption{""" + cp("Yöntem akış şeması: veri temininden açıklanabilirliğe. Silindirler saklanan veri bölümlerini; kehribar paneller yalnızca doğrulama bölümü üzerinde alınan kararları; yeşil şerit, yalnızca her model ailesinin konfigürasyonu donduktan sonra girilen, test bölümünün tek ve nihai kullanımını gösterir; kesikli mavi ok test bölümünün açıldığı tek noktayı işaretler.") + r"""}
 \label{fig:f1}
 \end{figure*}
+""")
 
-\FloatBarrier
-\subsection{Veri Kümesi ve Hazırlığı}
-Bu çalışma, Şekil~\ref{fig:f1}'de özetlenen protokolü izler ve
+p(r"\FloatBarrier")
+
+p(r"\subsection{Veri Kümesi ve Hazırlığı}")
+
+iiia1 = r"""Bu çalışma, Şekil~\ref{fig:f1}'de özetlenen protokolü izler ve
 CICIoT2023~\cite{ref7}'ü kullanır; bu, kamuya açık CICIoT2023 CSV
 dosyalarının bir alt kümesinden burada bir araya getirilen, 33 saldırı
 türü ile zararsız trafik genelinde 45,019,243 akış-düzeyi kayıttan
@@ -526,17 +616,20 @@ etiket sütunuyla sınırlı daha kaba bir taramanın, aksi halde işlem
 hattına sessizce doldurulmuş NaN'lar olarak girecek eksik öznitelik
 değerli satırları kaçıracak olmasıdır. Alt küme daha sonra sabit
 bir rastgele tohum ile katmanlı bir 70/15/15 bölmeyle eğitim, doğrulama
-ve test bölümlerine ayrılmıştır. Eğitim bölümü, Bölüm~\ref{sec:method}-F'de
+ve test bölümlerine ayrılmıştır. Eğitim bölümü, Bölüm~\ref{sec:method}F'de
 açıklanan beş-katlamalı çapraz doğrulama için yeterli istatistiksel güç
 sağlayacak büyüklüktedir; doğrulama bölümü bu işlem hattındaki her
 ayarlanabilir kararı (ölçekleyici seçimi, sınıf-dengeleme seçimi, karar
 eşiği, hiperparametre araması) destekler; test bölümü, kazanan modelin
 hiperparametreleri, eşiği ve öznitelik kümesi dahil olmak üzere tüm
 modelleme hattı donduktan sonra değerlendirme için ayrılmıştır
-(Bölüm~\ref{sec:method}-G) ve tam olarak bir kez
-açılmaktadır.
+(Bölüm~\ref{sec:method}G) ve tam olarak bir kez
+açılmaktadır."""
 
-\textbf{Tekilleştirme bölmeden önce gelir.}
+p(cp(iiia1))
+p()
+
+iiia2 = r"""\textbf{Tekilleştirme bölmeden önce gelir.}
 Tekilleştirme bölmeden önce uygulanır, çünkü örtüşmeyi satırlar bölümlere atandıktan
 \textit{sonra} ölçen herhangi bir prosedür yalnızca sızıntıyı açığa
 çıkarabilir, önleyemez:
@@ -548,18 +641,22 @@ olan iki satır olarak kesin biçimde tanımlanır --- modelleme amaçları
 için aynı olayın tekrar gözlemlenmesi --- bu, özniteliklerin özdeş ama
 etiketin \textit{farklı} olduğu iki satırdan kasıtlı olarak ayrılır; bu,
 ayrı bir veri-kalitesi olgusudur (etiket belirsizliği,
-Bölüm~\ref{sec:results}-A'da nicelenir), veri kümesinin kendi indirgenemez
+Bölüm~\ref{sec:results}A'da nicelenir), veri kümesinin kendi indirgenemez
 sınıf-ayrışım tavanını yansıtır, yinelenen-satır yapaylığını değil, bu
 nedenle ölçülür ve raporlanır ama kaldırılmaz. Tekilleştirme, her satır
 için 39 öznitelik sütunu artı etiket üzerinde vektörleştirilmiş bir özet
 (hash) olarak uygulanır, ilk oluşumu tutar ve sonraki her tam eşleşmeyi
 düşürür. Yalnızca bu adımdan sonra, tekilleştirilmiş popülasyon, sabit
 bir rastgele tohumla katmanlı bir 70/15/15 bölmeyle eğitim, doğrulama ve
-test bölümlerine ayrılır (Bölüm~\ref{sec:results}-A her aşamadaki tam
-satır sayılarını raporlar).
+test bölümlerine ayrılır (Bölüm~\ref{sec:results}A her aşamadaki tam
+satır sayılarını raporlar)."""
 
-\subsection{Veri Kalitesi ve Sızıntı Kontrolleri}
-Tekilleştirme artık bölmeden önce geldiğinden (Bölüm~\ref{sec:method}-A),
+p(cp(iiia2))
+p()
+
+p(r"\subsection{Veri Kalitesi ve Sızıntı Kontrolleri}")
+
+iiib1 = r"""Tekilleştirme artık bölmeden önce geldiğinden (Bölüm~\ref{sec:method}A),
 herhangi iki bölüm arasındaki satır-düzeyi örtüşme yalnızca ölçülmüş
 olmaktan çok, kuruluş gereği \textbf{yapısal olarak imkânsızdır}: 39
 öznitelik değerinin ve etiketin tümünü paylaşan hiçbir iki satır
@@ -568,23 +665,27 @@ asla iki bölüme bölünemez. Bu iddia inanca dayanmaz --- bölmeden sonra,
 üç bölümün her birindeki her satır için 39 öznitelik sütununu artı
 etiketi özetleyerek ve üçü arasındaki ikili küme kesişimlerini
 (eğitim--doğrulama, eğitim--test, doğrulama--test) hesaplayarak doğrudan
-doğrulanır; Bölüm~\ref{sec:results}-A, işlem hattının devam etmeden önce
+doğrulanır; Bölüm~\ref{sec:results}A, işlem hattının devam etmeden önce
 sıfıra eşit olması gerektiğini ilan ettiği (sıfır olmayan bir sonuç,
 sessizce devam etmek yerine yürütmeyi durdurur) elde edilen kesişim
 boyutlarını raporlar. Aynı yalnızca-öznitelik özetleme prosedürü
 (etiket hariç) ayrı ayrı (i) tekilleştirilmiş popülasyonun her sınıfı
 içinde, etiketleri farklı olduğu için hayatta kalan zararsız-içi ile
 saldırı-içi yinelemeyi ayırt etmek için; (ii) iki sınıf arasında,
-Bölüm~\ref{sec:method}-A'da tanıtılan etiket-belirsizliği olgusunu
+Bölüm~\ref{sec:method}A'da tanıtılan etiket-belirsizliği olgusunu
 nicelemek için; ve (iii) tam, alt-kümelenmemiş ham dosya genelinde,
 üst-düzey saldırı kategorisine göre kırılımlı olarak, aynı veri kümesi
 üzerindeki önceki çalışmaya karşı~\cite{ref10} herhangi bir
 yineleme-oranı tutarsızlığının ölçüm yöntemindeki bir farktan çok
 saldırı-kategorisi bileşimindeki farklarla açıklanıp açıklanmadığını
-test etmek için uygulanmıştır.
+test etmek için uygulanmıştır."""
 
-\subsection{Keşifsel Analiz}
-39 özniteliğin her biri, marjinal dağılımı, sabit-değer oranı ve diğer
+p(cp(iiib1))
+p()
+
+p(r"\subsection{Keşifsel Analiz}")
+
+iiic1 = r"""39 özniteliğin her biri, marjinal dağılımı, sabit-değer oranı ve diğer
 her öznitelikle ikili Spearman korelasyonu açısından profillenmiştir.
 Bir özniteliğin iki sınıf arasındaki ayırt edici sinyali, üç bağımsız,
 birbirini tamamlayan istatistikle --- Cliff's delta, tek-öznitelik ROC-AUC
@@ -596,43 +697,42 @@ istatistik arasındaki uzlaşmanın kendisi, bir özniteliğin görünürdeki
 önemi için kabul ölçütü olmuştur. Aşağıdaki üç istatistiğin tümü yalnızca
 eğitim bölümü üzerinde hesaplanır (asla doğrulama veya test üzerinde
 değil), bu makaledeki her diğer keşifsel veya öznitelik-seçim kararıyla
-tutarlı biçimde.
+tutarlı biçimde."""
 
-\textbf{Cliff's delta}, sıra-tabanlı, dağılımdan-bağımsız bir etki
+iiic2 = r"""\textbf{Cliff's delta}, sıra-tabanlı, dağılımdan-bağımsız bir etki
 büyüklüğüdür, iki sınıftaki ($a$: zararsız, $b$: saldırı, boyutlar
 $n_a$, $n_b$) bir özniteliğin değerleri arasındaki Mann--Whitney $U$
 istatistiğinden hesaplanır:
-\begin{equation*}
-\hat{\delta} = \frac{2U}{n_a n_b} - 1 \in [-1, 1],\tag{i}
-\end{equation*}
+$$\hat{\delta} = \frac{2U}{n_a n_b} - 1 \in [-1, 1], \eqno{(i)}$$
 $|\hat\delta|$ geleneksel olarak ihmal edilebilir ($<0.147$), küçük
 ($<0.33$), orta ($<0.474$) veya büyük ($\geq 0.474$) olarak
 yorumlanır~\cite{ref31,ref32}. Ortalama veya medyanlardaki bir farktan
 farklı olarak, $\hat\delta$ kuyruklarla sınırlı bir dağılımsal kaymaya
 duyarlıdır; bu, yalnızca medyana dayalı bir karşılaştırmanın kaçırdığı
-sinyali neden geri kazandığını açıklar (Bölüm~\ref{sec:results}-G).
+sinyali neden geri kazandığını açıklar (Bölüm~\ref{sec:results}G).
 
 \textbf{Wasserstein-1 uzaklığı} (toprak-taşıma / earth mover's distance),
 iki tek-boyutlu ampirik dağılım $F_a, F_b$ arasında şudur:
-\begin{equation*}
-W_1(F_a, F_b) = \int_{-\infty}^{\infty} |F_a(x) - F_b(x)|\, dx,\tag{ii}
-\end{equation*}
-hata-örüntüsü analizinde (Bölüm~\ref{sec:results}-G), aynı dağılımsal
+$$W_1(F_a, F_b) = \int_{-\infty}^{\infty} |F_a(x) - F_b(x)|\, dx, \eqno{(ii)}$$
+hata-örüntüsü analizinde (Bölüm~\ref{sec:results}G), aynı dağılımsal
 kaymanın ikinci, farklı ölçekli bir etki-büyüklüğü ölçüsü olarak Cliff's
 delta ile birlikte kullanılır.
 
 \textbf{Karşılıklı bilgi} (mutual information), bir öznitelik $X$ ile
 ikili etiket $Y$ arasında,
-\begin{equation*}
-I(X;Y) = \sum_{y \in \{0,1\}} \int p(x,y) \log\frac{p(x,y)}{p(x)p(y)}\, dx,\tag{iii}
-\end{equation*}
+$$I(X;Y) = \sum_{y \in \{0,1\}} \int p(x,y) \log\frac{p(x,y)}{p(x)p(y)}\, dx, \eqno{(iii)}$$
 bir $k$-en-yakın-komşu entropi kestiricisiyle ($k=3$)~\cite{ref33}
 kestirilir; sürekli öznitelikleri kutulara ayırmayı gerektirmediği için
 seçilmiştir, bedeli yukarıda belirtilen neredeyse-sabit değişkenlerdeki
-kararsızlıktır.
+kararsızlıktır."""
 
-\subsection{Öznitelik Mühendisliği}
-Aday mühendislik öznitelikleri, ARP-spoofing davranışına dair alan
+for para in (iiic1, iiic2):
+    p(cp(para))
+    p()
+
+p(r"\subsection{Öznitelik Mühendisliği}")
+
+iiid1 = r"""Aday mühendislik öznitelikleri, ARP-spoofing davranışına dair alan
 hipotezlerinden (akış-boyutu varyasyon katsayısı, akış-başına bir
 taban çizgisine göre TTL sapması, ARP trafiğinin eşzamanlı DHCP
 etkinliğinden yalıtılması ve diğerleri) önerilmiş ve herhangi bir model
@@ -645,15 +745,19 @@ oranı. Bu ön-testi geçen adaylar, yalnızca tek-değişkenli ön-testin
 gücüne dayanarak kabul edilmek yerine, sabit-hiperparametreli bir
 LightGBM modeline marjinal katkıları açısından kontrollü bir ablasyonla
 (taban 39-özniteliklik kümeye tek tek ve topluca eklenerek, diğer tüm
-işlem hattı seçimleri sabit tutularak) değerlendirilmiştir.
+işlem hattı seçimleri sabit tutularak) değerlendirilmiştir."""
 
-\subsection{Bölme, Dengeleme ve Ölçekleme}
-İki ölçekleyici --- z-skor standartlaştırması, $z=(x-\mu)/\sigma$, ve
+p(cp(iiid1))
+p()
+
+p(r"\subsection{Bölme, Dengeleme ve Ölçekleme}")
+
+iiie1 = r"""İki ölçekleyici --- z-skor standartlaştırması, $z=(x-\mu)/\sigma$, ve
 gürbüz (robust) ölçekleme, $z=(x-\text{medyan})/\text{IQR}$ --- ölçeğe
 duyarlı bir model (lojistik regresyon) üzerinde karşılaştırılmış ve
 ayrıca, bir kontrol olarak ölçeğe duyarsız bir model (LightGBM)
 üzerindeki etkileri kontrol edilmiştir. Gürbüz ölçekleme, birkaç
-özniteliğin Bölüm~\ref{sec:method}-C'de belgelenen aşırı uç değerlerle
+özniteliğin Bölüm~\ref{sec:method}C'de belgelenen aşırı uç değerlerle
 ağır kuyruklu olması ve medyan/IQR çiftinin \%25'e varan bir kırılma
 noktasına (breakdown point) karşılık ortalama/standart-sapma çiftinin
 \%0 olması gerekçesiyle tercih edilmiştir. Üç sınıf-dengesizliği
@@ -668,44 +772,44 @@ karşılaştırılan model aileleri genelinde model başına ayarlanmak yerine
 tek tip olarak uygulanmıştır. Her modelin öngörülen olasılığına
 uygulanan ikili karar eşiği, model başına, doğrulama bölümünün
 kesinlik-duyarlılık eğrisinde F1'i en üst düzeye çıkaran değer olarak
-seçilmiştir --- asla test bölümü üzerinde değil.
+seçilmiştir --- asla test bölümü üzerinde değil."""
 
-\subsection{Karşılaştırılan Modeller ve Matematiksel Temelleri}
-Altı model ailesi özdeş bir ön işleme hattı altında karşılaştırılmıştır:
+p(cp(iiie1))
+p()
+
+p(r"\subsection{Karşılaştırılan Modeller ve Matematiksel Temelleri}")
+
+iiif1 = r"""Altı model ailesi özdeş bir ön işleme hattı altında karşılaştırılmıştır:
 lojistik regresyon, random forest, üç gradyan-artırma uygulaması
 (XGBoost, LightGBM, CatBoost) ve bir çok katmanlı algılayıcı (üç gizli
 katman, 64, 32 ve 16 birim). Kasıtlı olarak zayıf, doğrusal-sınır bir
 kontrol olarak dahil edilen lojistik regresyon dışında hepsi karar
 fonksiyonlarının toplamsal veya ortalamalı topluluklarıdır:
-\begin{equation*}
-P(y{=}1\mid x) = \sigma(w^\top x + b), \qquad \sigma(z)=\frac{1}{1+e^{-z}},\tag{1}
-\end{equation*}
+$$P(y{=}1\mid x) = \sigma(w^\top x + b), \qquad \sigma(z)=\frac{1}{1+e^{-z}}, \eqno{(1)}$$
 log-loss $L(y,p) = -[y\log p + (1-y)\log(1-p)]$'nin en aza indirilmesiyle
-uydurulur (fit edilir).
+uydurulur (fit edilir)."""
 
-\subsubsection{Gradyan Artırma (Gradient Boosting)}
-Üç artırma ailesinin tümü,
+p(cp(iiif1))
+p()
+
+p(r"\subsubsection{Gradyan Artırma (Gradient Boosting)}")
+
+iiif2 = r"""Üç artırma ailesinin tümü,
 her ardışık ağacı $h_m$, mevcut topluluğun tahminlerine göre kaybın
 negatif gradyanına uydurarak toplamsal bir model $F_M(x) = \sum_{m=1}^M
 \gamma_m h_m(x)$ kurar. XGBoost~\cite{ref27} tarafından ve, değişikliklerle,
 LightGBM~\cite{ref28} ve CatBoost~\cite{ref29} tarafından kullanılan
 ikinci-derece (Newton) formülasyonunda, adım $t$'deki kayıp, ikinci
 dereceye kadar Taylor açılımıyla yaklaşıklanır:
-\begin{equation*}
-\mathcal{L}^{(t)} \approx \sum_i \left[g_i f_t(x_i) + \tfrac12 h_i f_t(x_i)^2\right] + \Omega(f_t),\tag{2}
-\end{equation*}
+$$\mathcal{L}^{(t)} \approx \sum_i \left[g_i f_t(x_i) + \tfrac12 h_i f_t(x_i)^2\right] + \Omega(f_t), \eqno{(2)}$$
 burada $g_i,h_i$, mevcut tahminde kaybın birinci ve ikinci türevleridir
 ve $\Omega$, ağaç karmaşıklığı üzerinde açık bir düzenlileştirme
 (regularization) terimidir. Sabit bir ağaç yapısı için, $j$ yaprağının
 kaybı en aza indiren ağırlığı kapalı biçimde şudur:
-\begin{equation*}
-w_j^{*} = -\frac{G_j}{H_j+\lambda},\tag{3}
-\end{equation*}
+$$w_j^{*} = -\frac{G_j}{H_j+\lambda}, \eqno{(3)}$$
 ($G_j,H_j$: $j$ yaprağına yönlendirilen örneklerin toplam gradyan/Hessian
 değerleri) ve aday bir bölünmenin kazancı şudur:
-\begin{equation*}
-\text{Kazanç} = \tfrac12\!\left[\tfrac{G_L^2}{H_L+\lambda} + \tfrac{G_R^2}{H_R+\lambda} - \tfrac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right] - \gamma.\tag{4}
-\end{equation*}
+$$\text{Kazanç} = \tfrac12\!\left[\tfrac{G_L^2}{H_L+\lambda} + \tfrac{G_R^2}{H_R+\lambda} - \tfrac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right] - \gamma. \eqno{(4)}$$
 XGBoost, ağaçları derinlik-öncelikli büyütür ve bu kazancı, bu veri
 kümesinin ölçeğinde işlenebilirlik için her özniteliğin histogram-kutulu
 bir yaklaşıklaması üzerinden değerlendirir. LightGBM bunun yerine
@@ -727,23 +831,26 @@ gradyanı etkilemesinden doğan hedef-sızıntısı (target-leakage) yanlılığ
 ortadan kaldırmak için; ağaçları ayrıca simetrik (oblivious) olacak
 şekilde kısıtlanmıştır --- belirli bir derinlikteki her düğüm aynı
 bölünme kuralını uygular --- bu, temsil esnekliğini daha hızlı çıkarımla
-takas eder.
+takas eder."""
 
-\textbf{Random forest}~\cite{ref30}, her biri eğitim verisinin bir bootstrap
+iiif3 = r"""\textbf{Random forest}~\cite{ref30}, her biri eğitim verisinin bir bootstrap
 yeniden örneklemi üzerinde ve her bölünmede rastgele bir öznitelik alt
 kümesi dikkate alınarak uydurulan $B$ ağacın ortalamasını alır. Eşit
 varyanslı $\sigma^2$ ve ikili korelasyonu $\rho$ olan $B$ ağaç için,
 topluluğun ortalama tahmininin varyansı şudur:
-\begin{equation*}
-\text{Var}(\bar f) = \rho\sigma^2 + \frac{1-\rho}{B}\sigma^2\tag{5}
-\end{equation*}
+$$\text{Var}(\bar f) = \rho\sigma^2 + \frac{1-\rho}{B}\sigma^2 \eqno{(5)}$$
 : ortalamalama, $B$ büyüdükçe ikinci terimi sıfıra doğru sürükler,
 ancak tamamen ağaçlar-arası korelasyonla belirlenen birinci terim,
 ortalamalamanın tek başına kaldıramayacağı bir tabandır --- bölünme-başına
-öznitelik alt-örneklemesinin rolü tam olarak $\rho$'yu azaltmaktır.
+öznitelik alt-örneklemesinin rolü tam olarak $\rho$'yu azaltmaktır."""
 
-\subsubsection{Hiperparametre Araması}
-Dört ağaç-topluluğu ailesi için, 40
+for para in (iiif2, iiif3):
+    p(cp(para))
+    p()
+
+p(r"\subsubsection{Hiperparametre Araması}")
+
+iiif4 = r"""Dört ağaç-topluluğu ailesi için, 40
 bağımsız hiperparametre konfigürasyonundan oluşan sabit bir bütçe,
 ağaç-yapılı Parzen kestiricisiyle (Optuna'nın \texttt{TPESampler}'ı,
 \texttt{random\_state=42} ile tohumlanmış), özdeş bir üç-katlamalı çapraz
@@ -756,7 +863,7 @@ dahil edilmiştir; böylece nihai bir dezavantaj, adil biçimde aranmış bir
 konfigürasyona dayanır. Lojistik regresyon ve MLP maliyetten farklı bir
 nedenle bu aramanın parçası değildir: aramanın amacı, kazanan model için
 gerçekçi her \textit{adaya} kendi en iyi konfigürasyonu için eşit derecede
-adil bir şans vermektir ve Bölüm~\ref{sec:results}-D'nin
+adil bir şans vermektir ve Bölüm~\ref{sec:results}D'nin
 tek-konfigürasyonlu sonuçları, ikisinin de dört ağaç topluluğunun
 yeterince altında kaldığını (lojistik regresyon F1'de bir büyüklük
 mertebesi kadar, MLP daha küçük ama yine de belirleyici bir farkla)
@@ -774,7 +881,7 @@ kurulmuştur; sabit tutulan her parametre açıkça gerekçelendirilmiş ve
 dengelenemeyen tek mimari asimetri (LightGBM'in yaprak-sayısı
 parametresinin diğer ailelerin varsayılan büyüme stratejileri altında
 doğrudan bir karşılığı yoktur) gizlenmek yerine belirtilmiştir
-(Tablo~\ref{tab:hpsearch}, Bölüm~\ref{sec:results}-D). 40-deneme rakamının kendisi mutlak anlamda optimal ya da yeterli bir bütçe
+(Tablo~\ref{tab:hpsearch}, Bölüm~\ref{sec:results}D). 40-deneme rakamının kendisi mutlak anlamda optimal ya da yeterli bir bütçe
 olarak iddia edilmemektedir --- bu çalışmanın yaptığı iddia daha dardır:
 bütçe, dört ağaç-topluluğu ailesinin tümüne özdeş ve bağımsız biçimde
 uygulanmıştır, böylece hiçbir ailenin sıralaması diğerinden daha büyük bir
@@ -785,10 +892,14 @@ kestiricisi, arama uzayının daha yüksek başarımlı bölgelerine doğru
 sonraki denemeleri yönlendirmeye başlamadan önce, ilk
 \texttt{n\_startup\_trials}\,=\,10 denemesini bilgisiz rastgele
 örneklemeyle çeker; böylece bu çalışmanın 40-denemelik bütçesi altında,
-aile başına 40 denemenin 30'u rastgele değil model-güdümlüdür.
+aile başına 40 denemenin 30'u rastgele değil model-güdümlüdür."""
 
-\subsubsection{Arama-Tohumu Sağlamlığı}
-TPE gibi Bayesçi-tarzda bir arama,
+p(cp(iiif4))
+p()
+
+p(r"\subsubsection{Arama-Tohumu Sağlamlığı}")
+
+iiif4b = r"""TPE gibi Bayesçi-tarzda bir arama,
 kendisi rastgele (stochastic) bir prosedürdür: örnekleyicisinin kendi
 rastgele tohumu, arama uzayının hangi bölgesinin önce keşfedileceğini
 etkiler ve uzayın bir kısmını ziyaret edilmemiş bırakacak kadar sonlu
@@ -799,33 +910,36 @@ olmadığını sınamak için, tam 40-denemeli, üç-katlamalı arama, dört
 ağaç-topluluğu ailesinin tümü için, aynı eğitim bölümü ve aynı önceden
 hesaplanmış katlama ataması üzerinde, bağımsız bir örnekleyici tohumuyla
 (\texttt{tohum=43}, birincil \texttt{tohum=42}'ye karşı) ikinci kez
-yeniden çalıştırılmıştır; Bölüm~\ref{sec:results}-D, her ailenin
+yeniden çalıştırılmıştır; Bölüm~\ref{sec:results}D, her ailenin
 en-iyi-bulunan çapraz-doğrulama F1'ini her iki tohum altında yan yana
-raporlar.
+raporlar."""
 
-\subsection{Değerlendirme Protokolü ve Ölçütler}
-Kesinlik (precision), duyarlılık (recall) ve bunların harmonik
+p(cp(iiif4b))
+p()
+
+p(r"\subsection{Değerlendirme Protokolü ve Ölçütler}")
+
+iiig1 = r"""Kesinlik (precision), duyarlılık (recall) ve bunların harmonik
 ortalaması
 $F_1 = 2\cdot\text{Kesinlik}\cdot\text{Duyarlılık}/(\text{Kesinlik}+\text{Duyarlılık})$,
 doğruluk (accuracy) yerine birincil ölçüt olarak kullanılmıştır, çünkü
 doğruluk bu veri kümesindeki sınıf dengesizliği altında bilgilendirici
 değildir --- saldırı sınıfını hiç öngörmeyen bir sınıflandırıcı bile
 yapısı gereği yüksek bir doğruluk skoruna ulaşır, bu doğrudan
-Bölüm~\ref{sec:results}-A'da saf bir taban çizgisine karşı nicelenmiştir.
+Bölüm~\ref{sec:results}A'da saf bir taban çizgisine karşı nicelenmiştir.
 ROC-AUC ve kesinlik-duyarlılık AUC'si (PR-AUC), destekleyici ölçütler
 olarak yanında raporlanır --- seçim ölçütü olarak değil; bu çalışma
 boyunca seçim ölçütleri F1 ile birlikte eğitim süresi ve model boyutu
-ikincil ölçütleridir (Bölüm~\ref{sec:results}-E). PR-AUC, ROC-AUC'ye tercih
+ikincil ölçütleridir (Bölüm~\ref{sec:results}E). PR-AUC, ROC-AUC'ye tercih
 edilerek raporlanır, çünkü ROC-AUC'nin aksine paydasında dengesizlik
 altında bir sınıflandırıcının kesinlik başarısızlıklarını
-gizleyebilecek büyük-negatif-sınıf terimi yoktur~\cite{ref17,ref18}.
+gizleyebilecek büyük-negatif-sınıf terimi yoktur~\cite{ref17,ref18}."""
 
-\subsubsection{Nihai-Konfigürasyon Karar Kuralı}
-Her model ailesi için, test
+iiig1b = r"""Her model ailesi için, test
 bölümü üzerinde değerlendirilen tam olarak tek bir konfigürasyon nihai
-hâle gelir. Elle-seçilmiş altı-model karşılaştırmasında (Bölüm~\ref{sec:results}-D)
+hâle gelir. Elle-seçilmiş altı-model karşılaştırmasında (Bölüm~\ref{sec:results}D)
 öncü aday, elle-seçilmiş konfigürasyonu, kendi eşit-bütçeli
-arama-bulunmuş konfigürasyonuna (Bölüm~\ref{sec:method}-F) karşı, aşağıdaki
+arama-bulunmuş konfigürasyonuna (Bölüm~\ref{sec:method}F) karşı, aşağıdaki
 eşleştirilmiş bootstrap prosedürüyle, yalnızca \textit{doğrulama} bölümüne
 uygulanarak karşılaştırılır --- bu karşılaştırma için test bölümü
 açılmaz. Ortaya çıkan (arama-bulunmuş eksi elle-seçilmiş) F1 farkının
@@ -836,14 +950,14 @@ olmayan üç ağaç-topluluğu ailesi, bir doğrulama-bootstrap karşılaştırm
 olmadan, kendi eşit-bütçeli arama-bulunmuş konfigürasyonunu doğrudan
 benimser --- her ağaç topluluğunun yalnızca öncünün değil kendi adil
 biçimde aranmış konfigürasyonu altında değerlendirildiği önceki protokol
-sürümünün metodolojisiyle tutarlı biçimde. Eşit-bütçeli aramanın (Bölüm~\ref{sec:method}-F)
+sürümünün metodolojisiyle tutarlı biçimde. Eşit-bütçeli aramanın (Bölüm~\ref{sec:method}F)
 dışında tutulan lojistik regresyon ve MLP, sabit-konfigürasyonlu
 kontroller olarak elle-seçilmiş konfigürasyonlarını boyunca korur. Yalnızca
 her ailenin nihai konfigürasyonu bu prosedürle sabitlendikten sonra test
-bölümü --- tam olarak bir kez --- Bölüm~\ref{sec:results}-E'de raporlanan
-tek dondurulmuş-konfigürasyon değerlendirmesi için açılır.
+bölümü --- tam olarak bir kez --- Bölüm~\ref{sec:results}E'de raporlanan
+tek dondurulmuş-konfigürasyon değerlendirmesi için açılır."""
 
-İki tamamlayıcı belirsizlik-niceleme prosedürü kullanılır, her biri
+iiig2 = r"""İki tamamlayıcı belirsizlik-niceleme prosedürü kullanılır, her biri
 farklı bir soruyu yanıtlar. Eğitim bölümü üzerinde beş-katlamalı çapraz
 doğrulama (sınıf-katmanlı, karıştırılmış, \texttt{random\_state=42}),
 modelin farklı veri örnekleri üzerinde \textit{eğitilmesinden} kaynaklanan
@@ -871,12 +985,23 @@ dair daha geniş bir derlemenin de açıkça çizdiği bir ayrım; bir doğrulam
 bölümünün birçok seçim kararı genelinde yeniden kullanılmasının, hesaba
 katılmazsa nihai başarım tahminini kendi başına yanlılaştırabileceği
 yakından ilişkili riskle birlikte --- bu çalışmanın karar kuralının
-(Bölüm~\ref{sec:method}-G) ve tek-dokunuşlu test bölümünün
-(Bölüm~\ref{sec:method}-A) korunmak üzere tasarlandığı tam olarak bu
-kaygı~\cite{ref19}.
+(Bölüm~\ref{sec:method}G) ve tek-dokunuşlu test bölümünün
+(Bölüm~\ref{sec:method}A) korunmak üzere tasarlandığı tam olarak bu
+kaygı~\cite{ref19}."""
 
-\subsubsection{Eğitim-Tohumu Varyansı}
-Yukarıdaki iki prosedürden hiçbiri
+p(cp(iiig1))
+p()
+
+p(r"\subsubsection{Nihai-Konfigürasyon Karar Kuralı}")
+p(cp(iiig1b))
+p()
+
+p(cp(iiig2))
+p()
+
+p(r"\subsubsection{Eğitim-Tohumu Varyansı}")
+
+iiig2b = r"""Yukarıdaki iki prosedürden hiçbiri
 üçüncü bir belirsizlik kaynağını nicelemez: \textit{sabit} bir veri
 kümesi ve \textit{sabit} bir hiperparametre konfigürasyonu verildiğinde,
 bir ağaç topluluğunun kendi iç rastgeleliği (satırların bootstrap yeniden
@@ -889,7 +1014,7 @@ konfigürasyonu, veri bölmesi ve hiperparametreler sabit tutularak ve
 yalnızca modelin kendi rastgele tohumu değiştirilerek 20 kez daha
 yeniden eğitilir ve her seferinde aynı sabit karar eşiği altında test
 bölümü üzerinde değerlendirilir; ortaya çıkan test F1'inin ortalaması ve
-standart sapması (Bölüm~\ref{sec:results}-E), kazanan modeli en yakın
+standart sapması (Bölüm~\ref{sec:results}E), kazanan modeli en yakın
 rakibinden ayıran marjla karşılaştırılır, bu marjın olağan
 eğitim-tohumu gürültüsüne göre büyük olup olmadığını değerlendirmek için.
 Bu analiz, \textit{zaten dondurulmuş} bir konfigürasyonu yalnızca kendi
@@ -897,16 +1022,18 @@ varyansını ölçmek amacıyla yeniden değerlendirdiğinden --- yeni bir seçi
 kararı vermez ve konfigürasyonları karşılaştırmaz --- test bölümünü
 herhangi bir karara-ilişkin kullanıma yeniden açmaz ve yukarıda
 açıklanan tek dondurulmuş-konfigürasyon değerlendirmesinin yerine değil,
-ondan sonra çalıştırılır.
+ondan sonra çalıştırılır."""
 
-\subsection{Açıklanabilirlik Yöntemleri}
-Kazanan model, birbirinden matematiksel olarak bağımsız olmaları
+p(cp(iiig2b))
+p()
+
+p(r"\subsection{Açıklanabilirlik Yöntemleri}")
+
+iiih1 = r"""Kazanan model, birbirinden matematiksel olarak bağımsız olmaları
 nedeniyle seçilen iki yöntemle açıklanır; böylece aralarındaki uyuşma,
 ikisinden birinin yönteme özgü bir yapaylık olmadığına dair kanıttır.
 SHAP~\cite{ref21}, her özniteliğe $j$ bir Shapley değeri atar:
-\begin{equation*}
-\phi_j = \sum_{S \subseteq F\setminus\{j\}} \frac{|S|!\,(|F|-|S|-1)!}{|F|!}\left[f_x(S\cup\{j\}) - f_x(S)\right]\tag{6}
-\end{equation*}
+$$\phi_j = \sum_{S \subseteq F\setminus\{j\}} \frac{|S|!\,(|F|-|S|-1)!}{|F|!}\left[f_x(S\cup\{j\}) - f_x(S)\right] \eqno{(6)}$$
 --- kalan özniteliklerin her olası sıralaması genelinde ortalama marjinal
 katkısı --- yerel doğruluğu (açıklama modelin çıktısına tam olarak
 toplanır), eksikliği (bulunmayan bir öznitelik sıfır katkı alır) ve
@@ -915,9 +1042,7 @@ azalamaz) sağlayan tek tahsistir. Ağaç toplulukları için, TreeSHAP bu
 değerleri, ağaç yapısını doğrudan kullanarak, üstel yerine polinom
 zamanda tam olarak hesaplar. LIME~\cite{ref22} bunun yerine yerel bir
 vekil (surrogate) model uydurur:
-\begin{equation*}
-\xi(x) = \arg\min_{g \in G} \mathcal{L}(f,g,\pi_x) + \Omega(g),\tag{7}
-\end{equation*}
+$$\xi(x) = \arg\min_{g \in G} \mathcal{L}(f,g,\pi_x) + \Omega(g), \eqno{(7)}$$
 burada $g$, bir yakınlık çekirdeği $\pi_x$ ile ağırlıklandırılmış, $x$'in
 rastgele bozulmalarına (perturbations) uydurulmuş basit (doğrusal) bir
 modeldir ve $\Omega$, vekil karmaşıklığını cezalandırır. LIME'ın
@@ -935,32 +1060,41 @@ farka atfedilemez. LIME yalnızca örnek-başına (yerel) açıklamalar
 örneklenen örnekler genelinde örnek-başına vekil-model katsayılarının
 bir ortalamasıdır --- SHAP'ın tutarlılık aksiyomuna benzer bir toplama
 garantisi olmayan bir yaklaşıklama, ima edilmek yerine açıkça belirtilen
-bir sınırlılık.
+bir sınırlılık."""
 
-\subsubsection{Çapraz-Model Açıklanabilirlik}
-Yukarıdaki SHAP-karşı-LIME
+p(cp(iiih1))
+p()
+
+p(r"\subsubsection{Çapraz-Model Açıklanabilirlik}")
+
+iiih2 = r"""Yukarıdaki SHAP-karşı-LIME
 karşılaştırması modeli sabit tutar ve açıklayıcıyı değiştirir, bu nedenle
 ikisi arasındaki uyuşma yönteme-özgü bir yapaylığa karşı kanıttır ama
 \textit{modele}-özgü bir yapaylığa karşı değildir: bir öznitelik
 sıralaması yine de verideki altta yatan sinyalin bir özelliğinden çok,
 belirli kazanan modelin bir tuhaflığı olabilir. Bunu ele almak için,
 SHAP ayrıca, özdeş protokol ve özdeş katmanlı doğrulama örneklemi
-altında, ikinci-sırada model (Bölüm~\ref{sec:results}-E) için de
+altında, ikinci-sırada model (Bölüm~\ref{sec:results}E) için de
 hesaplanır --- farklı bir aileden, bağımsız olarak eğitilmiş ikinci bir
 model. İki modelin SHAP sıralamaları arasındaki uyuşma, bu makale
 boyunca sıra karşılaştırması için kullanılan aynı iki istatistikle,
 Kendall $\tau$ (tam 39-özniteliklik sıralama üzerinde) ve ilk-10 Jaccard
 örtüşmesiyle, ölçülür; böylece ``en önemli öznitelikler kararlıdır''
-bulgusu tek bir mimariye değil veriye atfedilebilir (Bölüm~\ref{sec:results}-G).
+bulgusu tek bir mimariye değil veriye atfedilebilir (Bölüm~\ref{sec:results}G)."""
 
-\section{Bulgular}\label{sec:results}
-\subsection{Veri Hazırlığı Bulguları}
-Ham dosya (kayıtlı bir sağlama toplamına karşı doğrulanmış 45,019,243
+p(cp(iiih2))
+p()
+
+# ------------------------------------------------------------ BÖLÜM IV
+p(r"\section{Bulgular}\label{sec:results}")
+p(r"\subsection{Veri Hazırlığı Bulguları}")
+
+iva1 = r"""Ham dosya (kayıtlı bir sağlama toplamına karşı doğrulanmış 45,019,243
 satır), ikili alt kümeye (zararsız ve MITM-ArpSpoofing trafiği;
 Şekil~\ref{fig:f1}) süzülmüştür; bu küme içinde 39 öznitelik sütunundan en
 az birinde eksik değeri olan 679 satır bulunmuştur; bunlar çıkarılmış ve
 1,345,764 satırlık bir tekilleştirme-öncesi ikili alt küme verilmiştir.
-Tekilleştirme (Bölüm~\ref{sec:method}-A), 29,412 tam-yinelenen satırı
+Tekilleştirme (Bölüm~\ref{sec:method}A), 29,412 tam-yinelenen satırı
 (\%2.19; bunların 25,407'si saldırı satırı, 4,005'i zararsız --- aşağıda
 belgelenen yinelemedeki keskin sınıf asimetrisiyle tutarlı) çıkarmış,
 1,316,352 satır bırakmıştır; bunlar daha sonra 70/15/15 oranında
@@ -974,11 +1108,11 @@ eğitim--test = 0 satır, doğrulama--test = 0 satır verir. Bölümler-arası
 bölme zaten-tekilleştirilmiş bir popülasyon üzerinde yapılmaktadır.
 Ayrı olarak, ve tasarım gereği kaldırılmadan, 1,060 satırın (tekilleştirilmiş
 popülasyonun \%0.08'i) 39 özniteliği karşı sınıfın bir satırıyla özdeştir
---- Bölüm~\ref{sec:method}-A'da açıklanan etiket-belirsizliği tavanı. Bu
+--- Bölüm~\ref{sec:method}A'da açıklanan etiket-belirsizliği tavanı. Bu
 rakam tekilleştirilmiş popülasyondaki kalan örnekleri sayar; tam
-yinelenenler zaten kaldırılmıştır.
+yinelenenler zaten kaldırılmıştır."""
 
-Tam, alt-kümelenmemiş ham dosyanın kategori-düzeyinde bir kırılımı ---
+iva2 = r"""Tam, alt-kümelenmemiş ham dosyanın kategori-düzeyinde bir kırılımı ---
 ham dosyanın kendisinin bir özelliği ve bu nedenle bu çalışmanın kendi
 bölme protokolünden etkilenmeyen --- \%65.18 yinelemeyi DDoS trafiğine ve
 \%48.71'i DoS trafiğine atfeder; bu iki taşkın-türü kategori tam dosyanın
@@ -994,7 +1128,7 @@ büyüklük mertebesindedir --- bu veri kümesinde yineleme oranının,
 ölçüm yöntemindeki herhangi bir tutarsızlıktan çok her saldırının
 altta yatan ağ davranışını (hacimsel bir taşkın, yapı gereği neredeyse
 özdeş paketleri tekrarlar; hedefli bir sahtekârlık öyle yapmaz) izlediğinin
-bir kanıtı (Bölüm~\ref{sec:discussion}-B). Bu ham-dosya, yalnızca-öznitelik
+bir kanıtı (Bölüm~\ref{sec:discussion}B). Bu ham-dosya, yalnızca-öznitelik
 rakamı (\%8.98), bu çalışmanın kendi öznitelik-\textit{ve}-etiket,
 bölme-öncesi tekilleştirme oranından (ikili alt kümede \%2.19, yukarıda)
 farklı bir niceliktir: ham-dosya rakamı herhangi bir alt küme
@@ -1002,18 +1136,19 @@ oluşturulmadan önce kategori başına hesaplanır ve yalnızca-öznitelik
 eşleşmelerini sayar (etiketi yok sayarak), \%2.19'luk rakam ise zaten
 filtrelenmiş ikili alt küme üzerinde tam öznitelik-\textit{ve}-etiket
 eşleşmelerini sayar --- ikisi de gerçek, doğru hesaplanmış istatistiklerdir,
-farklı soruları yanıtlarlar, bir tutarsızlık değil.
+farklı soruları yanıtlarlar, bir tutarsızlık değil."""
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=0.92\columnwidth]{fig02_class_distribution.pdf}
-\caption{Eğitim, doğrulama ve test bölümleri genelinde sınıf dağılımı (zararsız/saldırı).}
-\label{fig:f2}
-\end{figure}
+for para in (iva1, iva2):
+    p(cp(para))
+    p()
 
-\subsection{Öznitelik Mühendisliği Bulguları}
-\textit{Bu alt bölümdeki her skor, tekilleştirilmiş, bölünmüş protokolün
-(Bölüm~\ref{sec:method}-A) eğitim veya doğrulama bölümü üzerinde
+fig_narrow("fig:f2", "fig02_class_distribution.pdf",
+    cp("Eğitim, doğrulama ve test bölümleri genelinde sınıf dağılımı (zararsız/saldırı)."))
+
+p(r"\subsection{Öznitelik Mühendisliği Bulguları}")
+
+ivb1 = r"""\textit{Bu alt bölümdeki her skor, tekilleştirilmiş, bölünmüş protokolün
+(Bölüm~\ref{sec:method}A) eğitim veya doğrulama bölümü üzerinde
 ölçülmüştür.} Altı aday mühendislik özniteliğinden
 ikisi önceden ilan edilmiş taramayı geçmiştir (\texttt{ttl\_deviation}:
 Cliff's delta = 0.1810, MI = 0.0717, \texttt{Time\_To\_Live}'a karşı
@@ -1037,33 +1172,38 @@ olarak yargılanmıştır, bu nedenle iki öznitelik eklenmemiş ve tüm
 sonraki sonuçlar özgün 39-özniteliklik kümeyi kullanmıştır.
 Şekil~\ref{fig:f3}, bağlam için, aynı etki-büyüklüğü sıralamasına göre
 en ayırt edici \textit{özgün} özniteliklerin sınıf-bazlı dağılımlarını ve
-ikili korelasyon yapısını göstermektedir.
+ikili korelasyon yapısını göstermektedir."""
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.85\textwidth]{fig03a_feature_distributions.pdf}
-\vspace{4pt}
-\includegraphics[width=0.4\textwidth]{fig03b_correlation_heatmap.pdf}
-\caption{(a) Etiketle tek-değişkenli Spearman korelasyonuna göre en ayırt edici sekiz özniteliğin sınıf-bazlı dağılımı (1.--99. yüzdelik dilim aralığı); (b) aynı sıralamaya göre en iyi 15 özniteliğin Spearman korelasyon ısı haritası. Boş hücreler (\texttt{Telnet}, \texttt{SMTP}), neredeyse-sabit bir öznitelik için sıfır korelasyonu değil, tanımsız bir ikili korelasyonu gösterir.}
-\label{fig:f3}
-\end{figure*}
+p(cp(ivb1))
+p()
 
-\subsection{Ön İşleme Kararlarının Karşılaştırılması}
-\textit{Bu alt bölümdeki her skor doğrulama bölümü üzerinde ölçülmüştür;
+p(r"\begin{figure*}[!t]")
+p(r"\centering")
+p(r"\includegraphics[width=0.85\textwidth]{fig03a_feature_distributions.pdf}")
+p(r"\vspace{4pt}")
+p(r"\includegraphics[width=0.4\textwidth]{fig03b_correlation_heatmap.pdf}")
+p(r"\caption{" + cp("(a) Etiketle tek-değişkenli Spearman korelasyonuna göre en ayırt edici sekiz özniteliğin sınıf-bazlı dağılımı (1.--99. yüzdelik dilim aralığı); (b) aynı sıralamaya göre en iyi 15 özniteliğin Spearman korelasyon ısı haritası. Boş hücreler (\\texttt{Telnet}, \\texttt{SMTP}), neredeyse-sabit bir öznitelik için sıfır korelasyonu değil, tanımsız bir ikili korelasyonu gösterir.") + "}")
+p(r"\label{fig:f3}")
+p(r"\end{figure*}")
+p()
+
+p(r"\subsection{Ön İşleme Kararlarının Karşılaştırılması}")
+
+ivc1 = r"""\textit{Bu alt bölümdeki her skor doğrulama bölümü üzerinde ölçülmüştür;
 test bölümüne hiçbir ön işleme kararı için başvurulmamıştır.} Lojistik
 regresyonun F1'i ölçeklenmemişken 0.3279, standart ölçekleme altında
 0.4901 ve gürbüz ölçekleme altında 0.4907'dir --- üçü de scikit-learn'ün
 varsayılan hiperparametreleriyle ($C=1$) ve varsayılan 0.5 eşiğiyle
 ölçülmüştür, çünkü bu karşılaştırmanın amacı yalnızca ölçeklemenin
 etkisini yalıtmaktır; bu skorlar dolayısıyla bu makalenin başka
-yerlerindeki lojistik regresyon F1'iyle (örn., Bölüm~\ref{sec:results}-D),
+yerlerindeki lojistik regresyon F1'iyle (örn., Bölüm~\ref{sec:results}D),
 ayarlanmış elle-seçilmiş konfigürasyonu ve kendi F1-optimal eşiğini
 kullanan) karşılaştırılabilir değildir. LightGBM'in F1'i ölçekleyiciler
 arasında yalnızca 0.0001 değişmiştir (0.9136 ölçeklenmemiş vs.\ 0.9136
 gürbüz-ölçekli), ölçekten-bağımsız bir bölünme kuralının beklenen
 davranışı. Gürbüz ölçekleme tüm modeller için tutulmuştur. Yalnızca bu
 karşılaştırma için kullanılan sabit bir LightGBM konfigürasyonu altında
---- Bölüm~\ref{sec:results}-D'den itibaren raporlanan ayarlanmış
+--- Bölüm~\ref{sec:results}D'den itibaren raporlanan ayarlanmış
 konfigürasyon değil --- üç dengesizlik stratejisi F1 = 0.9136
 (müdahalesiz), 0.9009 (sınıf ağırlıklandırması --- yanlış-pozitif oranını
 üçten fazla katlayarak satın alınan 0.035'lik bir duyarlılık kazancı,
@@ -1074,18 +1214,22 @@ F1'i varsayılan 0.5'e göre marjinal olarak iyileştirmiştir (0.9141'e
 karşı 0.9136). Bu eşik ve konfigürasyon, bu alt bölümdeki
 ölçekleme/dengesizlik/eşik-metodolojisi karşılaştırmasına özgüdür; bu
 makaledeki her sonraki elle-seçilmiş-konfigürasyon sonucu
-(Bölüm~\ref{sec:results}-D'den itibaren) bunun yerine LightGBM'in kendi
+(Bölüm~\ref{sec:results}D'den itibaren) bunun yerine LightGBM'in kendi
 ayarlanmış elle-seçilmiş konfigürasyonunu ve kendi ayrı ayrı seçilmiş
 eşiğini kullanır; bu, farklı temel konfigürasyon hesaba katılmadan
 yukarıdaki 0.4638 değeriyle doğrudan karşılaştırılabilir değildir. Aynı
 doğrulama bölümü üzerinde değerlendirilen saf bir çoğunluk-sınıfı taban
 çizgisi, her saldırıyı kaçırırken (F1 = 0.0000) \%79.56 doğruluğa ulaşır;
 bu, yalnızca doğruluğun bu görev için uygun olmayan bir birincil ölçüt
-olduğunu doğrular.
+olduğunu doğrular."""
 
-\subsection{Model Karşılaştırması}
-\textit{Aksi belirtilmedikçe, bu alt bölümdeki her skor doğrulama bölümü
-üzerinde ölçülmüştür; test bölümüne Bölüm~\ref{sec:results}-E'ye kadar
+p(cp(ivc1))
+p()
+
+p(r"\subsection{Model Karşılaştırması}")
+
+ivd1 = r"""\textit{Aksi belirtilmedikçe, bu alt bölümdeki her skor doğrulama bölümü
+üzerinde ölçülmüştür; test bölümüne Bölüm~\ref{sec:results}E'ye kadar
 başvurulmaz.} Model başına tek bir elle-seçilmiş konfigürasyon altında,
 doğrulama bölümü üzerinde değerlendirildiğinde, altı aile şu sırayla
 sıralanmıştır: LightGBM (0.9157) $>$ XGBoost (0.9135) $>$ Random Forest
@@ -1095,18 +1239,11 @@ ayrı bir bölüm, burada yalnızca \textit{sıralamayı} kontrol etmek için
 kullanılır, yukarıdaki doğrulama skorlarını yeniden kestirmek için değil)
 aynı sıralamayı doğrulamıştır (LightGBM 0.9148 $\pm$ 0.0023, ağaç
 toplulukları arasında en düşük katlamadan-katlamaya varyans ---
-Şekil~\ref{fig:f4}).
+Şekil~\ref{fig:f4})."""
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.85\textwidth]{fig04_cv_boxplot.pdf}
-\caption{Beş-katlamalı çapraz doğrulama F1 dağılımı, altı model; her kutu, model başına 5 katlama değerini özetler.}
-\label{fig:f4}
-\end{figure*}
-
-Eşit-bütçeli bir hiperparametre araması (model başına 40 Optuna TPE
+ivd_hpo = r"""Eşit-bütçeli bir hiperparametre araması (model başına 40 Optuna TPE
 denemesi, özdeş üç-katlamalı çapraz doğrulama bölmeleri, örnekleyici
-tohumu 42; Bölüm~\ref{sec:method}-F), dört ağaç topluluğu arasında
+tohumu 42; Bölüm~\ref{sec:method}F), dört ağaç topluluğu arasında
 elle-seçilmiş sıralamayı doğrulamıştır: LightGBM önde (ÇD F1 = 0.9164,
 doğrulama F1 = 0.9180), ardından XGBoost (0.9160 / 0.9177), CatBoost
 (0.9137 / 0.9152) ve Random Forest (0.9058 / 0.9071) --- Tablo~\ref{tab:hpsearch}.
@@ -1126,13 +1263,22 @@ konfigürasyon-başına eğitim maliyetiyle ölçeklenmiştir (LightGBM'in 40
 deneme için toplam 736.9~sn'sine karşı Random Forest'ın 9,279.2~sn'si,
 Random Forest'ın kendi model-başına eğitim süresinin LightGBM'inkinin
 kabaca 19 katı olmasının doğrudan bir sonucu --- Tablo~\ref{tab:hpsearch}'ün
-Eğitim-süresi sütunu). Lojistik regresyon ve MLP, Bölüm~\ref{sec:method}-F'de
+Eğitim-süresi sütunu). Lojistik regresyon ve MLP, Bölüm~\ref{sec:method}F'de
 verilen nedenle bu aramanın parçası değildi (ikisi de arama yarışmacısı
 değil sabit-konfigürasyonlu kontrol olarak tutuldu); bu alt bölümün
 açılış paragrafındaki tek elle-seçilmiş-konfigürasyon skorları
-(sırasıyla 0.5279 ve 0.9001) değişmeden taşınmıştır.
+(sırasıyla 0.5279 ve 0.9001) değişmeden taşınmıştır."""
 
-\begin{table*}[!t]
+p(cp(ivd1))
+p()
+
+fig_wide("fig:f4", "fig04_cv_boxplot.pdf",
+    cp("Beş-katlamalı çapraz doğrulama F1 dağılımı, altı model; her kutu, model başına 5 katlama değerini özetler."))
+
+p(cp(ivd_hpo))
+p()
+
+p(r"""\begin{table*}[!t]
 \centering
 \caption{Eşit-Bütçeli Hiperparametre Araması (40 Deneme, 3-Katlamalı ÇD, Özdeş Katlamalar, Tohum=42)}
 \label{tab:hpsearch}
@@ -1148,23 +1294,23 @@ Random Forest & 8 / 3 & 0.9058 & 0.9071 & 0.0193 & 178.84~sn & 18.966~MB & 9,279
 \bottomrule
 \end{tabular}
 \end{table*}
+""")
 
-LightGBM'in yaprak-sayısı parametresinin (\texttt{num\_leaves}) diğer üç
+ivd4 = r"""LightGBM'in yaprak-sayısı parametresinin (\texttt{num\_leaves}) diğer üç
 ailenin varsayılan büyüme stratejileri altında doğrudan bir karşılığı
 yoktur ve dengelenemeyen tek mimari asimetridir arama-uzayı boyutunda
-(Bölüm~\ref{sec:method}-F); sabit tutulan her diğer parametre, model
+(Bölüm~\ref{sec:method}F); sabit tutulan her diğer parametre, model
 kapasitesi üzerinde hiçbir etkisi olmayan bir tekrarlanabilirlik veya
 hesaplama-işlenebilirlik ayarıdır (rastgele tohum, ağaç yöntemi,
-ayrıntı düzeyi).
+ayrıntı düzeyi)."""
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.85\textwidth]{fig_convergence.pdf}
-\caption{En-iyi-bulunan çapraz-doğrulama F1'i (eşit-bütçeli arama) deneme indeksinin bir fonksiyonu olarak, dört ağaç-topluluğu ailesinin tümü; her eğri, o ailenin kendi 40-denemelik dizisinin $\max_{k \le t}$'sidir.}
-\label{fig:fconv}
-\end{figure*}
+p(cp(ivd4))
+p()
 
-LightGBM'in en-iyi-bulunan çapraz-doğrulama F1'i, daha ilk denemede
+fig_wide("fig:fconv", "fig_convergence.pdf",
+    cp("En-iyi-bulunan çapraz-doğrulama F1'i (eşit-bütçeli arama) deneme indeksinin bir fonksiyonu olarak, dört ağaç-topluluğu ailesinin tümü; her eğri, o ailenin kendi 40-denemelik dizisinin $\\max_{k \\le t}$'sidir."))
+
+ivd5 = r"""LightGBM'in en-iyi-bulunan çapraz-doğrulama F1'i, daha ilk denemede
 (0.9159) kendi nihai en-iyisinin (0.9164) 0.001'i içindedir; XGBoost ve
 CatBoost, kendi nihai en-iyilerinin (sırasıyla 0.9160 ve 0.9137) aynı
 0.001 marjı içine girmeden önce belirgin biçimde daha uzun sürer ---
@@ -1176,12 +1322,17 @@ ilk-10-deneme aralığıyla tutarlıdır. Bu şekilden bir arama
 daha iyi bir konfigürasyon bulamayacağı --- ne yapılmakta ne de
 desteklenmektedir; Tablo~\ref{tab:hpsearch}'in İlk-10-aralık sütunu bu
 soruyu yanıtlamak üzere tasarlanmamıştır ve bu çalışma, bunu doğrudan
-sınamak için arama bütçesini genişletmemektedir.
+sınamak için arama bütçesini genişletmemektedir."""
 
-\FloatBarrier
-\subsection{Seçimin Doğrulanması}
-Bölüm~\ref{sec:method}-G'nin karar kuralı altında, LightGBM ---
-elle-seçilmiş altı-model karşılaştırmasındaki (Bölüm~\ref{sec:results}-D,
+p(cp(ivd5))
+p()
+
+p(r"\FloatBarrier")
+
+p(r"\subsection{Seçimin Doğrulanması}")
+
+ive1 = r"""Bölüm~\ref{sec:method}G'nin karar kuralı altında, LightGBM ---
+elle-seçilmiş altı-model karşılaştırmasındaki (Bölüm~\ref{sec:results}D,
 doğrulama F1 = 0.9157) öncü aday --- kendi eşit-bütçeli arama-bulunmuş
 konfigürasyonuna (doğrulama F1 = 0.9180) karşı, yalnızca-doğrulama bir
 eşleştirilmiş bootstrap (1.000 yeniden örneklem) ile karşılaştırılmıştır:
@@ -1191,21 +1342,13 @@ destekliyordu, bu nedenle LightGBM'in nihai konfigürasyonu olarak
 benimsenmiştir. XGBoost, CatBoost ve Random Forest --- öncü aday
 olmayan üç ağaç-topluluğu ailesi --- her biri kendi eşit-bütçeli
 arama-bulunmuş konfigürasyonunu doğrudan benimsemiştir
-(Bölüm~\ref{sec:method}-G); lojistik regresyon ve MLP,
+(Bölüm~\ref{sec:method}G); lojistik regresyon ve MLP,
 sabit-konfigürasyonlu kontroller olarak elle-seçilmiş konfigürasyonlarını
-korumuştur (Bölüm~\ref{sec:method}-F).
+korumuştur (Bölüm~\ref{sec:method}F)."""
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=0.92\columnwidth]{fig05_threshold_curve.pdf}
-\caption{Karar eşiğinin bir fonksiyonu olarak F1 (doğrulama bölümü), LightGBM'in nihai (arama-bulunmuş) konfigürasyonu; seçilen eşik (0.4307) işaretlenmiştir.}
-\label{fig:f5}
-\end{figure}
-
-\FloatBarrier
-Yukarıdaki kararla her ailenin nihai konfigürasyonu sabitlendikten
+ive2 = r"""Yukarıdaki kararla her ailenin nihai konfigürasyonu sabitlendikten
 sonra, test bölümü bu çalışmanın tek test-bölümü değerlendirmesi için
-tam olarak bir kez açılmıştır (Bölüm~\ref{sec:method}-A): altı nihai
+tam olarak bir kez açılmıştır (Bölüm~\ref{sec:method}A): altı nihai
 konfigürasyonun her biri, tam eğitim bölümü üzerinde eğitilmiş ve kendi
 seçilmiş eşiğinde, \%95 güven aralıkları sağlayan eşleştirilmiş bir
 bootstrap (1.000 yeniden örneklem, modeller arasında özdeş yeniden
@@ -1215,9 +1358,9 @@ ulaşmıştır (0.9190, \%95 GA [0.9170, 0.9209]), XGBoost'un (0.9182,
 [0.9161, 0.9202]), CatBoost'un (0.9165, [0.9145, 0.9185]) ve Random
 Forest'ın (0.9098, [0.9076, 0.9119]) hemen önünde; MLP (0.9011, [0.8989,
 0.9034]) ve lojistik regresyon (0.5320, [0.5276, 0.5362]), bu çalışmadaki
-her önceki karşılaştırmayla tutarlı geniş bir farkla geride kalmıştır.
+her önceki karşılaştırmayla tutarlı geniş bir farkla geride kalmıştır."""
 
-LightGBM'e karşı eşleştirilmiş bootstrap farkları (Tablo~\ref{tab:pairdiff})
+ive3 = r"""LightGBM'e karşı eşleştirilmiş bootstrap farkları (Tablo~\ref{tab:pairdiff})
 marjın --- \%95 GA sıfırı dışlıyor --- Random Forest'a (+0.0092, [+0.0079,
 +0.0103]), CatBoost'a (+0.0025, [+0.0015, +0.0035]), MLP'ye (+0.0179,
 [+0.0165, +0.0193]) ve lojistik regresyona (+0.3870, [+0.3826, +0.3917])
@@ -1225,7 +1368,7 @@ karşı istatistiksel olarak anlamlı olduğunu, ancak XGBoost'a karşı
 \textbf{olmadığını} (+0.0008, \%95 GA [$-$0.0001, +0.0016]) gösterir: aralık
 sıfırı içerir, bu nedenle LightGBM'in nokta-tahmini üstünlüğü özellikle
 XGBoost'a karşı bu test bölümünde örnekleme gürültüsünden ayırt
-edilemez. İkincil seçim ölçütleri de (Bölüm~\ref{sec:method}-G) bu berabere
+edilemez. İkincil seçim ölçütleri de (Bölüm~\ref{sec:method}G) bu berabere
 durumunu LightGBM lehine çözmez: kendi ilgili nihai konfigürasyonları
 altında, XGBoost marjinal olarak daha hızlı eğitilmiş (22.51~sn'ye
 karşı 22.71~sn) ve marjinal olarak daha küçük bir model üretmiştir
@@ -1235,18 +1378,30 @@ ikincil-ölçüt avantajı değil. LightGBM,
 bu çalışmanın birincil seçim ölçütüyle tutarlı biçimde, F1
 nokta-tahmini gerekçesiyle kazanan model olarak raporlanır ve bu
 makalenin geri kalanında böyle kullanılmaya devam eder
-(Bölüm~\ref{sec:results}-F, \ref{sec:results}-G, \ref{sec:discussion}-A) ---
+(Bölüm~\ref{sec:results}F, \ref{sec:results}G, \ref{sec:discussion}A) ---
 ancak hem birincil hem de ikincil ölçütlerde XGBoost ile istatistiksel
 berabere durumu aşağıda
-eğitim-tohumu varyansı altında ve Bölüm~\ref{sec:discussion}-A'da yeniden
+eğitim-tohumu varyansı altında ve Bölüm~\ref{sec:discussion}A'da yeniden
 ele alınır. Üçüncü bir pratik ölçüt, çıkarım gecikmesi,
 Tablo~\ref{tab:finaltest}'te bütünlük için raporlanır ama kasıtlı olarak
 seçim gerekçesinin bir parçası değildir: LightGBM (1.000 satır başına 7.1~ms) genel olarak en
 hızlı model değildir, ağaç toplulukları arasında XGBoost'un (5.4~ms) ve
 CatBoost'un (6.9~ms) ve hem MLP'nin (2.4~ms) hem de lojistik
-regresyonun (1.1~ms) kesin olarak gerisinde kalır.
+regresyonun (1.1~ms) kesin olarak gerisinde kalır."""
 
-\begin{table*}[!t]
+p(cp(ive1))
+p()
+
+fig_narrow("fig:f5", "fig05_threshold_curve.pdf",
+    cp("Karar eşiğinin bir fonksiyonu olarak F1 (doğrulama bölümü), LightGBM'in nihai (arama-bulunmuş) konfigürasyonu; seçilen eşik (0.4307) işaretlenmiştir."))
+
+p(r"\FloatBarrier")
+
+for para in (ive2, ive3):
+    p(cp(para))
+    p()
+
+p(r"""\begin{table*}[!t]
 \centering
 \begin{threeparttable}
 \caption{Nihai Test Değerlendirmesi (\%95 Eşleştirilmiş-Bootstrap GA, $n=197{,}453$; Her Ağaç Topluluğu Kendi Nihai Konfigürasyonu Altında)}
@@ -1267,23 +1422,21 @@ Lojistik Reg. & 0.3696 & 0.5320 [0.5276, 0.5362] & 0.6050 & 0.4747 & 0.5951 & 0.
 \end{tabular}
 \begin{tablenotes}
 \footnotesize
-\item[$\bullet$] Her eşik, o modelin kendi nihai konfigürasyonu altında doğrulama bölümü üzerinde seçilen F1-optimal değerdir (Bölüm~\ref{sec:results}-E): LightGBM'in eşiği kendi arama-bulunmuş konfigürasyonundan gelir (yukarıdaki karara göre benimsenmiş), diğer üç ağaç topluluğunun eşikleri doğrudan kendi arama-bulunmuş konfigürasyonundan gelir (Tablo~\ref{tab:hpsearch}), MLP ve lojistik regresyon ise elle-seçilmiş konfigürasyonları altında seçilen eşikleri korur (Bölüm~\ref{sec:results}-D). Hiçbiri test bölümü üzerinde yeniden seçilmemiş veya ayarlanmamıştır; hiçbiri, ön işleme kararlarını karşılaştırmak için yalnızca kullanılan geçici konfigürasyon için Bölüm~\ref{sec:results}-C'de raporlanan tek gösterge eşikle (0.4638) doğrudan karşılaştırılabilir değildir.
+\item[$\bullet$] Her eşik, o modelin kendi nihai konfigürasyonu altında doğrulama bölümü üzerinde seçilen F1-optimal değerdir (Bölüm~\ref{sec:results}E): LightGBM'in eşiği kendi arama-bulunmuş konfigürasyonundan gelir (yukarıdaki karara göre benimsenmiş), diğer üç ağaç topluluğunun eşikleri doğrudan kendi arama-bulunmuş konfigürasyonundan gelir (Tablo~\ref{tab:hpsearch}), MLP ve lojistik regresyon ise elle-seçilmiş konfigürasyonları altında seçilen eşikleri korur (Bölüm~\ref{sec:results}D). Hiçbiri test bölümü üzerinde yeniden seçilmemiş veya ayarlanmamıştır; hiçbiri, ön işleme kararlarını karşılaştırmak için yalnızca kullanılan geçici konfigürasyon için Bölüm~\ref{sec:results}C'de raporlanan tek gösterge eşikle (0.4638) doğrudan karşılaştırılabilir değildir.
 \item[$\bullet$] Gecikme, 1.000 test satırı başına ölçülmüştür.
-\item[$\bullet$] Lojistik regresyon ve MLP, arama adayları değil sabit-konfigürasyonlu kontrollerdir (Bölüm~\ref{sec:method}-F): ikisi de tek bir elle-seçilmiş konfigürasyon altında zaten her ağaç topluluğunun belirleyici bir farkla gerisinde kalır, bu da ikisi için de özel bir aramayı sıralama için bilgilendirici olmaktan çıkarır; ikisi de burada aynı elle-seçilmiş konfigürasyon altında değerlendirilmiştir.
+\item[$\bullet$] Lojistik regresyon ve MLP, arama adayları değil sabit-konfigürasyonlu kontrollerdir (Bölüm~\ref{sec:method}F): ikisi de tek bir elle-seçilmiş konfigürasyon altında zaten her ağaç topluluğunun belirleyici bir farkla gerisinde kalır, bu da ikisi için de özel bir aramayı sıralama için bilgilendirici olmaktan çıkarır; ikisi de burada aynı elle-seçilmiş konfigürasyon altında değerlendirilmiştir.
 \item[$\bullet$] Bu tablodaki her değer --- F1, kesinlik, duyarlılık, PR-AUC, ROC-AUC ve YPO benzer biçimde --- \%95 GA için kullanılan aynı 1.000 eşleştirilmiş bootstrap yeniden örnekleminin ortalamasıdır, tam, yeniden örneklenmemiş test bölümü üzerinde tek bir hesaplama değil; ikisi yakındır ama dört ondalık basamakta her zaman özdeş değildir.
 \end{tablenotes}
 \end{threeparttable}
 \end{table*}
+""")
 
-\FloatBarrier
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.85\textwidth]{fig06_model_comparison_bootstrap.pdf}
-\caption{(a) Test F1 ve PR-AUC, altı model, \%95 bootstrap güven aralıklarıyla (1.000 eşleştirilmiş yeniden örneklem, $n=197{,}453$ test satırı); (b) yalnızca F1, dört ağaç-topluluğu modeli, dar eksen.}
-\label{fig:f6}
-\end{figure*}
+p(r"\FloatBarrier")
 
-\begin{table}[!t]
+fig_wide("fig:f6", "fig06_model_comparison_bootstrap.pdf",
+    cp("(a) Test F1 ve PR-AUC, altı model, \\%95 bootstrap güven aralıklarıyla (1.000 eşleştirilmiş yeniden örneklem, $n=197{,}453$ test satırı); (b) yalnızca F1, dört ağaç-topluluğu modeli, dar eksen."))
+
+p(r"""\begin{table}[!t]
 \centering
 \begin{threeparttable}
 \caption{Eşleştirilmiş Bootstrap F1 Farkları, LightGBM (Nihai Konfig.) vs.\ Her Rakip, Test Bölümü}
@@ -1303,7 +1456,7 @@ Lojistik Reg. & elle-seçilmiş kontrol & +0.3870 & [+0.3826, +0.3917] \\
 \end{tabular}
 \begin{tablenotes}
 \footnotesize
-\item[$\bullet$] Bölüm~\ref{sec:method}-G'de açıklanan 1.000 bootstrap yeniden
+\item[$\bullet$] Bölüm~\ref{sec:method}G'de açıklanan 1.000 bootstrap yeniden
 örneklemi genelindeki eşleştirilmiş farkın ortalaması, iki modelin
 Tablo~\ref{tab:finaltest}'teki tek nokta-tahmini F1 skorları arasındaki
 fark değil; iki nicelik yakındır ama kuruluş gereği sayısal olarak
@@ -1317,25 +1470,21 @@ ve yorumlanan şeydir.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
+""")
 
-\FloatBarrier
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.85\textwidth]{fig07_confusion_matrices.pdf}
-\caption{Test-bölümü karışıklık matrisleri, en yüksek F1'li üç model; her hücre ham satır sayısını ve, parantez içinde, satır-normalize edilmiş yüzdeyi (o satırın gerçek sınıfının payı) gösterir.}
-\label{fig:f7}
-\end{figure*}
+p(r"\FloatBarrier")
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.85\textwidth]{fig08_pr_roc_curves.pdf}
-\caption{(a) Kesinlik-duyarlılık ve (b) ROC eğrileri, altı model, test bölümü.}
-\label{fig:f8}
-\end{figure*}
+fig_wide("fig:f7", "fig07_confusion_matrices.pdf",
+    cp("Test-bölümü karışıklık matrisleri, en yüksek F1'li üç model; her hücre ham satır sayısını ve, parantez içinde, satır-normalize edilmiş yüzdeyi (o satırın gerçek sınıfının payı) gösterir."))
 
-\FloatBarrier
-\subsubsection{Eğitim-Tohumu Varyansı}
-LightGBM'in nihai konfigürasyonu,
+fig_wide("fig:f8", "fig08_pr_roc_curves.pdf",
+    cp("(a) Kesinlik-duyarlılık ve (b) ROC eğrileri, altı model, test bölümü."))
+
+p(r"\FloatBarrier")
+
+p(r"\subsubsection{Eğitim-Tohumu Varyansı}")
+
+ive6 = r"""LightGBM'in nihai konfigürasyonu,
 yalnızca modelin kendi iç rastgele tohumu değiştirilerek, veri bölmesi
 ve hiperparametreler sabit tutularak 20 kez daha yeniden eğitilmiş ve
 sabit eşiği (0.4307) altında her seferinde test bölümü üzerinde
@@ -1355,28 +1504,32 @@ ayrı sorusunu çözmeden elemektir. İkisi de aynı anda doğrudur: marj,
 LightGBM'in kendi eğitim çalıştırmaları genelinde eğitim gürültüsü
 olmayacak kadar tutarlıdır ve yine de, bu test bölümünün büyüklüğüne
 göre, özellikle XGBoost'a karşı eşleştirilmiş-bootstrap anlamlılık
-çubuğunu geçmeyecek kadar küçüktür.
+çubuğunu geçmeyecek kadar küçüktür."""
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=0.92\columnwidth]{fig13_seed_variance.pdf}
-\caption{LightGBM'in nihai konfigürasyonunun 20 eğitim-tohumu yeniden çalıştırması genelinde test F1'i, kendi tohum-ortalamasına ve ikinci-sıradaki modelin (XGBoost) tohum=42 test F1'ine karşı.}
-\label{fig:f13}
-\end{figure}
+p(cp(ive6))
+p()
 
-\FloatBarrier
-\subsubsection{Arama-Tohumu Sağlamlığı}
-Tam eşit-bütçeli, 40-denemeli, 3-katlamalı
+fig_narrow("fig:f13", "fig13_seed_variance.pdf",
+    cp("LightGBM'in nihai konfigürasyonunun 20 eğitim-tohumu yeniden çalıştırması genelinde test F1'i, kendi tohum-ortalamasına ve ikinci-sıradaki modelin (XGBoost) tohum=42 test F1'ine karşı."))
+
+p(r"\FloatBarrier")
+
+p(r"\subsubsection{Arama-Tohumu Sağlamlığı}")
+
+ive7 = r"""Tam eşit-bütçeli, 40-denemeli, 3-katlamalı
 arama, dört ağaç-topluluğu ailesinin tümü için, aynı eğitim bölümü ve
 önceden hesaplanmış katlama ataması üzerinde, ikinci bir bağımsız TPE
 örnekleyici tohumuyla (tohum=43) bağımsız olarak yeniden çalıştırılmıştır
-(Bölüm~\ref{sec:method}-F). En-iyi-bulunan çapraz-doğrulama F1'i, her
+(Bölüm~\ref{sec:method}F). En-iyi-bulunan çapraz-doğrulama F1'i, her
 model için iki tohum genelinde en fazla 0.0005 kaymaktadır
 (Tablo~\ref{tab:seedrobust}) ve --- kritik olarak --- dört ailenin
 sıralaması her iki tohum altında da özdeştir (LightGBM $>$ XGBoost $>$
-CatBoost $>$ Random Forest).
+CatBoost $>$ Random Forest)."""
 
-\begin{table*}[!t]
+p(cp(ive7))
+p()
+
+p(r"""\begin{table*}[!t]
 \centering
 \caption{Arama-Tohumu Sağlamlığı: Tohum=42 vs.\ Tohum=43}
 \label{tab:seedrobust}
@@ -1393,36 +1546,40 @@ Random Forest & 0.9058 & 0.9063 & +0.0005 & 0.9071 & 0.9074 & +0.0003 \\
 \bottomrule
 \end{tabular}
 \end{table*}
+""")
 
-\FloatBarrier
-\begin{figure}[!t]
-\centering
-\includegraphics[width=0.92\columnwidth]{fig14_hpo_robustness.pdf}
-\caption{En iyi çapraz-doğrulama F1'i (eşit-bütçeli arama), dört ağaç-topluluğu ailesinin tümü, tohum=42 vs.\ tohum=43.}
-\label{fig:f14}
-\end{figure}
+p(r"\FloatBarrier")
 
-\FloatBarrier
-Bu, bu çalışmanın eşit-bütçeli-arama sonuçlarının belirli bir
+fig_narrow("fig:f14", "fig14_hpo_robustness.pdf",
+    cp("En iyi çapraz-doğrulama F1'i (eşit-bütçeli arama), dört ağaç-topluluğu ailesinin tümü, tohum=42 vs.\\ tohum=43."))
+
+p(r"\FloatBarrier")
+
+ive8 = r"""Bu, bu çalışmanın eşit-bütçeli-arama sonuçlarının belirli bir
 örnekleyici tohumunun bir yapaylığı olmadığına (Şekil~\ref{fig:f14}),
-Bölüm~\ref{sec:related}-F'nin İlgili Çalışmalar tartışmasının en yakın on
+Bölüm~\ref{sec:related}F'nin İlgili Çalışmalar tartışmasının en yakın on
 çalışmanın hepsinde eksik olduğunu belirttiği kontrole, bir varsayımdan
 çok doğrudan, ölçülmüş kanıt sağlar. Random Forest'ın kendi
 en-iyi-bulunan ÇD F1'i, XGBoost'unkiyle ($-$0.0005) eşit büyüklükte,
 dört ailenin en büyük mutlak kaymasını göstermektedir (+0.0005), tek bir
 arama içindeki zaten belgelenmiş daha
-geniş ilk-10-deneme aralığıyla (Bölüm~\ref{sec:results}-D, \ref{sec:discussion}-A)
+geniş ilk-10-deneme aralığıyla (Bölüm~\ref{sec:results}D, \ref{sec:discussion}A)
 tutarlı biçimde --- ama büyüklük olarak çok daha küçük; bu ailenin en
 büyük tohumlar-arası kayması bile, her iki tohum altında da onu üç
 artırma ailesinden ayıran farktan bir büyüklük mertebesi daha küçük
-kalmaktadır.
+kalmaktadır."""
 
-\FloatBarrier
-\subsection{Hiperparametre Konfigürasyonuna Duyarlılık}
-\textit{Bu alt bölümdeki her skor, Bölüm~\ref{sec:method}-H ile tutarlı
+p(cp(ive8))
+p()
+
+p(r"\FloatBarrier")
+
+p(r"\subsection{Hiperparametre Konfigürasyonuna Duyarlılık}")
+
+ivf1 = r"""\textit{Bu alt bölümdeki her skor, Bölüm~\ref{sec:method}H ile tutarlı
 biçimde doğrulama bölümü üzerinde ölçülmüştür; test bölümü bu makalede
 hiçbir yerde açıklanabilirlik veya hata-örüntüsü analizi için
-kullanılmamıştır.} Bölüm~\ref{sec:results}-E'deki elle-seçilmiş ile
+kullanılmamıştır.} Bölüm~\ref{sec:results}E'deki elle-seçilmiş ile
 arama-bulunmuş LightGBM konfigürasyonları arasındaki karar, planlanmamış
 bir duyarlılık kontrolü üretmiştir: aynı model ailesi, iki maddi olarak
 farklı, bağımsız türetilmiş hiperparametre kümesi, her ikisi altında da
@@ -1440,7 +1597,7 @@ SHAP'ınkinden daha kararlıdır (Kendall $\tau$ = 0.8516). LIME'ın kendi
 yakın, ancak nihai konfigürasyonun kendi kararlılığı belirgin biçimde
 daha geniş bir yayılıma sahiptir (standart sapma neredeyse iki katı).
 Hata-analizi etki büyüklükleri (Cliff's delta, yanlış/gerçek-pozitif/negatif
-grup çifti başına ilk-5 SHAP özniteliği; Bölüm~\ref{sec:results}-G), iki
+grup çifti başına ilk-5 SHAP özniteliği; Bölüm~\ref{sec:results}G), iki
 konfigürasyon genelinde en fazla 0.1098 kaymaktadır (\texttt{IAT},
 yanlış-pozitif-vs-gerçek-negatif grup çifti); bu kayma, on altı grup-çifti karşılaştırmasından
 üçünde nitel yorumu (ihmal edilebilir/küçük/orta/büyük) değiştirecek
@@ -1449,15 +1606,19 @@ yanlış-pozitif-vs-gerçek-negatif çiftleri ortadan küçüğe kayar ve
 \texttt{IAT}'nin yanlış-pozitif-vs-gerçek-pozitif çifti ihmal
 edilebilirden küçüğe kayar --- bu nedenle hata örüntüsü burada tam olarak
 konfigürasyondan-bağımsız olarak raporlanmaz. Birlikte, bu sonuçlar, bu çalışmanın
-temel açıklanabilirlik bulgularının (Bölüm~\ref{sec:results}-G) tek,
+temel açıklanabilirlik bulgularının (Bölüm~\ref{sec:results}G) tek,
 keyfi olarak seçilmiş bir hiperparametre konfigürasyonundan çok model
 ailesinin ve verinin bir özelliği olarak ele alınmasını desteklerken,
 hata-örüntüsü \textit{etki-büyüklüğü büyüklüklerinin} --- genel yönlerinin
 veya öznitelik sıralamasının değil --- belirli konfigürasyona bir miktar
-duyarlılık gösterdiğini belirtir.
+duyarlılık gösterdiğini belirtir."""
 
-\subsection{Kazanan Modelin Açıklanabilirlik Analizi}
-\textit{Bu alt bölümdeki her skor, Bölüm~\ref{sec:method}-H'de açıklanan
+p(cp(ivf1))
+p()
+
+p(r"\subsection{Kazanan Modelin Açıklanabilirlik Analizi}")
+
+ivg1 = r"""\textit{Bu alt bölümdeki her skor, Bölüm~\ref{sec:method}H'de açıklanan
 aynı, tek, katmanlı doğrulama örneği örneklemi üzerinde ölçülmüştür; test
 bölümü bu makalede hiçbir yerde açıklanabilirlik analizi için
 kullanılmamıştır. Aşağıda raporlanan her Kendall $\tau$, her yöntemin
@@ -1498,72 +1659,11 @@ seyrek, neredeyse-sabit değişkenlere karşı LIME'ın bilinen
 duyarlılığıyla tutarlı. LIME'ın kendi 20-tohumlu kararlılık
 ölçümü 0.3743 $\pm$ 0.0817 verir (Şekil~\ref{fig:f11}b), kararlı bir
 açıklayıcının göstereceği neredeyse-tam kendiliğinden-uyuşmanın çok
-altında.
+altında."""
 
-\begin{table}[!t]
-\centering
-\caption{SHAP ve LIME İlk-15 Öznitelik Sıralamaları, Kazanan Model (LightGBM, Nihai Konfigürasyon), Doğrulama Örneklemi}
-\label{tab:top15}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}clll@{}}
-\toprule
-Sıra & SHAP & LIME & Ortak \\
-\midrule
-1 & \texttt{Max} & \texttt{SSH} & $\bullet$ \\
-2 & \texttt{Min} & \texttt{Min} & $\bullet$ \\
-3 & \texttt{IAT} & \texttt{Max} & $\bullet$ \\
-4 & \texttt{Time\_To\_Live} & \texttt{ece\_flag\_number} &  \\
-5 & \texttt{HTTPS} & \texttt{cwr\_flag\_number} &  \\
-6 & \texttt{HTTP} & \texttt{DHCP} &  \\
-7 & \texttt{Tot sum} & \texttt{rst\_count} &  \\
-8 & \texttt{AVG} & \texttt{IGMP} &  \\
-9 & \texttt{psh\_flag\_number} & \texttt{rst\_flag\_number} &  \\
-10 & \texttt{Std} & \texttt{ICMP} &  \\
-11 & \texttt{SSH} & \texttt{fin\_count} & $\bullet$ \\
-12 & \texttt{Header\_Length} & \texttt{fin\_flag\_number} &  \\
-13 & \texttt{Rate} & \texttt{syn\_flag\_number} &  \\
-14 & \texttt{ARP} & \texttt{syn\_count} &  \\
-15 & \texttt{Tot size} & \texttt{IRC} &  \\
-\bottomrule
-\end{tabular}
-\vspace{2pt}
-
-{\footnotesize ``Ortak'' sütunu her iki ilk-15 listesinde de görünen
-öznitelikleri işaretler (27 birleşik yuvadan 3'ü; Jaccard = 0.11).
-Sıralar her sütun içinde bağımsız olarak sıralanmıştır; ortak bir
-öznitelik iki listede de aynı sırada olmak zorunda değildir. SHAP
-sıraları TreeSHAP ortalama $|\phi|$'dir; LIME sıraları aynı katmanlı
-doğrulama örneklemi üzerinde ortalama örnek-başına vekil katsayı
-büyüklüğüdür (Bölüm~\ref{sec:method}-H).}
-\end{table}
-
-\FloatBarrier
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.85\textwidth]{fig09_shap_summary.pdf}
-\caption{SHAP özet grafiği, kazanan model (LightGBM, nihai konfigürasyon), en önemli 15 öznitelik, doğrulama bölümü.}
-\label{fig:f9}
-\end{figure*}
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.85\textwidth]{fig10_shap_dependence.pdf}
-\caption{SHAP bağımlılık grafikleri, en önemli iki öznitelik.}
-\label{fig:f10}
-\end{figure*}
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.62\textwidth]{fig11_shap_lime_bump_stability.pdf}
-\caption{(a) SHAP-vs-LIME ilk-10 sıralama karşılaştırması (bump chart), LightGBM; ilgili ilk-15 sıralamalar Tablo~\ref{tab:top15}'te listelenmiştir. (b) LIME'ın kendi ilk-5 öznitelik kümesinin 20 bağımsız tohum genelinde, örnek başına, kararlılığı.}
-\label{fig:f11}
-\end{figure*}
-
-\FloatBarrier
-\textbf{Çapraz-model SHAP karşılaştırması.} SHAP, ikinci-sıradaki
+ivg2 = r"""\textbf{Çapraz-model SHAP karşılaştırması.} SHAP, ikinci-sıradaki
 model olan XGBoost için de, özdeş doğrulama örneklemi ve öznitelik-sıralama
-yöntemi üzerinde ayrıca hesaplanmıştır (Bölüm~\ref{sec:method}-H). LightGBM'in
+yöntemi üzerinde ayrıca hesaplanmıştır (Bölüm~\ref{sec:method}H). LightGBM'in
 ve XGBoost'un SHAP sıralamaları arasındaki uyuşma güçlüdür: Kendall $\tau$
 = 0.8920 ($p < 0.0001$), ilk-10 Jaccard = 0.6667 (Şekil~\ref{fig:f12}) ---
 her iki modelin kendi sıralamasında LIME ile uyuşmasından belirgin
@@ -1575,17 +1675,9 @@ bir öznitelik-önem sıralamasında birleştiğinden, bu makale boyunca
 raporlanan SHAP-türetilmiş bulgular, tek bir uydurulmuş LightGBM modelinin
 bir tuhaflığından çok \textit{verinin} (ARP spoofing trafiğini zararsız
 trafikten gerçekte hangi özniteliklerin ayırdığı) bir özelliğine daha
-iyi atfedilir.
+iyi atfedilir."""
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=0.92\columnwidth]{fig12_cross_model_shap.pdf}
-\caption{Çapraz-model SHAP sıralama karşılaştırması (bump chart), LightGBM vs.\ ikinci-sıradaki model, XGBoost --- her iki modelin sıralamasının ilk-10 birleşimi.}
-\label{fig:f12}
-\end{figure}
-
-\FloatBarrier
-Dört gerçek/yanlış-pozitif/negatif grup genelinde ilk-5 SHAP özniteliği
+ivg3 = r"""Dört gerçek/yanlış-pozitif/negatif grup genelinde ilk-5 SHAP özniteliği
 için hesaplanan Cliff's delta ve Wasserstein-1 uzaklığı, yalnızca grup
 medyanlarının karşılaştırılmasının kaçıracağı örüntüleri ortaya
 çıkarmaktadır. \texttt{Min}'in medyanı dört grubun tümünde sayısal
@@ -1604,11 +1696,11 @@ pozitifler gerçek pozitiflere (delta = $-$0.0823, ihmal edilebilir),
 gerçek negatiflere benzediklerinden (delta = $-$0.3299, küçük) çok daha
 fazla benzer --- yanlış sınıflandırılmış akışlar bu öznitelikte
 \textit{karşıt} sınıfa benzer, bir
-``sınır-akış'' imzası.
+``sınır-akış'' imzası."""
 
-\texttt{Time\_To\_Live}'ın buradaki konumu --- SHAP önemine göre
+ivg4 = r"""\texttt{Time\_To\_Live}'ın buradaki konumu --- SHAP önemine göre
 dördüncü ve bu alt bölümün en açık sınır-akış imzasının arkasındaki
-öznitelik --- Bölüm~\ref{sec:results}-B'deki ablasyon sonucunu geriye
+öznitelik --- Bölüm~\ref{sec:results}B'deki ablasyon sonucunu geriye
 dönük olarak açıklar. Mühendislik özniteliği \texttt{ttl\_deviation}
 (TTL'nin akış-başına beklenen değerinden bir sapması), tek-değişkenli
 taramayı geçmiş ama 39-özniteliklik taban kümeye eklendiğinde ölçülebilir
@@ -1619,32 +1711,107 @@ sapma, modelin zaten kendi başına kuramayacağı bir bölünme sınırı
 sunmaz. İki sonuç, iki ilgisiz bulgudan çok tek bir açıklamayla
 tutarlıdır: TTL bu modelde zaten güçlü sinyal taşımaktadır ve bu sinyali
 farklı bir işlevsel biçimde yeniden ifade etmek, bir ağaç topluluğunun
-zaten çıkarmadığı bilgi eklemez.
+zaten çıkarmadığı bilgi eklemez."""
 
-\FloatBarrier
-\section{Tartışma}\label{sec:discussion}
-\subsection{Kazanan Model Neden Kazanıyor}
-LightGBM'in en yakın rakibi XGBoost'a karşı marjı, mutlak terimlerde
+p(cp(ivg1))
+p()
+
+lime_top10_tr = ["SSH", "Min", "Max", r"ece\_flag\_number", r"cwr\_flag\_number",
+                 "DHCP", r"rst\_count", "IGMP", r"rst\_flag\_number", "ICMP"]
+lime_11_15_tr = [r"fin\_count", r"fin\_flag\_number", r"syn\_flag\_number",
+                 r"syn\_count", "IRC"]
+shap_top15_tr = ["Max", "Min", "IAT", r"Time\_To\_Live", "HTTPS", "HTTP",
+                 "Tot sum", "AVG", r"psh\_flag\_number", "Std", "SSH",
+                 r"Header\_Length", "Rate", "ARP", "Tot size"]
+lime_top15_tr = lime_top10_tr + lime_11_15_tr
+shared_tr = {"Max", "Min", "SSH"}
+
+p(r"""\begin{table}[!t]
+\centering
+\caption{SHAP ve LIME İlk-15 Öznitelik Sıralamaları, Kazanan Model (LightGBM, Nihai Konfigürasyon), Doğrulama Örneklemi}
+\label{tab:top15}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Sıra & SHAP & LIME & Ortak \\
+\midrule""")
+for i in range(15):
+    shap_feat = shap_top15_tr[i]
+    lime_feat = lime_top15_tr[i]
+    mark = r"$\bullet$" if (shap_feat.replace("\\_","_") in shared_tr or lime_feat.replace("\\_","_") in shared_tr) else ""
+    p(f"{i+1} & \\texttt{{{shap_feat}}} & \\texttt{{{lime_feat}}} & {mark} \\\\")
+p(r"""\bottomrule
+\end{tabular}
+\vspace{2pt}
+
+{\footnotesize ``Ortak'' sütunu her iki ilk-15 listesinde de görünen
+öznitelikleri işaretler (27 birleşik yuvadan 3'ü; Jaccard = 0.11).
+Sıralar her sütun içinde bağımsız olarak sıralanmıştır; ortak bir
+öznitelik iki listede de aynı sırada olmak zorunda değildir. SHAP
+sıraları TreeSHAP ortalama $|\phi|$'dir; LIME sıraları aynı katmanlı
+doğrulama örneklemi üzerinde ortalama örnek-başına vekil katsayı
+büyüklüğüdür (Bölüm~\ref{sec:method}H).}
+\end{table}
+""")
+
+p(r"\FloatBarrier")
+
+fig_wide("fig:f9", "fig09_shap_summary.pdf",
+    cp("SHAP özet grafiği, kazanan model (LightGBM, nihai konfigürasyon), en önemli 15 öznitelik, doğrulama bölümü."))
+
+fig_wide("fig:f10", "fig10_shap_dependence.pdf",
+    cp("SHAP bağımlılık grafikleri, en önemli iki öznitelik."))
+
+p(r"\begin{figure*}[!t]")
+p(r"\centering")
+p(r"\includegraphics[width=0.62\textwidth]{fig11_shap_lime_bump_stability.pdf}")
+p(r"\caption{" + cp("(a) SHAP-vs-LIME ilk-10 sıralama karşılaştırması (bump chart), LightGBM; ilgili ilk-15 sıralamalar Tablo~\\ref{tab:top15}'te listelenmiştir. (b) LIME'ın kendi ilk-5 öznitelik kümesinin 20 bağımsız tohum genelinde, örnek başına, kararlılığı.") + "}")
+p(r"\label{fig:f11}")
+p(r"\end{figure*}")
+p()
+
+p(r"\FloatBarrier")
+
+p(cp(ivg2))
+p()
+
+fig_narrow("fig:f12", "fig12_cross_model_shap.pdf",
+    cp("Çapraz-model SHAP sıralama karşılaştırması (bump chart), LightGBM vs.\\ ikinci-sıradaki model, XGBoost --- her iki modelin sıralamasının ilk-10 birleşimi."))
+
+p(r"\FloatBarrier")
+
+for para in (ivg3, ivg4):
+    p(cp(para))
+    p()
+
+p(r"\FloatBarrier")
+
+# ------------------------------------------------------------- BÖLÜM V
+p(r"\section{Tartışma}\label{sec:discussion}")
+p(r"\subsection{Kazanan Model Neden Kazanıyor}")
+
+va1 = r"""LightGBM'in en yakın rakibi XGBoost'a karşı marjı, mutlak terimlerde
 küçüktür (+0.0008 F1) ve eşleştirilmiş-bootstrap test-örnekleme
 prosedürü altında sıfırdan istatistiksel olarak ayırt edilemez (\%95 GA
-[$-$0.0001, +0.0016]; Bölüm~\ref{sec:results}-E) --- yine de
-eğitim-tohumu-varyansı kontrolü (Bölüm~\ref{sec:results}-E), aynı marjın
+[$-$0.0001, +0.0016]; Bölüm~\ref{sec:results}E) --- yine de
+eğitim-tohumu-varyansı kontrolü (Bölüm~\ref{sec:results}E), aynı marjın
 LightGBM'in kendi eğitim-çalıştırmadan-çalıştırmaya standart sapmasının
 (0.0003) 2.81 katı olduğunu gösterir; bu, belirli bir alternatif
 açıklamayı (marjın LightGBM'in eğitim rastgeleliğinin bir yapaylığı
 olduğunu) eler, ama bunun bu belirli test bölümünün ötesine genellediğini
 kurmaz. Bu çalışmada model
 seçimi ek olarak açık bir ikincil-ölçüt avantajına dayandırılamaz:
-XGBoost, kendi ilgili nihai konfigürasyonları altında (Bölüm~\ref{sec:results}-E),
+XGBoost, kendi ilgili nihai konfigürasyonları altında (Bölüm~\ref{sec:results}E),
 LightGBM'den marjinal olarak daha hızlı eğitilir ve marjinal olarak daha
 küçük bir model üretir. LightGBM, bu çalışmanın birincil, önceden
 belirlenmiş seçim ölçütüyle tutarlı biçimde, yalnızca F1 nokta-tahmini
-gerekçesiyle kazanan model olarak raporlanır.
+gerekçesiyle kazanan model olarak raporlanır."""
 
-Daha sağlam ve daha ilginç bulgu, hangi belirli artırma uygulamasının
+va2 = r"""Daha sağlam ve daha ilginç bulgu, hangi belirli artırma uygulamasının
 kazandığı değil, ağaç-topluluğu \textit{mimari ailesinin} neden hiç
 kazandığıdır. Bu çalışma boyunca kasıtlı olarak zayıf, doğrusal-sınır bir
-kontrol olarak dahil edilen lojistik regresyon (Bölüm~\ref{sec:method}-F),
+kontrol olarak dahil edilen lojistik regresyon (Bölüm~\ref{sec:method}F),
 yalnızca 0.5320'lik bir test F1'ine ulaşır, kazanan modelin 0.9190'ının
 \%58'inden azı; dört ağaç topluluğunun her biri birbirinin 0.0092 F1
 içinde kümelenir (0.9098--0.9190), herhangi birini lojistik regresyondan
@@ -1662,10 +1829,10 @@ etiketiyle ilişkisi tek bir doğrusal ayırıcıyla iyi
 yaklaşıklanamayan ağ-trafiği özniteliklerine doğal bir uyum)
 kaynaklandığına dair en açık kanıttır, genel olarak doğrusal-olmama
 veya herhangi bir artırma algoritmasının belirli uygulama seçimlerinden
-değil.
+değil."""
 
-Eşit-bütçeli aramanın kendisinden planlanmamış bir bulgu, bu çalışmanın
-kendi İlgili Çalışmalar tartışmasında (Bölüm~\ref{sec:related}-F) öne
+va3 = r"""Eşit-bütçeli aramanın kendisinden planlanmamış bir bulgu, bu çalışmanın
+kendi İlgili Çalışmalar tartışmasında (Bölüm~\ref{sec:related}F) öne
 sürülen ama doğrudan gözlemlenmemiş bir riski göstermektedir: Cawley ve
 Talbot'un, bir model-seçim ölçütündeki yüksek \textit{varyansın} tek
 başına seçimde aşırı uyuma yol açmaya yeterli olduğu sonucu~\cite{ref20}.
@@ -1681,40 +1848,45 @@ değerinin, gerçekten üstün bir konfigürasyondan çok elverişli gürültü
 tarafından yukarı sürüklenmesi, aramanın kendisinin adil yürütülüp
 yürütülmediğinden bağımsız olarak, daha olasıdır. Bu, Random Forest'ın
 bu çalışmada test edilen her protokolde (elle-seçilmiş, çapraz-doğrulama
-ve eşit-bütçeli arama --- Bölüm~\ref{sec:results}-D) ağaç toplulukları
+ve eşit-bütçeli arama --- Bölüm~\ref{sec:results}D) ağaç toplulukları
 arasındaki tutarlı son-sıradaki konumu için makul bir katkıda bulunan
 açıklama olarak sunulmaktadır, Random Forest'ın bu göreve doğası gereği
 daha az uygun olduğu iddiası olarak değil; daha geniş veya farklı
-yapılandırılmış bir arama bütçesi bu farkı daraltabilir.
+yapılandırılmış bir arama bütçesi bu farkı daraltabilir."""
 
-Son olarak, bu çalışmanın açıklanabilirlik sonuçları, kazanan modelin
+va4 = r"""Son olarak, bu çalışmanın açıklanabilirlik sonuçları, kazanan modelin
 karar mekanizmasının, tek bir keyfi olarak uydurulmuş modelin değil,
 model ailesinin ve altta yatan verinin bir özelliği olarak ele
 alınmasını desteklemektedir. SHAP'ın ilk-5 öznitelik sıralaması,
 LightGBM'in elle-seçilmiş ve arama-bulunmuş konfigürasyonları genelinde
 maddi olarak kararlıdır (Kendall $\tau$ = 0.7652, ilk-10 Jaccard = 0.6667;
-Bölüm~\ref{sec:results}-F) ve SHAP sıralamaları LightGBM ile en yakın rakibi XGBoost arasında
+Bölüm~\ref{sec:results}F) ve SHAP sıralamaları LightGBM ile en yakın rakibi XGBoost arasında
 güçlü biçimde uyuşmaktadır (Kendall $\tau$ = 0.8920, ilk-10 Jaccard =
-0.6667; Bölüm~\ref{sec:results}-G), bağımsız olarak eğitilmiş, mimari
+0.6667; Bölüm~\ref{sec:results}G), bağımsız olarak eğitilmiş, mimari
 olarak farklı iki ağaç topluluğu. SHAP ve LIME birbiriyle keskin biçimde
-uyuşmaz (Kendall $\tau$ = $-$0.0094; Bölüm~\ref{sec:results}-G), ama bu
+uyuşmaz (Kendall $\tau$ = $-$0.0094; Bölüm~\ref{sec:results}G), ama bu
 uyuşmazlığın artık \textit{açıklama yönteminin} bir özelliği olduğu
 gösterilmiştir, kararsız veya keyfi olarak seçilmiş bir modelin değil:
 aynı modele uygulanan iki farklı açıklayıcı uyuşmaz, iki farklı modele
 uygulanan aynı açıklayıcı ise uyuşur. Bu ayrım bu
 çalışmanın raporlanan öznitelik-önem bulgularının ARP-spoofing trafiğinin
-kendisindeki gerçek yapıyı yansıttığına dair en güçlü kanıtıdır.
+kendisindeki gerçek yapıyı yansıttığına dair en güçlü kanıtıdır."""
 
-\subsection{Literatürle Karşılaştırma ve Konumlandırma}
-Bölüm~\ref{sec:related}'de incelenen birkaç çalışma, CICIoT2023-türevli
+for para in (va1, va2, va3, va4):
+    p(cp(para))
+    p()
+
+p(r"\subsection{Literatürle Karşılaştırma ve Konumlandırma}")
+
+vb1 = r"""Bölüm~\ref{sec:related}'de incelenen birkaç çalışma, CICIoT2023-türevli
 görevlerde 90'ların üst sınırında veya \%99'un üzerinde ikili F1
 raporlar --- bu çalışmanın 0.9190'ından belirgin biçimde daha yüksek.
 Bağlamsız sunulduğunda, bu fark bir zayıflık olarak okunur. Onu
 üreten şeye karşı okunduğunda, fark büyük ölçüde bu çalışmanın yaptığı
 ve karşılaştırılan literatürün çoğunun yaptığını raporlamadığı
-metodolojik seçimlerin bir yan ürünüdür.
+metodolojik seçimlerin bir yan ürünüdür."""
 
-Hiçbir tek öznitelik bu görevi tek başına çözmeye yaklaşmaz: eğitim
+vb2 = r"""Hiçbir tek öznitelik bu görevi tek başına çözmeye yaklaşmaz: eğitim
 bölümü üzerinde ikili etikete karşı 39 özniteliğin tümünün
 tek-değişkenli bir taraması, her özniteliğin yönden-bağımsız ROC-AUC'sini
 tek başına kullanarak, en fazla 0.699 bulur (gelişler-arası-süre,
@@ -1730,28 +1902,28 @@ kategorisine göre tam bir yeniden taraması, tam dosyanın satırlarının
 \%8.98'e karşı --- \cite{ref10}'daki toplu rakam neredeyse tamamen bu
 çalışmanın ikili alt kümesinin yapı gereği dışladığı kategorilerden
 kaynaklanmaktadır ve hem toplu rakam hem de kategori kırılımı, karşılaştırma
-denetlenebilir olsun diye raporlanmıştır (Bölüm~\ref{sec:results}-A). Bir
+denetlenebilir olsun diye raporlanmıştır (Bölüm~\ref{sec:results}A). Bir
 etiket-belirsizliği sinyali --- tekilleştirilmiş popülasyonun \%0.08'i,
 özdeş özniteliklere ama karşıt etiketlere sahip
-(Bölüm~\ref{sec:results}-A) --- ölçülmüş ve
+(Bölüm~\ref{sec:results}A) --- ölçülmüş ve
 raporlanmıştır; ne kadar iyi seçilmiş olursa olsun hiçbir sınıflandırıcının
 bu satırları doğru ayırması beklenemez.
 Bu çalışmanın test bölümü tam olarak bir kez
-açılır (Bölüm~\ref{sec:method}-A, \ref{sec:results}-E): öncü-aday-vs-arama-bulunmuş
+açılır (Bölüm~\ref{sec:method}A, \ref{sec:results}E): öncü-aday-vs-arama-bulunmuş
 kararı tamamen doğrulama bölümü üzerinde verilir ve her modelin nihai
 konfigürasyonu, test bölümüne hiç dokunulmadan önce sabitlenir.
 Hiperparametre araması, yalnızca maliyet gerekçesinin aramanın kendisinden
 dışlayacağı model (Random Forest) dahil, karşılaştırılan her ağaç-topluluğu
 ailesi genelinde eşit-bütçelidir ve kendi sonucunun belirli bir tohumun bir yapaylığı olup olmadığını
 kontrol etmek için ikinci bir bağımsız örnekleyici tohumuyla bağımsız
-olarak tekrarlanır (Bölüm~\ref{sec:method}-F, \ref{sec:results}-E).
-Bölüm~\ref{sec:related}-F'nin derlemesi, en yakın on çalışmadan hiçbirinin
+olarak tekrarlanır (Bölüm~\ref{sec:method}F, \ref{sec:results}E).
+Bölüm~\ref{sec:related}F'nin derlemesi, en yakın on çalışmadan hiçbirinin
 karşılaştırılan modeller genelinde eşit-bütçeli bir arama yürütmediğini,
 bir tohum manifestosu yayımlamadığını veya arama-tohumu sağlamlığını
 sınamadığını bulur; çoğu model başına tek bir sabit konfigürasyon
-uydurur.
+uydurur."""
 
-Bunların hiçbiri karşılaştırılan çalışmaların yanlış olduğu iddiası
+vb3 = r"""Bunların hiçbiri karşılaştırılan çalışmaların yanlış olduğu iddiası
 olarak sunulmamaktadır --- çoğu durumda yayımlanmış metinleri, bunu bir
 yönde ya da diğerinde belirlemeye yetecek metodolojik ayrıntı içermez,
 bu Bölüm~\ref{sec:related}'in nicelediği boşluğun kendisidir. Bu çalışmanın
@@ -1761,17 +1933,22 @@ büyütülmemiş bir problem üzerinde, sızıntı-denetimli olmaktan çok
 sızıntısız (leakage-\textit{free}), bir-kez-dokunulmuş, eşit-bütçeli,
 tohum-sağlamlığı-kontrollü bir protokol altında elde edilmiştir, kalan
 indirgenemez belirsizliği doğrudan ölçülüp
-raporlanan veri üzerinde.
+raporlanan veri üzerinde."""
 
-\subsection{Sınırlılıklar}
-Bu çalışma, zararsız trafiğe karşı tek bir saldırı ailesiyle
+for para in (vb1, vb2, vb3):
+    p(cp(para))
+    p()
+
+p(r"\subsection{Sınırlılıklar}")
+
+vc1 = r"""Bu çalışma, zararsız trafiğe karşı tek bir saldırı ailesiyle
 (MITM-ArpSpoofing) sınırlıdır; altı karşılaştırılan model ve kazanan
 açıklama, CICIoT2023'ün diğer 32 saldırı türü üzerinde ne eğitilmiş ne
 de test edilmiştir ve bu ikili görevin ötesinde genelleme hakkında hiçbir
 iddia yapılmaz. Eşit-bütçeli hiperparametre araması, sabit bir 40-denemelik,
 3-katlamalı-çapraz-doğrulama bütçesi altında dört ağaç-topluluğu ailesini
 kapsar; daha büyük bir bütçe veya farklı bir katlama sayısı hâlâ bulunan
-belirli konfigürasyonları kaydırabilir. Bölüm~\ref{sec:results}-F'nin
+belirli konfigürasyonları kaydırabilir. Bölüm~\ref{sec:results}F'nin
 duyarlılık analizi, kazanan modelin öznitelik \textit{sıralamasının} ve
 açıklanabilirlik bulgularının, elle-seçilmiş ve arama-bulunmuş
 konfigürasyonları genelinde büyük ölçüde kararlı olduğunu bulmuştur, ama
@@ -1779,18 +1956,18 @@ hata-örüntüsü etki büyüklükleri tam olarak konfigürasyondan-bağımsız
 değildir --- en büyük kayma (0.1098), on altı grup-çifti karşılaştırmasından
 üçünde nitel yorumu değiştirecek kadar büyüktü --- bu nedenle bu sağlamlık
 iddiası, yalnızca sıralama-düzeyi uyuşmadan varsayılmak yerine kısmi,
-tam olmayan olarak raporlanmıştır. Bölüm~\ref{sec:method}-F'nin
-ikinci-tohumlu yeniden çalıştırması (Bölüm~\ref{sec:results}-D, \ref{sec:results}-E),
+tam olmayan olarak raporlanmıştır. Bölüm~\ref{sec:method}F'nin
+ikinci-tohumlu yeniden çalıştırması (Bölüm~\ref{sec:results}D, \ref{sec:results}E),
 aramanın kendi sonucunun örnekleyicinin tohumuna duyarlı olup olmadığını,
 yalnızca ilan etmek yerine doğrudan kontrol eder. LIME'ın toplu öznitelik
 sıralaması, SHAP'ın aksiyomlarına benzer bir toplama garantisi olmayan,
 örnek-başına yerel vekil katsayılarının bir ortalamasıdır
-(Bölüm~\ref{sec:method}-H); bu çalışmanın kararlılık ölçümü LIME'ın
+(Bölüm~\ref{sec:method}H); bu çalışmanın kararlılık ölçümü LIME'ın
 \textit{kendiliğinden}-uyuşmasını niceler, ama hangi açıklayıcının
 modelin ``gerçek'' mekanizmasına daha yakın olduğunu tek başına
 belirlemez, bu, yalnızca-atfetme (attribution-only) bir analizin
 kapsamı dışında bir sorudur ve çapraz-model SHAP kontrolü
-(Bölüm~\ref{sec:method}-H, \ref{sec:results}-G) iki modelin açıklamaları
+(Bölüm~\ref{sec:method}H, \ref{sec:results}G) iki modelin açıklamaları
 arasındaki uyuşmayı kurar, herhangi bir açıklama ile yalnızca-atfetme
 tabanlı hiçbir yöntemin kuramayacağı bir temel-gerçek nedensel mekanizma
 arasındaki uyuşmayı değil. Bölüm~\ref{sec:related}'in altında yatan
@@ -1801,29 +1978,34 @@ kaynaklardan alınan dergi çeyreklik bilgisi canlı bir JCR aramasıyla tam
 olarak eşleşmeyebilir ve derleme, Tablo~\ref{tab:related}'teki on-çalışmalı
 karşılaştırma matrisinden daha geniş olsa da, kapsamlı olduğu
 varsayılamaz. Tam yinelenen satırlar bölmeden \textit{önce}
-kaldırılır (Bölüm~\ref{sec:method}-A) ve sıfır kalan bölümler-arası örtüşme
-doğrulanır (Bölüm~\ref{sec:results}-A). Ayrı, daha küçük etiket-belirsiz
+kaldırılır (Bölüm~\ref{sec:method}A) ve sıfır kalan bölümler-arası örtüşme
+doğrulanır (Bölüm~\ref{sec:results}A). Ayrı, daha küçük etiket-belirsiz
 satırlar olgusu (özdeş öznitelikler, farklı etiketler;
-Bölüm~\ref{sec:results}-A) bir sızıntı yapaylığı değil bir veri-kalitesi
+Bölüm~\ref{sec:results}A) bir sızıntı yapaylığı değil bir veri-kalitesi
 tavanıdır ve tasarım gereği korunur. Model seçimi için kullanılan
 belirsizlik aralıkları (beş-katlamalı çapraz doğrulama ve eşleştirilmiş
 bootstrap), veri-örnekleme ve test-örnekleme varyansını yakalar ama tek
 başlarına sabit bir veri kümesinden eğitim rastgeleliğini yakalamaz;
 kazanan konfigürasyonun doğrudan,
 20-tohumlu bir eğitim-varyansı kontrolü eklenmiştir
-(Bölüm~\ref{sec:method}-G, \ref{sec:results}-E), ancak kontrol yalnızca
+(Bölüm~\ref{sec:method}G, \ref{sec:results}E), ancak kontrol yalnızca
 kazanan modelin kendi nihai konfigürasyonuna uygulanır, karşılaştırılan
 her modele değil. Eşleştirilmiş bootstrap prosedürünün kendisi, test
 bölümünü yeniden örneklerken hâlâ satır-düzeyi bağımsızlığı varsayar; tam
 yinelenen satırlar bölmeden önce kaldırıldığından, bu varsayım
 yakından karşılanır, ama kalan
-etiket-belirsiz satırlar (Bölüm~\ref{sec:results}-A) onun tam olarak
+etiket-belirsiz satırlar (Bölüm~\ref{sec:results}A) onun tam olarak
 karşılanmadığı anlamına gelir ve raporlanan güven aralıkları bu nedenle
 tamamen bağımsız satırlar altında olacağından marjinal olarak daha dar
-kalabilir.
+kalabilir."""
 
-\section{Sonuç ve Gelecek Çalışmalar}\label{sec:conclusion}
-Bu çalışma, ``hangi model en iyi'' sorusundan daha dar bir soruyu
+p(cp(vc1))
+p()
+
+# ------------------------------------------------------------- BÖLÜM VI
+p(r"\section{Sonuç ve Gelecek Çalışmalar}\label{sec:conclusion}")
+
+vi1 = r"""Bu çalışma, ``hangi model en iyi'' sorusundan daha dar bir soruyu
 yanıtlamaya çıktı: denetimli, açıklanmış bir protokol verildiğinde ---
 eğitim-test sızıntısını yalnızca ölçülmüş olmaktan çok yapısal olarak
 imkânsız kılan bölme-öncesi tekilleştirme, gerçekçi her rakip genelinde
@@ -1833,9 +2015,9 @@ tasarımına uygun bir eşleştirilmiş bootstrap güven aralığı, eğitim-toh
 varyansının doğrudan bir ölçümü ve hem birbirlerine hem de iki bağımsız
 model genelinde çapraz kontrol edilen iki bağımsız açıklanabilirlik
 yöntemi --- CICIoT2023 üzerinde ARP spoofing tespiti üzerine bir
-model-seçim kararı hakkında dürüstçe ne iddia edilebilir?
+model-seçim kararı hakkında dürüstçe ne iddia edilebilir?"""
 
-Kalibre edilmiş cevap şudur: LightGBM, kendi eşit-bütçeli
+vi2 = r"""Kalibre edilmiş cevap şudur: LightGBM, kendi eşit-bütçeli
 arama-bulunmuş konfigürasyonu altında, karşılaştırılan altı model
 ailesi arasında en yüksek test-bölümü F1'ine ulaşır (0.9190, \%95 GA
 [0.9170, 0.9209]), ölçülmüş-ve-açıklanmış \%2.19 yerine sıfır yapısal
@@ -1871,9 +2053,14 @@ genişletebilir, burada iki artırma çerçevesi için gözlemlenen
 ailelerine uzayıp uzamadığını sınayabilir ve daha büyük veya farklı
 yapılandırılmış bir hiperparametre-arama bütçesinin Random Forest'ın
 nispeten yüksek seçim-varyansı farkını daraltıp daraltmadığını
-değerlendirebilir.
+değerlendirebilir."""
 
-\section*{Tekrarlanabilirlik ve Araştırma Dosyaları}
+for para in (vi1, vi2):
+    p(cp(para))
+    p()
+
+# ---------------------------------------------------- VERİ VE KOD ERİŞİMİ
+p(r"""\section*{Tekrarlanabilirlik ve Araştırma Dosyaları}
 
 Bu makalede açıklanan her adımı uygulayan tam kaynak kodu, tohum
 manifestosu, bölme şartnamesi ve bölme-doğrulama raporuyla birlikte,
@@ -1884,9 +2071,12 @@ kopyası sağlanacaktır.
 
 \begin{itemize}
   \item \textbf{Kod deposu:} \url{https://github.com/mridvannahya/arp-spoofing-ciciot2023}
-  \item \textbf{Veri ve ek dosyalar:} [Google Drive URL]
-  \item \textbf{Kod sürümü:} commit \texttt{[hash]}, sürüm
-        \texttt{[tag]}, [tarih] tarihli
+  \item \textbf{Veri ve ek dosyalar:} yukarıdaki kod deposunun içinde
+        (\texttt{results/tables\_v2/}); ham CICIoT2023 veri kümesinin
+        kendisi doğrudan orijinal yayıncısından temin edilir (aşağıdaki
+        Veri kümesi maddesine bakınız), burada yeniden barındırılmaz.
+  \item \textbf{Kod sürümü:} commit \texttt{1c024fb}, sürüm
+        \texttt{v1.0}, 2026-08-25 tarihli
   \item \textbf{Veri kümesi:} CICIoT2023, Kanada Siber Güvenlik
         Enstitüsü tarafından kamuya açık olarak yayınlanmıştır~\cite{ref7};
         bu çalışma ondan türetilmiş bir ikili alt küme (zararsız $+$
@@ -1902,9 +2092,10 @@ NumPy 2.4.4, scikit-learn 1.8.0, SciPy 1.17.1, imbalanced-learn 0.14.1,
 LightGBM 4.6.0, XGBoost 3.2.0, CatBoost 1.2.10, matplotlib 3.10.9,
 seaborn 0.13.2, SHAP 0.52.0, LIME 0.2.0.1 ve Optuna 4.9.0.
 İşlem hattının herhangi bir yerinde kullanılan her rastgele tohum,
-deponun tohum manifestosunda listelenmiştir.
+deponun tohum manifestosunda listelenmiştir.""")
+p()
 
-\section*{Yazar Katkıları (CRediT)}
+p(r"""\section*{Yazar Katkıları (CRediT)}
 
 \textbf{Kavramsallaştırma:} M.\,R.\ Nahya.
 \textbf{Metodoloji:} M.\,R.\ Nahya.
@@ -1917,9 +2108,10 @@ deponun tohum manifestosunda listelenmiştir.
 \textbf{Yazım --- gözden geçirme ve düzenleme:} U.\,A.\ Zeybek.
 \textbf{Görselleştirme:} U.\,A.\ Zeybek.
 \textbf{Danışmanlık:} Mustafa Furkan Ceylan.
-\textbf{Proje yönetimi:} M.\,R.\ Nahya.
+\textbf{Proje yönetimi:} M.\,R.\ Nahya.""")
+p()
 
-\section*{Beyanlar}
+p(r"""\section*{Beyanlar}
 
 \textbf{Çıkar çatışması:} Yazarlar, bu makalede raporlanan çalışmayı
 etkilemiş gibi görünebilecek herhangi bir rekabetçi mali çıkarları veya
@@ -1945,79 +2137,94 @@ sırasında yazarlar, veri işleme ve analiz kodlarının hazırlanmasında ve
 LaTeX belge hazırlığında Claude'dan (Anthropic) yararlanmıştır.
 Deneysel tasarım, metodoloji ve sonuçların yorumlanması yazarlara
 aittir. Yazarlar yapay zekâ yardımıyla üretilen tüm içeriği gözden
-geçirip doğrulamış ve nihai metnin tüm sorumluluğunu üstlenmiştir.
+geçirip doğrulamış ve nihai metnin tüm sorumluluğunu üstlenmiştir.""")
+p()
 
-\clearpage
+# ------------------------------------------------------------ (Ek A/B çıkarıldı;
+# Karar Kaydı tablosu build_ek_materyal_tr.py -> ek_materyal_tr.tex'e
+# taşındı (ayrı ek materyal PDF'i). Değişiklik Günlüğü + Boşluk
+# Doğrulama Skoru paper/arsiv/eski_ek_B_changelog_ve_gap_score.md'ye
+# arşivlendi, hiçbir yerde yayınlanmıyor. Bkz. AJAN_PROMPT_v2_TAM.md Görev B.
+# --------------------------------------------------------------- KAYNAKLAR
+# NOT: Kaynakça, akademik gelenek gereği özgün (İngilizce) dilinde
+# bırakılmıştır; içerik ve sıra build_main_tex.py'deki İngilizce sürümle
+# (Faz-4 sonrası, tam citation-order yeniden numaralandırma geçişinden
+# sonraki) birebir aynıdır.
+p(r"\clearpage")
+p()
+p(r"\begin{thebibliography}{33}")
 
-\begin{thebibliography}{33}
-\bibitem{ref4}
-F. Mvah, V. Kengne Tchendji, C. Tayou Djamegni, A. H. Anwar, D. K. Tosh, and C. Kamhoua, ``GaTeBaSep: game theory-based security protocol against ARP spoofing attacks in software-defined networks,'' \textit{International Journal of Information Security}, vol.~23, no.~1, pp.~373--387, 2024.
-\bibitem{ref1}
-S. Majumder, M. K. Deb Barma, and A. Saha, ``ARP spoofing detection using machine learning classifiers: an experimental study,'' \textit{Knowledge and Information Systems}, vol.~67, no.~1, pp.~727--766, 2025, doi: 10.1007/s10115-024-02219-y.
-\bibitem{ref2}
-M. M. Alani, A. I. Awad, and E. Barka, ``ARP-PROBE: An ARP spoofing detector for Internet of Things networks using explainable deep learning,'' \textit{Internet of Things}, vol.~23, art.~100861, 2023.
-\bibitem{ref3}
-V. Vajrobol, G. J. Saxena, A. Pundir, S. Singh, B. B. Gupta, A. Gaurav, and M. Rahaman, ``Identify spoofing attacks in Internet of Things (IoT) environments using machine learning algorithms,'' \textit{Journal of High Speed Networks}, vol.~31, no.~1, pp.~61--70, 2025.
-\bibitem{ref5}
-M. Kumar and C. S. Dash, ``Detecting and Preventing ARP Spoofing Attacks Using Real-Time Data Analysis and Machine Learning,'' \textit{International Journal of Innovative Research in Computer Science and Technology}, vol.~12, no.~5, pp.~47--55, 2024.
-\bibitem{ref6}
-S. Soltani, A. Asghari, H. Azgomi, and A. Forestiero, ``ARP spoofing detection using coral reefs optimization algorithm and MLP network,'' \textit{Neural Computing and Applications}, vol.~38, art.~358, 2026, doi: 10.1007/s00521-026-12040-z.
-\bibitem{ref7}
-E. C. P. Neto, S. Dadkhah, R. Ferreira, A. Zohourian, R. Lu, and A. A. Ghorbani, ``CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment,'' \textit{Sensors}, vol.~23, no.~13, art.~5941, 2023.
-\bibitem{ref8}
-W. Chen, H. Yang, L. Yin, and X. Luo, ``Large-scale IoT attack detection scheme based on LightGBM and feature selection using an improved salp swarm algorithm,'' \textit{Scientific Reports}, vol.~14, art.~19165, 2024.
-\bibitem{ref9}
-M. Houichi, F. Jaidi, and A. Bouhoula, ``Enhancing Smart City Security: An Intrusion Detection System Using Machine Learning Methods With the UNB CIC IoT 2023 Dataset,'' \textit{IET Smart Cities}, vol.~7, no.~1, art.~e70014, 2025.
-\bibitem{ref10}
-K. S. Adewole, A. Jacobsson, and P. Davidsson, ``Intrusion Detection Framework for Internet of Things with Rule Induction for Model Explanation,'' \textit{Sensors}, vol.~25, no.~6, art.~1845, 2025.
-\bibitem{ref11}
-M. Abd Elaziz, I. A. Fares, A. Dahou, and M. Shrahili, ``Federated learning framework for IoT intrusion detection using tab transformer and nature-inspired hyperparameter optimization,'' \textit{Frontiers in Big Data}, vol.~8, art.~1526480, 2025.
-\bibitem{ref12}
-C. E. L. Asry, I. Benchaji, S. Douzi, and B. E. L. Ouahidi, ``Enhancing cybersecurity: A high-performance intrusion detection approach through boosting minority class recognition,'' \textit{PLOS ONE}, vol.~20, no.~3, art.~e0317346, 2025.
-\bibitem{ref14}
-S. Kapoor and A. Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science,'' \textit{Patterns}, vol.~4, no.~9, art.~100804, 2023.
-\bibitem{ref15}
-N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer, ``SMOTE: Synthetic Minority Over-sampling Technique,'' \textit{Journal of Artificial Intelligence Research}, vol.~16, pp.~321--357, 2002, doi: 10.1613/jair.953.
-\bibitem{ref13}
-J. Dem\v{s}ar, ``Statistical Comparisons of Classifiers over Multiple Data Sets,'' \textit{Journal of Machine Learning Research}, vol.~7, no.~1, pp.~1--30, 2006.
-\bibitem{ref16}
-B. Efron, ``Bootstrap methods: another look at the jackknife,'' \textit{The Annals of Statistics}, vol.~7, no.~1, pp.~1--26, 1979, doi: 10.1214/aos/1176344552.
-\bibitem{ref17}
-J. Davis and M. Goadrich, ``The Relationship Between Precision-Recall and ROC Curves,'' in \textit{Proc. 23rd Int. Conf. Machine Learning (ICML)}, 2006, pp.~233--240.
-\bibitem{ref18}
-T. Saito and M. Rehmsmeier, ``The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets,'' \textit{PLOS ONE}, vol.~10, no.~3, art.~e0118432, 2015.
-\bibitem{ref21}
-S. M. Lundberg and S.-I. Lee, ``A Unified Approach to Interpreting Model Predictions,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017.
-\bibitem{ref22}
-M. T. Ribeiro, S. Singh, and C. Guestrin, ``\,`Why Should I Trust You?': Explaining the Predictions of Any Classifier,'' in \textit{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)}, 2016, pp.~1135--1144, doi: 10.1145/2939672.2939778.
-\bibitem{ref24}
-D. Gaspar, P. Silva, and C. Silva, ``Explainable AI for Intrusion Detection Systems: LIME and SHAP Applicability on Multi-Layer Perceptron,'' \textit{IEEE Access}, vol.~12, pp.~30164--30175, 2024.
-\bibitem{ref25}
-P. Hermosilla, S. Berr\'ios, and H. Allende-Cid, ``Explainable AI for Forensic Analysis: A Comparative Study of SHAP and LIME in Intrusion Detection Models,'' \textit{Applied Sciences}, vol.~15, art.~7329, 2025.
-\bibitem{ref23}
-G. Visani, E. Bagli, F. Chesani, A. Poluzzi, and D. Capuzzo, ``Statistical stability indices for LIME: Obtaining reliable explanations for machine learning models,'' \textit{Journal of the Operational Research Society}, vol.~73, no.~1, pp.~91--101, 2022.
-\bibitem{ref26}
-V. Z. Mohale and I. C. Obagbuwa, ``A systematic review on the integration of explainable artificial intelligence in intrusion detection systems to enhancing transparency and interpretability in cybersecurity,'' \textit{Frontiers in Artificial Intelligence}, vol.~8, art.~1526221, 2025.
-\bibitem{ref20}
-G. C. Cawley and N. L. C. Talbot, ``On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation,'' \textit{Journal of Machine Learning Research}, vol.~11, pp.~2079--2107, 2010.
-\bibitem{ref31}
-N. Cliff, ``Dominance statistics: Ordinal analyses to answer ordinal questions,'' \textit{Psychological Bulletin}, vol.~114, no.~3, pp.~494--509, 1993.
-\bibitem{ref32}
-J. Romano, J. D. Kromrey, J. Coraggio, and J. Skowronek, ``Appropriate statistics for ordinal level data: Should we really be using t-test and Cohen's d for evaluating group differences on the NSSE and other surveys?'' in \textit{Proc. Annual Meeting of the Florida Association of Institutional Research}, 2006, pp.~1--33.
-\bibitem{ref33}
-A. Kraskov, H. St\"{o}gbauer, and P. Grassberger, ``Estimating mutual information,'' \textit{Physical Review E}, vol.~69, art.~066138, 2004.
-\bibitem{ref27}
-T. Chen and C. Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' in \textit{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)}, 2016, pp.~785--794, doi: 10.1145/2939672.2939785.
-\bibitem{ref28}
-G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu, ``LightGBM: A Highly Efficient Gradient Boosting Decision Tree,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017, pp.~3149--3157.
-\bibitem{ref29}
-L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush, and A. Gulin, ``CatBoost: unbiased boosting with categorical features,'' in \textit{Advances in Neural Information Processing Systems 31 (NeurIPS)}, 2018, pp.~6639--6649.
-\bibitem{ref30}
-L. Breiman, ``Random Forests,'' \textit{Machine Learning}, vol.~45, no.~1, pp.~5--32, 2001, doi: 10.1023/A:1010933404324.
-\bibitem{ref34}
-T. Akiba, S. Sano, T. Yanase, T. Ohta, and M. Koyama, ``Optuna: A Next-Generation Hyperparameter Optimization Framework,'' in \textit{Proc. 25th ACM SIGKDD Int. Conf. Knowledge Discovery \& Data Mining (KDD)}, 2019, pp.~2623--2631.
-\bibitem{ref19}
-S. Raschka, ``Model Evaluation, Model Selection, and Algorithm Selection in Machine Learning,'' \textit{arXiv:1811.12808}, 2018.
-\end{thebibliography}
+refs = [
+("ref4", r"F. Mvah, V. Kengne Tchendji, C. Tayou Djamegni, A. H. Anwar, D. K. Tosh, and C. Kamhoua, ``GaTeBaSep: game theory-based security protocol against ARP spoofing attacks in software-defined networks,'' \textit{International Journal of Information Security}, vol.~23, no.~1, pp.~373--387, 2024."),
+("ref1", r"S. Majumder, M. K. Deb Barma, and A. Saha, ``ARP spoofing detection using machine learning classifiers: an experimental study,'' \textit{Knowledge and Information Systems}, vol.~67, no.~1, pp.~727--766, 2025, doi: 10.1007/s10115-024-02219-y."),
+("ref2", r"M. M. Alani, A. I. Awad, and E. Barka, ``ARP-PROBE: An ARP spoofing detector for Internet of Things networks using explainable deep learning,'' \textit{Internet of Things}, vol.~23, art.~100861, 2023."),
+("ref3", r"V. Vajrobol, G. J. Saxena, A. Pundir, S. Singh, B. B. Gupta, A. Gaurav, and M. Rahaman, ``Identify spoofing attacks in Internet of Things (IoT) environments using machine learning algorithms,'' \textit{Journal of High Speed Networks}, vol.~31, no.~1, pp.~61--70, 2025."),
+("ref5", r"M. Kumar and C. S. Dash, ``Detecting and Preventing ARP Spoofing Attacks Using Real-Time Data Analysis and Machine Learning,'' \textit{International Journal of Innovative Research in Computer Science and Technology}, vol.~12, no.~5, pp.~47--55, 2024."),
+("ref6", r"S. Soltani, A. Asghari, H. Azgomi, and A. Forestiero, ``ARP spoofing detection using coral reefs optimization algorithm and MLP network,'' \textit{Neural Computing and Applications}, vol.~38, art.~358, 2026, doi: 10.1007/s00521-026-12040-z."),
+("ref7", r"E. C. P. Neto, S. Dadkhah, R. Ferreira, A. Zohourian, R. Lu, and A. A. Ghorbani, ``CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment,'' \textit{Sensors}, vol.~23, no.~13, art.~5941, 2023."),
+("ref8", r"W. Chen, H. Yang, L. Yin, and X. Luo, ``Large-scale IoT attack detection scheme based on LightGBM and feature selection using an improved salp swarm algorithm,'' \textit{Scientific Reports}, vol.~14, art.~19165, 2024."),
+("ref9", r"M. Houichi, F. Jaidi, and A. Bouhoula, ``Enhancing Smart City Security: An Intrusion Detection System Using Machine Learning Methods With the UNB CIC IoT 2023 Dataset,'' \textit{IET Smart Cities}, vol.~7, no.~1, art.~e70014, 2025."),
+("ref10", r"K. S. Adewole, A. Jacobsson, and P. Davidsson, ``Intrusion Detection Framework for Internet of Things with Rule Induction for Model Explanation,'' \textit{Sensors}, vol.~25, no.~6, art.~1845, 2025."),
+("ref11", r"M. Abd Elaziz, I. A. Fares, A. Dahou, and M. Shrahili, ``Federated learning framework for IoT intrusion detection using tab transformer and nature-inspired hyperparameter optimization,'' \textit{Frontiers in Big Data}, vol.~8, art.~1526480, 2025."),
+("ref12", r"C. E. L. Asry, I. Benchaji, S. Douzi, and B. E. L. Ouahidi, ``Enhancing cybersecurity: A high-performance intrusion detection approach through boosting minority class recognition,'' \textit{PLOS ONE}, vol.~20, no.~3, art.~e0317346, 2025."),
+("ref14", r"S. Kapoor and A. Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science,'' \textit{Patterns}, vol.~4, no.~9, art.~100804, 2023."),
+("ref15", r"N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer, ``SMOTE: Synthetic Minority Over-sampling Technique,'' \textit{Journal of Artificial Intelligence Research}, vol.~16, pp.~321--357, 2002, doi: 10.1613/jair.953."),
+("ref13", r"J. Dem\v{s}ar, ``Statistical Comparisons of Classifiers over Multiple Data Sets,'' \textit{Journal of Machine Learning Research}, vol.~7, no.~1, pp.~1--30, 2006."),
+("ref16", r"B. Efron, ``Bootstrap methods: another look at the jackknife,'' \textit{The Annals of Statistics}, vol.~7, no.~1, pp.~1--26, 1979, doi: 10.1214/aos/1176344552."),
+("ref17", r"J. Davis and M. Goadrich, ``The Relationship Between Precision-Recall and ROC Curves,'' in \textit{Proc. 23rd Int. Conf. Machine Learning (ICML)}, 2006, pp.~233--240."),
+("ref18", r"T. Saito and M. Rehmsmeier, ``The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets,'' \textit{PLOS ONE}, vol.~10, no.~3, art.~e0118432, 2015."),
+("ref21", r"S. M. Lundberg and S.-I. Lee, ``A Unified Approach to Interpreting Model Predictions,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017."),
+("ref22", r"M. T. Ribeiro, S. Singh, and C. Guestrin, ``\,`Why Should I Trust You?': Explaining the Predictions of Any Classifier,'' in \textit{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)}, 2016, pp.~1135--1144, doi: 10.1145/2939672.2939778."),
+("ref24", r"D. Gaspar, P. Silva, and C. Silva, ``Explainable AI for Intrusion Detection Systems: LIME and SHAP Applicability on Multi-Layer Perceptron,'' \textit{IEEE Access}, vol.~12, pp.~30164--30175, 2024."),
+("ref25", r"P. Hermosilla, S. Berr\'ios, and H. Allende-Cid, ``Explainable AI for Forensic Analysis: A Comparative Study of SHAP and LIME in Intrusion Detection Models,'' \textit{Applied Sciences}, vol.~15, art.~7329, 2025."),
+("ref23", r"G. Visani, E. Bagli, F. Chesani, A. Poluzzi, and D. Capuzzo, ``Statistical stability indices for LIME: Obtaining reliable explanations for machine learning models,'' \textit{Journal of the Operational Research Society}, vol.~73, no.~1, pp.~91--101, 2022."),
+("ref26", r"V. Z. Mohale and I. C. Obagbuwa, ``A systematic review on the integration of explainable artificial intelligence in intrusion detection systems to enhancing transparency and interpretability in cybersecurity,'' \textit{Frontiers in Artificial Intelligence}, vol.~8, art.~1526221, 2025."),
+("ref20", r"G. C. Cawley and N. L. C. Talbot, ``On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation,'' \textit{Journal of Machine Learning Research}, vol.~11, pp.~2079--2107, 2010."),
+("ref31", r"N. Cliff, ``Dominance statistics: Ordinal analyses to answer ordinal questions,'' \textit{Psychological Bulletin}, vol.~114, no.~3, pp.~494--509, 1993."),
+("ref32", r"J. Romano, J. D. Kromrey, J. Coraggio, and J. Skowronek, ``Appropriate statistics for ordinal level data: Should we really be using t-test and Cohen's d for evaluating group differences on the NSSE and other surveys?'' in \textit{Proc. Annual Meeting of the Florida Association of Institutional Research}, 2006, pp.~1--33."),
+("ref33", r"A. Kraskov, H. St\"{o}gbauer, and P. Grassberger, ``Estimating mutual information,'' \textit{Physical Review E}, vol.~69, art.~066138, 2004."),
+("ref27", r"T. Chen and C. Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' in \textit{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)}, 2016, pp.~785--794, doi: 10.1145/2939672.2939785."),
+("ref28", r"G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu, ``LightGBM: A Highly Efficient Gradient Boosting Decision Tree,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017, pp.~3149--3157."),
+("ref29", r"L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush, and A. Gulin, ``CatBoost: unbiased boosting with categorical features,'' in \textit{Advances in Neural Information Processing Systems 31 (NeurIPS)}, 2018, pp.~6639--6649."),
+("ref30", r"L. Breiman, ``Random Forests,'' \textit{Machine Learning}, vol.~45, no.~1, pp.~5--32, 2001, doi: 10.1023/A:1010933404324."),
+("ref34", r"T. Akiba, S. Sano, T. Yanase, T. Ohta, and M. Koyama, ``Optuna: A Next-Generation Hyperparameter Optimization Framework,'' in \textit{Proc. 25th ACM SIGKDD Int. Conf. Knowledge Discovery \& Data Mining (KDD)}, 2019, pp.~2623--2631."),
+("ref19", r"S. Raschka, ``Model Evaluation, Model Selection, and Algorithm Selection in Machine Learning,'' \textit{arXiv:1811.12808}, 2018."),
+]
 
-\end{document}
+for key, text in refs:
+    p(r"\bibitem{" + key + "}")
+    p(text)
+
+p(r"\end{thebibliography}")
+p()
+
+p(r"\end{document}")
+
+final_text = "\n".join(W) + "\n"
+
+# İngilizce sürümle özdeş: "$$ ... \eqno{(N)} $$" (plain-TeX display+eqno)
+# yapısını amsmath-güvenli "\begin{equation*} ... \tag{N} \end{equation*}"
+# biçimine dönüştür.
+def _eq_repl(m):
+    body = m.group(1).strip()
+    num = m.group(2).strip("()")
+    return r"\begin{equation*}" + "\n" + body + r"\tag{" + num + "}" + "\n" + r"\end{equation*}"
+
+final_text = re.sub(
+    r"\$\$(.*?)\\eqno\{(\((?:\d+|[ivx]+)\))\}\$\$",
+    _eq_repl,
+    final_text,
+    flags=re.S,
+)
+
+# "Bölüm~\ref{sec:xxx}G" -> "Bölüm~\ref{sec:xxx}-G" (İngilizce sürümle
+# aynı düzeltme: bölüm numarası ile alt-bölüm harfi arasına tire ekle).
+final_text = re.sub(
+    r"(\\ref\{sec:[a-zA-Z]+\})([A-H])\b",
+    r"\1-\2",
+    final_text,
+)
+
+with open(OUT_PATH, "w", encoding="utf-8") as f:
+    f.write(final_text)
+print("wrote", OUT_PATH, "(%d lines)" % len(W))

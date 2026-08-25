@@ -1,0 +1,40 @@
+oznitelik,lime_sira_el,lime_sira_nihai
+SSH,1,1
+ece_flag_number,2,4
+DHCP,3,6
+cwr_flag_number,4,5
+rst_count,5,7
+rst_flag_number,6,9
+IGMP,7,8
+Max,8,3
+Min,9,2
+ICMP,10,10
+fin_flag_number,11,12
+fin_count,12,11
+HTTP,13,17
+ARP,14,16
+IRC,15,15
+IAT,16,21
+syn_count,17,14
+syn_flag_number,18,13
+Protocol Type,19,18
+DNS,20,19
+Time_To_Live,21,24
+Std,22,26
+Tot sum,23,23
+UDP,24,28
+AVG,25,22
+Variance,26,27
+Rate,27,20
+psh_flag_number,28,31
+Tot size,29,30
+HTTPS,30,29
+ack_flag_number,31,33
+Header_Length,32,25
+TCP,33,32
+ack_count,34,34
+Telnet,35,35
+SMTP,36,36
+IPv,37,37
+LLC,38,38
+Number,39,39

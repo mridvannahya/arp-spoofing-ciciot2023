@@ -1,0 +1,7 @@
+oznitelik,cliffs_delta,mutual_information,max_abs_spearman,max_spearman_ile,vif,sabit_deger_orani,KABUL
+arp_isolation_score,0.0,0.00014,0.0236,Protocol Type,1.02,0.9999,False
+arp_without_dhcp,0.0518,0.01353,0.9837,ARP,3.82,0.8434,False
+size_cv,0.11249999701976776,0.12526,0.667,Variance,3.14,0.0631,False
+ttl_deviation,0.1809999942779541,0.07173,0.641,Time_To_Live,1.89,0.0818,True
+header_to_size_ratio,0.24560000002384186,0.14397,0.9518,AVG,3.93,0.0424,False
+size_range_ratio,0.19110000133514404,0.15531,0.6354,Variance,2.93,0.0631,True

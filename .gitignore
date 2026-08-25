@@ -1,6 +1,9 @@
-# Data and heavy results — hosted separately (see paper's Reproducibility section)
-CICIOT23/3.çalışma/data/
-CICIOT23/3.çalışma/results/
+# Data and heavy results — too large for the repo (see paper's Reproducibility
+# section). tables_v2 is the one exception: small, and is the derived-results
+# supplementary artifact the paper's "Data and supplementary files" line points to.
+CICIOT23/ArpSpoofing-CICIOT23/data/
+CICIOT23/ArpSpoofing-CICIOT23/results/*
+!CICIOT23/ArpSpoofing-CICIOT23/results/tables_v2/
 
 # Reference literature PDFs sitting loose at the top level (not part of
 # the reproducible artifact; paper PDFs under 3.çalışma/paper/ are nested

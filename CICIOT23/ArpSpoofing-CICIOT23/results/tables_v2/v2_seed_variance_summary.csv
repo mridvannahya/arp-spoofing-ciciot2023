@@ -1,0 +1,12 @@
+,deger
+kazanan_model,LightGBM
+n_tohum,20
+f1_ortalama,0.919
+f1_std,0.0003
+f1_min,0.9187
+f1_max,0.9198
+birincil_konfig_f1_seed42_bootstrap_nokta,0.919
+en_yakin_rakip,XGBoost
+en_yakin_rakip_f1,0.9182
+kazanan_rakip_marji,0.0008
+marj_tohum_std_orani,2.81

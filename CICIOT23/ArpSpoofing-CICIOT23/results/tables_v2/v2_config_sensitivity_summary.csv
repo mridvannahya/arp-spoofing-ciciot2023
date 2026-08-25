@@ -1,0 +1,10 @@
+,deger
+shap_vs_gain_kendall_tau_nihai,0.7247
+shap_kendall_tau_el_vs_nihai,0.7652
+shap_top10_jaccard_el_vs_nihai,0.6667
+lime_kendall_tau_el_vs_nihai,0.8516
+lime_kararlilik_el_secilmis,0.3658
+lime_kararlilik_el_secilmis_std,0.0428
+lime_kararlilik_nihai,0.3743
+lime_kararlilik_nihai_std,0.0817
+error_pattern_max_abs_fark,0.1098

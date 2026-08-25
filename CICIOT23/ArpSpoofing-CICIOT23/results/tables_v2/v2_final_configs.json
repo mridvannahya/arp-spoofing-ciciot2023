@@ -1,0 +1,77 @@
+{
+  "LogisticRegression": {
+    "params": {
+      "C": 100
+    },
+    "esik": 0.3696,
+    "kaynak": "el-secilmis"
+  },
+  "RandomForest": {
+    "params": {
+      "n_estimators": 204,
+      "max_depth": 15,
+      "min_samples_split": 13,
+      "min_samples_leaf": 1,
+      "max_features": 0.616619241616621,
+      "max_samples": 0.9978549134500156,
+      "min_impurity_decrease": 1.92288526139729e-05,
+      "criterion": "log_loss"
+    },
+    "esik": 0.3914,
+    "kaynak": "arama-konfig (dogrudan, v1 metodolojisiyle tutarli)"
+  },
+  "XGBoost": {
+    "params": {
+      "n_estimators": 336,
+      "learning_rate": 0.10326587411565274,
+      "max_depth": 12,
+      "min_child_weight": 6,
+      "subsample": 0.8347225910617088,
+      "colsample_bytree": 0.6854123241424025,
+      "reg_alpha": 6.145326970254058e-07,
+      "reg_lambda": 0.5565037783983507
+    },
+    "esik": 0.4571,
+    "kaynak": "arama-konfig (dogrudan, v1 metodolojisiyle tutarli)"
+  },
+  "LightGBM": {
+    "params": {
+      "n_estimators": 375,
+      "learning_rate": 0.0987685654513234,
+      "num_leaves": 207,
+      "max_depth": 13,
+      "min_child_samples": 68,
+      "subsample": 0.999777243039575,
+      "colsample_bytree": 0.7144738964791417,
+      "reg_alpha": 0.03079703168335285,
+      "reg_lambda": 2.6934572591055333e-06
+    },
+    "esik": 0.4307,
+    "kaynak": "arama-konfig (validation bootstrap ile dogrulandi)"
+  },
+  "CatBoost": {
+    "params": {
+      "iterations": 332,
+      "learning_rate": 0.16842910055611132,
+      "depth": 10,
+      "l2_leaf_reg": 5.150521281704072,
+      "subsample": 0.84858969350016,
+      "random_strength": 2.7331003384024574e-07,
+      "border_count": 177,
+      "rsm": 0.8672362896755741
+    },
+    "esik": 0.4391,
+    "kaynak": "arama-konfig (dogrudan, v1 metodolojisiyle tutarli)"
+  },
+  "MLP": {
+    "params": {
+      "hidden_layer_sizes": [
+        64,
+        32,
+        16
+      ]
+    },
+    "esik": 0.4598,
+    "kaynak": "el-secilmis"
+  }
+}

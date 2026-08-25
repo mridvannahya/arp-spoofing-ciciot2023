@@ -1,0 +1,17 @@
+oznitelik,karsilastirma,delta_el_secilmis,delta_nihai,fark
+Max,FN vs TN,-0.1083,-0.0983,0.01
+Max,FN vs TP,-0.1293,-0.1085,0.0208
+Max,FP vs TP,-0.4535,-0.4688,-0.0153
+Max,FP vs TN,-0.3664,-0.3761,-0.0097
+Min,FN vs TN,-0.0183,-0.0143,0.004
+Min,FN vs TP,-0.1352,-0.1305,0.0047
+Min,FP vs TP,-0.0049,-0.0289,-0.024
+Min,FP vs TN,0.2192,0.1687,-0.0505
+IAT,FN vs TN,0.117,0.1071,-0.0099
+IAT,FN vs TP,0.584,0.5731,-0.0109
+IAT,FP vs TP,0.0531,0.1511,0.098
+IAT,FP vs TN,-0.3862,-0.2764,0.1098
+Time_To_Live,FN vs TN,-0.0037,0.0027,0.0064
+Time_To_Live,FN vs TP,0.2092,0.2136,0.0044
+Time_To_Live,FP vs TP,-0.1048,-0.0823,0.0225
+Time_To_Live,FP vs TN,-0.3582,-0.3299,0.0283

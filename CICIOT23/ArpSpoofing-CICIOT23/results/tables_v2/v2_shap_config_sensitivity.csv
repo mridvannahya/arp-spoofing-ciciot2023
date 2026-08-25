@@ -1,0 +1,40 @@
+oznitelik,shap_sira_el,shap_sira_nihai
+Max,1,1
+Min,2,2
+IAT,3,3
+Time_To_Live,4,4
+AVG,5,8
+HTTP,6,6
+Tot sum,7,7
+HTTPS,8,5
+SSH,9,11
+ARP,10,14
+psh_flag_number,11,9
+Header_Length,12,12
+Std,13,10
+Rate,14,13
+ack_flag_number,15,17
+IPv,16,25
+UDP,17,20
+ICMP,18,22
+Variance,19,16
+fin_flag_number,20,21
+DNS,21,24
+TCP,22,19
+ack_count,23,18
+syn_flag_number,24,23
+Protocol Type,25,29
+ece_flag_number,26,31
+rst_flag_number,27,30
+DHCP,28,33
+cwr_flag_number,29,34
+IGMP,30,32
+fin_count,31,27
+syn_count,32,26
+Number,33,36
+IRC,34,37
+rst_count,35,35
+SMTP,36,38
+Telnet,37,39
+LLC,38,28
+Tot size,39,15

@@ -1,0 +1,4 @@
+split,n_total,n_benign,pct_benign,n_arp,pct_arp
+train,921446,733116,79.56,188330,20.44
+validation,197453,157096,79.56,40357,20.44
+test,197453,157096,79.56,40357,20.44

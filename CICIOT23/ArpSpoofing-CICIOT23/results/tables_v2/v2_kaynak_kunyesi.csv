@@ -1,0 +1,14 @@
+,deger
+kaynak_dosya,CIC2023_FULL_MERGED.csv
+sha256,0306261f7a0626b6d22f2cc76b87f8c0f67930fd3deb361f9f492ff3d272ec10
+toplam_satir_ham,45019243
+bozuk_satir,679
+ikili_alt_kume_dedup_oncesi,1345764
+tam_kopya_cikarilan,29412
+tam_kopya_orani_pct,2.1855
+ikili_alt_kume_dedup_sonrasi,1316352
+etiket_belirsizligi_satir_dedup_sonrasi,1060
+etiket_belirsizligi_orani_pct,0.0805
+split_random_state,42
+split_orani,"70/15/15 (train/val/test), stratified, DEDUP-SONRASI"
+capraz_bolum_ortusme_sonrasi,0

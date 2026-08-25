@@ -1,0 +1,2 @@
+model,karsilastirma,fark_ortalama,ga_alt,ga_ust,karar
+LightGBM,el-secilmis vs arama-konfig (validation),0.002384620623059789,0.001525413216885263,0.003274432348124609,arama-konfig

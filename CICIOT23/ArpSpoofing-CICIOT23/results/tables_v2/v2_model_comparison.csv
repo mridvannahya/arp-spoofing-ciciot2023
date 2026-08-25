@@ -1,0 +1,7 @@
+model,best_params,esik,f1,precision,recall,accuracy,roc_auc,fpr,egitim_sn,model_boyutu_mb
+LogisticRegression,"{""C"": 100}",0.3696,0.5279,0.6012,0.4706,0.828,0.7916,0.0802,100.65,0.002
+RandomForest,"{""n_estimators"": 300, ""max_depth"": 25}",0.3901,0.9115,0.9565,0.8705,0.9654,0.9735,0.0102,117.32,855.798
+XGBoost,"{""max_depth"": 7, ""learning_rate"": 0.1, ""n_estimators"": 300}",0.4364,0.9135,0.9578,0.8731,0.9662,0.9761,0.0099,6.74,1.589
+LightGBM,"{""num_leaves"": 127, ""learning_rate"": 0.1, ""n_estimators"": 200}",0.4712,0.9157,0.9626,0.8731,0.9671,0.9776,0.0087,4.89,2.648
+CatBoost,"{""depth"": 8, ""learning_rate"": 0.1, ""iterations"": 200}",0.3878,0.9095,0.9537,0.8691,0.9646,0.9728,0.0108,12.6,0.812
+MLP,"{""hidden_layer_sizes"": [64, 32, 16]}",0.4598,0.9001,0.9461,0.8583,0.961,0.9702,0.0126,119.91,0.128

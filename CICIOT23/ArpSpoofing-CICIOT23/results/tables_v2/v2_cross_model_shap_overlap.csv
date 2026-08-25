@@ -1,0 +1,6 @@
+,deger
+model_a,LightGBM
+model_b,XGBoost
+kendall_tau,0.8920377867746289
+p_deger,1.2849222181714214e-15
+top10_jaccard,0.6666666666666666

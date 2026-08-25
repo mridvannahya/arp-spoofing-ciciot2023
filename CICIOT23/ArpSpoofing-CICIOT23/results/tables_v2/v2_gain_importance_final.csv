@@ -1,0 +1,40 @@
+oznitelik,gain,gain_sira
+Time_To_Live,9636,1
+IAT,8062,2
+Rate,7994,3
+Tot sum,7300,4
+Max,6833,5
+Std,6192,6
+Header_Length,4710,7
+psh_flag_number,2890,8
+HTTPS,2872,9
+Variance,2800,10
+AVG,2747,11
+Min,1835,12
+DNS,1528,13
+UDP,1527,14
+ack_flag_number,1113,15
+HTTP,1063,16
+Tot size,902,17
+ARP,880,18
+TCP,804,19
+ICMP,770,20
+syn_flag_number,683,21
+fin_flag_number,642,22
+ack_count,538,23
+IPv,514,24
+rst_flag_number,248,25
+ece_flag_number,244,26
+fin_count,221,27
+syn_count,195,28
+DHCP,162,29
+Protocol Type,160,30
+SSH,126,31
+LLC,116,32
+cwr_flag_number,90,33
+rst_count,66,34
+IGMP,28,35
+IRC,23,36
+Number,15,37
+SMTP,0,38
+Telnet,0,39
