@@ -1,0 +1,27 @@
+# Data and heavy results — hosted separately (see paper's Reproducibility section)
+CICIOT23/3.çalışma/data/
+CICIOT23/3.çalışma/results/
+
+# Reference literature PDFs sitting loose at the top level (not part of
+# the reproducible artifact; paper PDFs under 3.çalışma/paper/ are nested
+# deeper and are unaffected by this single-level pattern)
+CICIOT23/*.pdf
+Web_of_Science_SCI_Literatur_Taramasi_Research_Gap_Rehberi_v1_1.pdf
+veriseti/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+catboost_info/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Claude Code / editor
+.claude/
