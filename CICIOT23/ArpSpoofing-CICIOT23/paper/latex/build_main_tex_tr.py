@@ -987,7 +987,9 @@ Bölüm~\ref{sec:results}A'da saf bir taban çizgisine karşı nicelenmiştir.
 ROC-AUC ve kesinlik-duyarlılık AUC'si (PR-AUC), destekleyici ölçütler
 olarak yanında raporlanır --- seçim ölçütü olarak değil; bu çalışma
 boyunca seçim ölçütleri F1 ile birlikte eğitim süresi ve model boyutu
-ikincil ölçütleridir (Bölüm~\ref{sec:results}E). PR-AUC, ROC-AUC'ye tercih
+ikincil ölçütleridir (Bölüm~\ref{sec:results}E), ikisi de bu makalenin
+sonundaki Tekrarlanabilirlik ve Araştırma Dosyaları bölümünde açıklanan
+donanım ve sabitlenmiş yazılım-sürümü ortamında ölçülmüştür. PR-AUC, ROC-AUC'ye tercih
 edilerek raporlanır, çünkü ROC-AUC'nin aksine paydasında dengesizlik
 altında bir sınıflandırıcının kesinlik başarısızlıklarını
 gizleyebilecek büyük-negatif-sınıf terimi yoktur~\cite{ref17,ref18}."""
@@ -1519,7 +1521,7 @@ Lojistik Reg. & 0.3696 & 0.5320 [0.5276, 0.5362] & 0.6050 & 0.4747 & 0.5951 & 0.
 \footnotesize
 \item[$\bullet$] MITM-ArpSpoofing pozitif sınıftır: F1, Kes., Duy. ve PR-AUC bu sınıf için hesaplanmıştır, ve YPO zararsız (negatif) sınıf üzerinden tanımlanmıştır (Bölüm~\ref{sec:method}G).
 \item[$\bullet$] Her eşik, o modelin kendi nihai konfigürasyonu altında doğrulama bölümü üzerinde seçilen F1-optimal değerdir (Bölüm~\ref{sec:results}E): LightGBM'in eşiği kendi arama-bulunmuş konfigürasyonundan gelir (yukarıdaki karara göre benimsenmiş), diğer üç ağaç topluluğunun eşikleri doğrudan kendi arama-bulunmuş konfigürasyonundan gelir (Tablo~\ref{tab:hpsearch}), MLP ve lojistik regresyon ise elle-seçilmiş konfigürasyonları altında seçilen eşikleri korur (Bölüm~\ref{sec:results}D). Hiçbiri test bölümü üzerinde yeniden seçilmemiş veya ayarlanmamıştır; hiçbiri, ön işleme kararlarını karşılaştırmak için yalnızca kullanılan geçici konfigürasyon için Bölüm~\ref{sec:results}C'de raporlanan tek gösterge eşikle (0.4638) doğrudan karşılaştırılabilir değildir.
-\item[$\bullet$] Gecikme, 1.000 test satırı başına ölçülmüştür.
+\item[$\bullet$] Gecikme, 1.000 test satırı başına ölçülmüştür. Eğitim ve Gec.\ değerleri, bu makalenin sonundaki Tekrarlanabilirlik ve Araştırma Dosyaları bölümünde açıklanan donanım ve sabitlenmiş yazılım-sürümü ortamına özgüdür; donanımdan bağımsız kıyaslamalar olarak amaçlanmamıştır.
 \item[$\bullet$] Lojistik regresyon ve MLP, arama adayları değil sabit-konfigürasyonlu kontrollerdir (Bölüm~\ref{sec:method}F): ikisi de tek bir elle-seçilmiş konfigürasyon altında zaten her ağaç topluluğunun belirleyici bir farkla gerisinde kalır, bu da ikisi için de özel bir aramayı sıralama için bilgilendirici olmaktan çıkarır; ikisi de burada aynı elle-seçilmiş konfigürasyon altında değerlendirilmiştir.
 \item[$\bullet$] Bu tablodaki her değer --- F1, kesinlik, duyarlılık, PR-AUC, ROC-AUC ve YPO benzer biçimde --- \%95 GA için kullanılan aynı 1.000 eşleştirilmiş bootstrap yeniden örnekleminin ortalamasıdır, tam, yeniden örneklenmemiş test bölümü üzerinde tek bir hesaplama değil; ikisi yakındır ama dört ondalık basamakta her zaman özdeş değildir.
 \end{tablenotes}
