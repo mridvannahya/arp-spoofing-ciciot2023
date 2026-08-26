@@ -34,7 +34,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from plot_style_ieee import apply_ieee_style, save_both, DOUBLE_COL_IN, SINGLE_COL_IN, MODEL_COLORS, MODEL_MARKERS
 from v2_pipeline import load_splits, fit_transform_scaler, RANDOM_STATE, TABLES_DIR, MODELS_DIR, FIGURES_DIR
 
-MODEL_NAMES = ["LightGBM", "XGBoost", "RandomForest", "CatBoost", "MLP", "LogisticRegression"]
+# Single fixed model order used by every figure below (matches Table III /
+# Table IV / Fig. 7(b)'s test-F1 ranking: LightGBM > XGBoost > CatBoost >
+# RandomForest > MLP > LogisticRegression). Fig. 4 (CV boxplot) is the one
+# deliberate exception: it is sorted by its own five-fold CV median instead
+# (see fig04_cv_boxplot), which the paper's caption notes can differ from
+# this test-F1 order.
+MODEL_NAMES = ["LightGBM", "XGBoost", "CatBoost", "RandomForest", "MLP", "LogisticRegression"]
 LABELS = {"LightGBM": "LightGBM", "XGBoost": "XGBoost", "RandomForest": "Random Forest",
           "CatBoost": "CatBoost", "MLP": "MLP", "LogisticRegression": "Logistic Regression"}
 
@@ -148,7 +154,7 @@ def fig06_bootstrap_comparison():
     ax_full.set_xticks(x); ax_full.set_xticklabels([LABELS[k] for k in MODEL_NAMES], rotation=35, ha="right", fontsize=7)
     ax_full.set_ylabel("Score (test, 95% bootstrap CI)"); ax_full.legend(frameon=True, fontsize=7, loc="upper right")
 
-    top4 = ["LightGBM", "XGBoost", "CatBoost", "RandomForest"]
+    top4 = MODEL_NAMES[:4]  # LightGBM, XGBoost, CatBoost, RandomForest -- same fixed list as panel (a)
     y_pos = np.arange(len(top4))[::-1]
     for yi, mm in zip(y_pos, top4):
         pt, lo, hi = m.loc[mm, "f1_nokta"], m.loc[mm, "f1_ga_alt"], m.loc[mm, "f1_ga_ust"]
