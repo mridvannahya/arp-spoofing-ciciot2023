@@ -23,6 +23,7 @@
 \definecolor{cTest}{RGB}{232,244,235}
 \definecolor{cLine}{RGB}{ 30, 85,150}
 \usepackage{multirow}
+\usepackage{makecell}
 \usepackage{url}
 \usepackage[hyphens]{xurl}
 \usepackage{hyperref}
@@ -365,7 +366,7 @@ uyuşmasını tek bir açıklanmış protokol altında birlikte değerlendiren b
 CICIoT2023 veya ARP-spoofing çalışması belirleyemedik; bu çalışmanın
 hedeflediği bileşim tam olarak budur.
 
-\begin{table*}[!t]
+\begin{table*}[!tbp]
 \centering
 \caption{En Yakın İlgili Çalışmalara Göre Konumlandırma}
 \label{tab:related}
@@ -422,7 +423,7 @@ model ailesi ve bunların eşit-bütçeli hiperparametre araması
 karar kuralı (Bölüm~\ref{sec:method}-G); ve kazanan modeli yorumlamak
 için kullanılan açıklanabilirlik yöntemleri (Bölüm~\ref{sec:method}-H).
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \begin{tikzpicture}[
   x=1mm, y=1mm,
@@ -1087,7 +1088,7 @@ filtrelenmiş ikili alt küme üzerinde tam öznitelik-\textit{ve}-etiket
 eşleşmelerini sayar --- ikisi de gerçek, doğru hesaplanmış istatistiklerdir,
 farklı soruları yanıtlarlar, bir tutarsızlık değil.
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\columnwidth]{fig02_class_distribution.pdf}
 \caption{Eğitim, doğrulama ve test bölümleri genelinde sınıf dağılımı (zararsız/saldırı).}
@@ -1137,7 +1138,7 @@ yukarıdaki ablasyon-aday özniteliklerinde kullanılan Cliff's-delta etki
 büyüklüklerinden ve Bölüm~\ref{sec:results}-G'de raporlanan SHAP-tabanlı
 önem sıralamasından ayrı bir tarama-aşaması sıralaması.
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig03a_feature_distributions.pdf}
 \vspace{4pt}
@@ -1195,7 +1196,7 @@ aynı sıralamayı doğrulamıştır (LightGBM 0.9148 $\pm$ 0.0023, ağaç
 toplulukları arasında en düşük katlamadan-katlamaya varyans ---
 Şekil~\ref{fig:f4}).
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig04_cv_boxplot.pdf}
 \caption{Beş-katlamalı çapraz doğrulama F1 dağılımı, altı model; her kutu, model başına 5 katlama değerini özetler. Modeller, soldan sağa kendi beş-katlamalı ÇD medyan F1'ine göre (azalan) sıralanmıştır, bu da Random Forest'ı CatBoost'un önüne yerleştirir; bu, Tablo~\ref{tab:finaltest}'in test-F1 sıralamasından (Bölüm~\ref{sec:results}-E) farklıdır, orada CatBoost, Random Forest'ın önündedir ve bu makaledeki her diğer şekil ve tablo o sabit test-F1 sırasını kullanır.}
@@ -1234,7 +1235,7 @@ değil sabit-konfigürasyonlu kontrol olarak tutuldu); bu alt bölümün
 açılış paragrafındaki tek elle-seçilmiş-konfigürasyon skorları
 (sırasıyla 0.5279 ve 0.9001) değişmeden taşınmıştır.
 
-\begin{table*}[!t]
+\begin{table*}[!tbp]
 \centering
 \caption{Eşit-Bütçeli Hiperparametre Araması (40 Deneme, 3-Katlamalı ÇD, Özdeş Katlamalar, Tohum=42)}
 \label{tab:hpsearch}
@@ -1271,7 +1272,7 @@ kapasitesi üzerinde hiçbir etkisi olmayan bir tekrarlanabilirlik veya
 hesaplama-işlenebilirlik ayarıdır (rastgele tohum, ağaç yöntemi,
 ayrıntı düzeyi).
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig_convergence.pdf}
 \caption{En-iyi-bulunan çapraz-doğrulama F1'i (eşit-bütçeli arama) deneme indeksinin bir fonksiyonu olarak, dört ağaç-topluluğu ailesinin tümü; her eğri, o ailenin kendi 40-denemelik dizisinin $\max_{k \le t}$'sidir. Deneme indekslemesi 0-tabanlıdır, yani $t=0$ ilk denemeyi belirtir; metindeki ``ilk deneme'' ifadesi buna göre bu eksenin en soldaki noktasını belirtir.}
@@ -1313,7 +1314,7 @@ arama-bulunmuş konfigürasyonunu doğrudan benimsemiştir
 sabit-konfigürasyonlu kontroller olarak elle-seçilmiş konfigürasyonlarını
 korumuştur (Bölüm~\ref{sec:method}-F).
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\columnwidth]{fig05_threshold_curve.pdf}
 \caption{Karar eşiğinin bir fonksiyonu olarak F1 (doğrulama bölümü), LightGBM'in nihai (arama-bulunmuş) konfigürasyonu; seçilen eşik (0.4307) işaretlenmiştir.}
@@ -1371,7 +1372,7 @@ hızlı model değildir, ağaç toplulukları arasında XGBoost'un (5.4~ms) ve
 CatBoost'un (6.9~ms) ve hem MLP'nin (2.4~ms) hem de lojistik
 regresyonun (1.1~ms) kesin olarak gerisinde kalır.
 
-\begin{table*}[!t]
+\begin{table*}[!tbp]
 \centering
 \begin{threeparttable}
 \caption{Nihai Test Değerlendirmesi (\%95 Eşleştirilmiş-Bootstrap GA, $n=197{,}453$; Her Ağaç Topluluğu Kendi Nihai Konfigürasyonu Altında)}
@@ -1428,7 +1429,7 @@ olmayacak kadar tutarlıdır ve yine de, bu test bölümünün büyüklüğüne
 göre, özellikle XGBoost'a karşı eşleştirilmiş-bootstrap anlamlılık
 çubuğunu geçmeyecek kadar küçüktür.
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\columnwidth]{fig13_seed_variance.pdf}
 \caption{LightGBM'in nihai konfigürasyonunun 20 eğitim-tohumu yeniden çalıştırması genelinde test F1'i, kendi tohum-ortalamasına ve ikinci-sıradaki modelin (XGBoost) tohum=42 test F1'ine karşı.}
@@ -1436,14 +1437,14 @@ göre, özellikle XGBoost'a karşı eşleştirilmiş-bootstrap anlamlılık
 \end{figure}
 
 \FloatBarrier
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig06_model_comparison_bootstrap.pdf}
 \caption{(a) Test F1 ve PR-AUC, altı model, \%95 bootstrap güven aralıklarıyla (1.000 eşleştirilmiş yeniden örneklem, $n=197{,}453$ test satırı); (b) yalnızca F1, dört ağaç-topluluğu modeli, dar eksen.}
 \label{fig:f6}
 \end{figure*}
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \centering
 \begin{threeparttable}
 \caption{Eşleştirilmiş Bootstrap F1 Farkları, LightGBM (Nihai Konfig.) vs.\ Her Rakip, Test Bölümü}
@@ -1490,15 +1491,15 @@ model için iki tohum genelinde en fazla 0.0005 kaymaktadır
 sıralaması her iki tohum altında da özdeştir (LightGBM $>$ XGBoost $>$
 CatBoost $>$ Random Forest).
 
-\begin{table*}[!t]
+\begin{table}[htbp]
 \centering
 \caption{Arama-Tohumu Sağlamlığı: Tohum=42 vs.\ Tohum=43}
 \label{tab:seedrobust}
-\footnotesize
-\setlength{\tabcolsep}{5pt}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-Model & ÇD F1 (42) & ÇD F1 (43) & $\Delta$ & Doğr.\ F1 (42) & Doğr.\ F1 (43) & $\Delta$ \\
+Model & \makecell{ÇD F1\\(42)} & \makecell{ÇD F1\\(43)} & $\Delta$ & \makecell{Doğr.\ F1\\(42)} & \makecell{Doğr.\ F1\\(43)} & $\Delta$ \\
 \midrule
 LightGBM & 0.9164 & 0.9162 & $-$0.0002 & 0.9180 & 0.9179 & $-$0.0001 \\
 XGBoost & 0.9160 & 0.9155 & $-$0.0005 & 0.9177 & 0.9178 & +0.0001 \\
@@ -1506,10 +1507,10 @@ CatBoost & 0.9137 & 0.9138 & +0.0001 & 0.9152 & 0.9148 & $-$0.0004 \\
 Random Forest & 0.9058 & 0.9063 & +0.0005 & 0.9071 & 0.9074 & +0.0003 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \FloatBarrier
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\columnwidth]{fig14_hpo_robustness.pdf}
 \caption{En iyi çapraz-doğrulama F1'i (eşit-bütçeli arama), dört ağaç-topluluğu ailesinin tümü, tohum=42 vs.\ tohum=43.}
@@ -1532,14 +1533,14 @@ artırma ailesinden ayıran farktan bir büyüklük mertebesi daha küçük
 kalmaktadır.
 
 \FloatBarrier
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig07_confusion_matrices.pdf}
 \caption{Test-bölümü karışıklık matrisleri, en yüksek F1'li üç model; her hücre ham satır sayısını ve, parantez içinde, satır-normalize edilmiş yüzdeyi (o satırın gerçek sınıfının payı) gösterir. Bu sayılar, tam, yeniden örneklenmemiş test bölümü üzerinde tek bir geçiştir, oysa Tablo~\ref{tab:finaltest}'in kesinlik/duyarlılık/YPO değerleri, \%95 GA için kullanılan 1.000 eşleştirilmiş bootstrap yeniden örnekleminin ortalamalarıdır; ikisi arasında 4. ondalık basamakta küçük farklar (örn., bu şekildeki sayılardan türetilen bir duyarlılık ya da YPO değeri ile Tablo~\ref{tab:finaltest}'teki karşılığı arasında) bu nedenle beklenir.}
 \label{fig:f7}
 \end{figure*}
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig08_pr_roc_curves.pdf}
 \caption{(a) Kesinlik-duyarlılık ve (b) ROC eğrileri, altı model, test bölümü.}
@@ -1637,7 +1638,7 @@ duyarlılığıyla tutarlı. LIME'ın kendi 20-tohumlu kararlılık
 açıklayıcının göstereceği neredeyse-tam kendiliğinden-uyuşmanın çok
 altında.
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \centering
 \caption{SHAP ve LIME İlk-15 Öznitelik Sıralamaları, Kazanan Model (LightGBM, Nihai Konfigürasyon), Doğrulama Örneklemi}
 \label{tab:top15}
@@ -1681,28 +1682,28 @@ büyüklüğüdür (Bölüm~\ref{sec:method}-H).}
 \end{table}
 
 \FloatBarrier
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig09_shap_summary.pdf}
 \caption{SHAP özet grafiği, kazanan model (LightGBM, nihai konfigürasyon), en önemli 15 öznitelik, doğrulama bölümü.}
 \label{fig:f9}
 \end{figure*}
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig10_shap_dependence.pdf}
 \caption{SHAP bağımlılık grafikleri, en önemli iki öznitelik.}
 \label{fig:f10}
 \end{figure*}
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.92\textwidth]{fig11a_bump_chart.pdf}
 \caption{SHAP-vs-LIME sıralama karşılaştırması (bump chart), LightGBM --- her iki yöntemin sıralamasının ilk-10 birleşimi; ilgili ilk-15 sıralamalar Tablo~\ref{tab:top15}'te listelenmiştir.}
 \label{fig:f11a}
 \end{figure*}
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\columnwidth]{fig11b_stability.pdf}
 \caption{LIME'ın kendi ilk-5 öznitelik kümesinin 20 bağımsız tohum genelinde, örnek başına, kararlılığı; dikey çizgi ortalamayı işaretler (0.3743).}
@@ -1735,7 +1736,7 @@ bir tuhaflığından çok \textit{verinin} (ARP spoofing trafiğini zararsız
 trafikten gerçekte hangi özniteliklerin ayırdığı) bir özelliğine daha
 iyi atfedilir.
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\columnwidth]{fig12_cross_model_shap.pdf}
 \caption{Çapraz-model SHAP sıralama karşılaştırması (bump chart), LightGBM vs.\ ikinci-sıradaki model, XGBoost --- her iki modelin sıralamasının ilk-10 birleşimi.}
@@ -2171,7 +2172,7 @@ kullanılan elle-seçilmiş konfigürasyon, ve Bölüm~\ref{sec:results}-E ikisi
 karşılaştırdığı için, LightGBM'in arama-ile-bulunmuş konfigürasyonunun
 yanında kendi elle-seçilmiş konfigürasyonu.
 
-\begin{table*}[!t]
+\begin{table*}[!tbp]
 \centering
 \caption{Optuna TPE Arama Uzayı, Dört Ağaç-Topluluğu Ailesi (40 Deneme, 3-Katlamalı ÇD, Seed=42/43)}
 \label{tab:searchspace}
@@ -2226,7 +2227,7 @@ eksendir (Bölüm~\ref{sec:results}-D).}
 \end{table*}
 
 \FloatBarrier
-\begin{table*}[!t]
+\begin{table*}[!tbp]
 \centering
 \caption{Bu Çalışmada Raporlanan Her Model İçin Nihai Konfigürasyonlar (Parametreler ve Karar Eşiği)}
 \label{tab:finalconfigs}
@@ -2291,7 +2292,7 @@ S. Kapoor and A. Narayanan, ``Leakage and the reproducibility crisis in machine-
 \bibitem{ref15}
 N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer, ``SMOTE: Synthetic Minority Over-sampling Technique,'' \textit{Journal of Artificial Intelligence Research}, vol.~16, pp.~321--357, 2002, doi: 10.1613/jair.953.
 \bibitem{ref13}
-J. Dem\v{s}ar, ``Statistical Comparisons of Classifiers over Multiple Data Sets,'' \textit{Journal of Machine Learning Research}, vol.~7, no.~1, pp.~1--30, 2006.
+J. Dem\v{s}ar, ``Statistical Comparisons of Classifiers over Multiple Data Sets,'' \textit{Journal of Machine Learning Research}, vol.~7, no.~1, pp.~1--30, 2006. [Online]. Available: \url{https://www.jmlr.org/papers/v7/demsar06a.html}
 \bibitem{ref16}
 B. Efron, ``Bootstrap methods: another look at the jackknife,'' \textit{The Annals of Statistics}, vol.~7, no.~1, pp.~1--26, 1979, doi: 10.1214/aos/1176344552.
 \bibitem{ref17}
@@ -2299,7 +2300,7 @@ J. Davis and M. Goadrich, ``The Relationship Between Precision-Recall and ROC Cu
 \bibitem{ref18}
 T. Saito and M. Rehmsmeier, ``The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets,'' \textit{PLOS ONE}, vol.~10, no.~3, art.~e0118432, 2015, doi: 10.1371/journal.pone.0118432.
 \bibitem{ref21}
-S. M. Lundberg and S.-I. Lee, ``A Unified Approach to Interpreting Model Predictions,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017.
+S. M. Lundberg and S.-I. Lee, ``A Unified Approach to Interpreting Model Predictions,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017. [Online]. Available: \url{https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html}
 \bibitem{ref22}
 M. T. Ribeiro, S. Singh, and C. Guestrin, ``\,`Why Should I Trust You?': Explaining the Predictions of Any Classifier,'' in \textit{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)}, 2016, pp.~1135--1144, doi: 10.1145/2939672.2939778.
 \bibitem{ref24}
@@ -2311,19 +2312,20 @@ G. Visani, E. Bagli, F. Chesani, A. Poluzzi, and D. Capuzzo, ``Statistical stabi
 \bibitem{ref26}
 V. Z. Mohale and I. C. Obagbuwa, ``A systematic review on the integration of explainable artificial intelligence in intrusion detection systems to enhancing transparency and interpretability in cybersecurity,'' \textit{Frontiers in Artificial Intelligence}, vol.~8, art.~1526221, 2025, doi: 10.3389/frai.2025.1526221.
 \bibitem{ref20}
-G. C. Cawley and N. L. C. Talbot, ``On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation,'' \textit{Journal of Machine Learning Research}, vol.~11, pp.~2079--2107, 2010.
+G. C. Cawley and N. L. C. Talbot, ``On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation,'' \textit{Journal of Machine Learning Research}, vol.~11, pp.~2079--2107, 2010. [Online]. Available: \url{https://www.jmlr.org/papers/v11/cawley10a.html}
 \bibitem{ref31}
 N. Cliff, ``Dominance statistics: Ordinal analyses to answer ordinal questions,'' \textit{Psychological Bulletin}, vol.~114, no.~3, pp.~494--509, 1993, doi: 10.1037/0033-2909.114.3.494.
 \bibitem{ref32}
 J. Romano, J. D. Kromrey, J. Coraggio, and J. Skowronek, ``Appropriate statistics for ordinal level data: Should we really be using t-test and Cohen's d for evaluating group differences on the NSSE and other surveys?'' in \textit{Proc. Annual Meeting of the Florida Association of Institutional Research}, 2006, pp.~1--33.
 \bibitem{ref33}
 A. Kraskov, H. St\"{o}gbauer, and P. Grassberger, ``Estimating mutual information,'' \textit{Physical Review E}, vol.~69, art.~066138, 2004, doi: 10.1103/PhysRevE.69.066138.
+\balance
 \bibitem{ref27}
 T. Chen and C. Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' in \textit{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)}, 2016, pp.~785--794, doi: 10.1145/2939672.2939785.
 \bibitem{ref28}
-G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu, ``LightGBM: A Highly Efficient Gradient Boosting Decision Tree,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017, pp.~3149--3157.
+G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu, ``LightGBM: A Highly Efficient Gradient Boosting Decision Tree,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017, pp.~3149--3157. [Online]. Available: \url{https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}
 \bibitem{ref29}
-L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush, and A. Gulin, ``CatBoost: unbiased boosting with categorical features,'' in \textit{Advances in Neural Information Processing Systems 31 (NeurIPS)}, 2018, pp.~6639--6649.
+L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush, and A. Gulin, ``CatBoost: unbiased boosting with categorical features,'' in \textit{Advances in Neural Information Processing Systems 31 (NeurIPS)}, 2018, pp.~6639--6649. [Online]. Available: \url{https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html}
 \bibitem{ref30}
 L. Breiman, ``Random Forests,'' \textit{Machine Learning}, vol.~45, no.~1, pp.~5--32, 2001, doi: 10.1023/A:1010933404324.
 \bibitem{ref34}

@@ -37,6 +37,7 @@ p(r"""\documentclass[10pt,conference]{IEEEtran}
 \definecolor{cTest}{RGB}{232,244,235}
 \definecolor{cLine}{RGB}{ 30, 85,150}
 \usepackage{multirow}
+\usepackage{makecell}
 \usepackage{url}
 \usepackage[hyphens]{xurl}
 \usepackage{hyperref}
@@ -88,7 +89,7 @@ Bal\i kesir, Turkey\\
 # each figure's environment can be inserted in-line, immediately after the
 # paragraph that first mentions it, per the structural-fixes pass.
 def fig_wide(label, fname, caption):
-    p(r"\begin{figure*}[!t]")
+    p(r"\begin{figure*}[!tbp]")
     p(r"\centering")
     p(r"\includegraphics[width=0.85\textwidth]{" + fname + "}")
     p(r"\caption{" + caption + "}")
@@ -97,7 +98,7 @@ def fig_wide(label, fname, caption):
     p()
 
 def fig_narrow(label, fname, caption):
-    p(r"\begin{figure}[!t]")
+    p(r"\begin{figure}[htbp]")
     p(r"\centering")
     p(r"\includegraphics[width=0.92\columnwidth]{" + fname + "}")
     p(r"\caption{" + caption + "}")
@@ -385,7 +386,7 @@ disclosed protocol; this is the combination this study targets."""
 p(cp(iif2))
 p()
 
-p(r"""\begin{table*}[!t]
+p(r"""\begin{table*}[!tbp]
 \centering
 \caption{Positioning Against the Closest Related Work}
 \label{tab:related}
@@ -448,7 +449,7 @@ the explainability methods used to interpret the winning model
 p(cp(iiiintro))
 p()
 
-p(r"""\begin{figure*}[!t]
+p(r"""\begin{figure*}[!tbp]
 \centering
 \begin{tikzpicture}[
   x=1mm, y=1mm,
@@ -1178,7 +1179,7 @@ SHAP-based importance ranking reported in Section~\ref{sec:results}G."""
 p(cp(ivb1))
 p()
 
-p(r"\begin{figure*}[!t]")
+p(r"\begin{figure*}[!tbp]")
 p(r"\centering")
 p(r"\includegraphics[width=0.85\textwidth]{fig03a_feature_distributions.pdf}")
 p(r"\vspace{4pt}")
@@ -1271,7 +1272,7 @@ fig_wide("fig:f4", "fig04_cv_boxplot.pdf",
 p(cp(ivd_hpo))
 p()
 
-p(r"""\begin{table*}[!t]
+p(r"""\begin{table*}[!tbp]
 \centering
 \caption{Equal-Budget Hyperparameter Search (40 Trials, 3-Fold CV, Identical Folds, Seed=42)}
 \label{tab:hpsearch}
@@ -1412,7 +1413,7 @@ for para in (ive2, ive3, ive3b):
     p(cp(para))
     p()
 
-p(r"""\begin{table*}[!t]
+p(r"""\begin{table*}[!tbp]
 \centering
 \begin{threeparttable}
 \caption{Final Test Evaluation (95\% Paired-Bootstrap CI, $n=197{,}453$; Every Tree Ensemble Under Its Own Final Configuration)}
@@ -1485,7 +1486,7 @@ fig_narrow("fig:f13", "fig13_seed_variance.pdf",
 
 p(r"\FloatBarrier")
 
-p(r"""\begin{table}[!t]
+p(r"""\begin{table}[htbp]
 \centering
 \begin{threeparttable}
 \caption{Paired Bootstrap F1 Differences, LightGBM (Final Config.) vs.\ Each Competitor, Test Partition}
@@ -1535,15 +1536,15 @@ CatBoost $>$ Random Forest)."""
 p(cp(ive7))
 p()
 
-p(r"""\begin{table*}[!t]
+p(r"""\begin{table}[htbp]
 \centering
 \caption{Search-Seed Robustness: Seed=42 vs.\ Seed=43}
 \label{tab:seedrobust}
-\footnotesize
-\setlength{\tabcolsep}{5pt}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-Model & CV F1 (42) & CV F1 (43) & $\Delta$ & Val F1 (42) & Val F1 (43) & $\Delta$ \\
+Model & \makecell{CV F1\\(42)} & \makecell{CV F1\\(43)} & $\Delta$ & \makecell{Val F1\\(42)} & \makecell{Val F1\\(43)} & $\Delta$ \\
 \midrule
 LightGBM & 0.9164 & 0.9162 & $-$0.0002 & 0.9180 & 0.9179 & $-$0.0001 \\
 XGBoost & 0.9160 & 0.9155 & $-$0.0005 & 0.9177 & 0.9178 & +0.0001 \\
@@ -1551,7 +1552,7 @@ CatBoost & 0.9137 & 0.9138 & +0.0001 & 0.9152 & 0.9148 & $-$0.0004 \\
 Random Forest & 0.9058 & 0.9063 & +0.0005 & 0.9071 & 0.9074 & +0.0003 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 """)
 
 p(r"\FloatBarrier")
@@ -1770,7 +1771,7 @@ shap_top15 = ["Max", "Min", "IAT", r"Time\_To\_Live", "HTTPS", "HTTP",
 lime_top15 = lime_top10 + lime_11_15
 shared = {"Max", "Min", "SSH"}
 
-p(r"""\begin{table}[!t]
+p(r"""\begin{table}[htbp]
 \centering
 \caption{SHAP and LIME Top-15 Feature Rankings, Winning Model (LightGBM, Final Configuration), Validation Sample}
 \label{tab:top15}
@@ -1805,7 +1806,7 @@ stratified validation sample (Section~\ref{sec:method}H).}
 
 p(r"\FloatBarrier")
 
-p(r"\begin{figure*}[!t]")
+p(r"\begin{figure*}[!tbp]")
 p(r"\centering")
 p(r"\includegraphics[width=0.92\textwidth]{fig11a_bump_chart.pdf}")
 p(r"\caption{" + cp("SHAP-vs-LIME ranking comparison (bump chart), LightGBM --- top-10 union of both methods' rankings; the corresponding top-15 rankings are listed in Table~\\ref{tab:top15}.") + "}")
@@ -1813,7 +1814,7 @@ p(r"\label{fig:f11a}")
 p(r"\end{figure*}")
 p()
 
-p(r"\begin{figure}[!t]")
+p(r"\begin{figure}[htbp]")
 p(r"\centering")
 p(r"\includegraphics[width=0.85\columnwidth]{fig11b_stability.pdf}")
 p(r"\caption{" + cp("LIME's own top-5 feature-set stability across 20 independent seeds, per instance; the vertical line marks the mean (0.3743).") + "}")
@@ -2233,7 +2234,7 @@ hand-picked configuration alongside its search-found one."""
 p(cp(appa_intro))
 p()
 
-p(r"""\begin{table*}[!t]
+p(r"""\begin{table*}[!tbp]
 \centering
 \caption{Optuna TPE Search Space, Four Tree-Ensemble Families (40 Trials, 3-Fold CV, Seed=42/43)}
 \label{tab:searchspace}
@@ -2290,7 +2291,7 @@ analogue under the other three families' default growth strategies
 
 p(r"\FloatBarrier")
 
-p(r"""\begin{table*}[!t]
+p(r"""\begin{table*}[!tbp]
 \centering
 \caption{Final Model Configurations (Parameters and Decision Threshold) for Every Model Reported in This Paper}
 \label{tab:finalconfigs}
@@ -2352,29 +2353,38 @@ refs = [
 ("ref12", r"C. E. L. Asry, I. Benchaji, S. Douzi, and B. E. L. Ouahidi, ``Enhancing cybersecurity: A high-performance intrusion detection approach through boosting minority class recognition,'' \textit{PLOS ONE}, vol.~20, no.~3, art.~e0317346, 2025, doi: 10.1371/journal.pone.0317346."),
 ("ref14", r"S. Kapoor and A. Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science,'' \textit{Patterns}, vol.~4, no.~9, art.~100804, 2023, doi: 10.1016/j.patter.2023.100804."),
 ("ref15", r"N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer, ``SMOTE: Synthetic Minority Over-sampling Technique,'' \textit{Journal of Artificial Intelligence Research}, vol.~16, pp.~321--357, 2002, doi: 10.1613/jair.953."),
-("ref13", r"J. Dem\v{s}ar, ``Statistical Comparisons of Classifiers over Multiple Data Sets,'' \textit{Journal of Machine Learning Research}, vol.~7, no.~1, pp.~1--30, 2006."),
+("ref13", r"J. Dem\v{s}ar, ``Statistical Comparisons of Classifiers over Multiple Data Sets,'' \textit{Journal of Machine Learning Research}, vol.~7, no.~1, pp.~1--30, 2006. [Online]. Available: \url{https://www.jmlr.org/papers/v7/demsar06a.html}"),
 ("ref16", r"B. Efron, ``Bootstrap methods: another look at the jackknife,'' \textit{The Annals of Statistics}, vol.~7, no.~1, pp.~1--26, 1979, doi: 10.1214/aos/1176344552."),
 ("ref17", r"J. Davis and M. Goadrich, ``The Relationship Between Precision-Recall and ROC Curves,'' in \textit{Proc. 23rd Int. Conf. Machine Learning (ICML)}, 2006, pp.~233--240, doi: 10.1145/1143844.1143874."),
 ("ref18", r"T. Saito and M. Rehmsmeier, ``The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets,'' \textit{PLOS ONE}, vol.~10, no.~3, art.~e0118432, 2015, doi: 10.1371/journal.pone.0118432."),
-("ref21", r"S. M. Lundberg and S.-I. Lee, ``A Unified Approach to Interpreting Model Predictions,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017."),
+("ref21", r"S. M. Lundberg and S.-I. Lee, ``A Unified Approach to Interpreting Model Predictions,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017. [Online]. Available: \url{https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html}"),
 ("ref22", r"M. T. Ribeiro, S. Singh, and C. Guestrin, ``\,`Why Should I Trust You?': Explaining the Predictions of Any Classifier,'' in \textit{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)}, 2016, pp.~1135--1144, doi: 10.1145/2939672.2939778."),
 ("ref24", r"D. Gaspar, P. Silva, and C. Silva, ``Explainable AI for Intrusion Detection Systems: LIME and SHAP Applicability on Multi-Layer Perceptron,'' \textit{IEEE Access}, vol.~12, pp.~30164--30175, 2024, doi: 10.1109/access.2024.3368377."),
 ("ref25", r"P. Hermosilla, S. Berr\'ios, and H. Allende-Cid, ``Explainable AI for Forensic Analysis: A Comparative Study of SHAP and LIME in Intrusion Detection Models,'' \textit{Applied Sciences}, vol.~15, art.~7329, 2025, doi: 10.3390/app15137329."),
 ("ref23", r"G. Visani, E. Bagli, F. Chesani, A. Poluzzi, and D. Capuzzo, ``Statistical stability indices for LIME: Obtaining reliable explanations for machine learning models,'' \textit{Journal of the Operational Research Society}, vol.~73, no.~1, pp.~91--101, 2022, doi: 10.1080/01605682.2020.1865846."),
 ("ref26", r"V. Z. Mohale and I. C. Obagbuwa, ``A systematic review on the integration of explainable artificial intelligence in intrusion detection systems to enhancing transparency and interpretability in cybersecurity,'' \textit{Frontiers in Artificial Intelligence}, vol.~8, art.~1526221, 2025, doi: 10.3389/frai.2025.1526221."),
-("ref20", r"G. C. Cawley and N. L. C. Talbot, ``On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation,'' \textit{Journal of Machine Learning Research}, vol.~11, pp.~2079--2107, 2010."),
+("ref20", r"G. C. Cawley and N. L. C. Talbot, ``On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation,'' \textit{Journal of Machine Learning Research}, vol.~11, pp.~2079--2107, 2010. [Online]. Available: \url{https://www.jmlr.org/papers/v11/cawley10a.html}"),
 ("ref31", r"N. Cliff, ``Dominance statistics: Ordinal analyses to answer ordinal questions,'' \textit{Psychological Bulletin}, vol.~114, no.~3, pp.~494--509, 1993, doi: 10.1037/0033-2909.114.3.494."),
 ("ref32", r"J. Romano, J. D. Kromrey, J. Coraggio, and J. Skowronek, ``Appropriate statistics for ordinal level data: Should we really be using t-test and Cohen's d for evaluating group differences on the NSSE and other surveys?'' in \textit{Proc. Annual Meeting of the Florida Association of Institutional Research}, 2006, pp.~1--33."),
 ("ref33", r"A. Kraskov, H. St\"{o}gbauer, and P. Grassberger, ``Estimating mutual information,'' \textit{Physical Review E}, vol.~69, art.~066138, 2004, doi: 10.1103/PhysRevE.69.066138."),
 ("ref27", r"T. Chen and C. Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' in \textit{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)}, 2016, pp.~785--794, doi: 10.1145/2939672.2939785."),
-("ref28", r"G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu, ``LightGBM: A Highly Efficient Gradient Boosting Decision Tree,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017, pp.~3149--3157."),
-("ref29", r"L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush, and A. Gulin, ``CatBoost: unbiased boosting with categorical features,'' in \textit{Advances in Neural Information Processing Systems 31 (NeurIPS)}, 2018, pp.~6639--6649."),
+("ref28", r"G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu, ``LightGBM: A Highly Efficient Gradient Boosting Decision Tree,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017, pp.~3149--3157. [Online]. Available: \url{https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}"),
+("ref29", r"L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush, and A. Gulin, ``CatBoost: unbiased boosting with categorical features,'' in \textit{Advances in Neural Information Processing Systems 31 (NeurIPS)}, 2018, pp.~6639--6649. [Online]. Available: \url{https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html}"),
 ("ref30", r"L. Breiman, ``Random Forests,'' \textit{Machine Learning}, vol.~45, no.~1, pp.~5--32, 2001, doi: 10.1023/A:1010933404324."),
 ("ref34", r"T. Akiba, S. Sano, T. Yanase, T. Ohta, and M. Koyama, ``Optuna: A Next-Generation Hyperparameter Optimization Framework,'' in \textit{Proc. 25th ACM SIGKDD Int. Conf. Knowledge Discovery \& Data Mining (KDD)}, 2019, pp.~2623--2631, doi: 10.1145/3292500.3330701."),
 ("ref19", r"S. Raschka, ``Model Evaluation, Model Selection, and Algorithm Selection in Machine Learning,'' \textit{arXiv:1811.12808}, 2018, doi: 10.48550/arXiv.1811.12808."),
 ]
 
+# \balance (B-3): balances the two columns of the bibliography's final
+# page only. Placed at the entry that currently starts that last page
+# (ref27, rendered [29]) rather than before \begin{thebibliography} --
+# placing it that early risks it also trying to rebalance the prior,
+# already-full page. If the reference list changes and the last page's
+# first entry shifts, this placement should move with it.
+BALANCE_BEFORE_KEY = "ref27"
 for key, text in refs:
+    if key == BALANCE_BEFORE_KEY:
+        p(r"\balance")
     p(r"\bibitem{" + key + "}")
     p(text)
 

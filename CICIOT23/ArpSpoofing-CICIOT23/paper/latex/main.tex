@@ -23,6 +23,7 @@
 \definecolor{cTest}{RGB}{232,244,235}
 \definecolor{cLine}{RGB}{ 30, 85,150}
 \usepackage{multirow}
+\usepackage{makecell}
 \usepackage{url}
 \usepackage[hyphens]{xurl}
 \usepackage{hyperref}
@@ -307,7 +308,7 @@ study that jointly evaluates pre-split deduplication, seed-repeated
 equal-budget search, and cross-model explainability agreement under one
 disclosed protocol; this is the combination this study targets.
 
-\begin{table*}[!t]
+\begin{table*}[!tbp]
 \centering
 \caption{Positioning Against the Closest Related Work}
 \label{tab:related}
@@ -363,7 +364,7 @@ final-configuration decision rule (Section~\ref{sec:method}-G); and
 the explainability methods used to interpret the winning model
 (Section~\ref{sec:method}-H).
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \begin{tikzpicture}[
   x=1mm, y=1mm,
@@ -1000,7 +1001,7 @@ counts exact feature-\textit{and}-label matches on the already-filtered
 binary subset --- both are genuine, correctly-computed statistics
 answering different questions, not a discrepancy.
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\columnwidth]{fig02_class_distribution.pdf}
 \caption{Class distribution (benign/attack) across the training, validation, and test partitions.}
@@ -1047,7 +1048,7 @@ a screening-stage ranking distinct from the Cliff's-delta effect sizes
 used for the ablation-candidate features above and from the
 SHAP-based importance ranking reported in Section~\ref{sec:results}-G.
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig03a_feature_distributions.pdf}
 \vspace{4pt}
@@ -1100,7 +1101,7 @@ to check the \textit{ranking}, not to re-estimate the validation scores above)
 confirmed the same ranking (LightGBM 0.9148 $\pm$ 0.0023, the lowest
 fold-to-fold variance among the tree ensembles --- Fig.~\ref{fig:f4}).
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig04_cv_boxplot.pdf}
 \caption{Five-fold cross-validation F1 distribution, all six models; each box summarizes 5 fold values per model. Models are ordered left to right by their own five-fold CV median F1 (descending), which places Random Forest ahead of CatBoost; this differs from Table~\ref{tab:finaltest}'s test-F1 ordering (Section~\ref{sec:results}-E), where CatBoost outranks Random Forest, and every other figure and table in this paper uses that fixed test-F1 order.}
@@ -1132,7 +1133,7 @@ controls, not search contenders); their single hand-picked-configuration scores
 from this subsection's opening paragraph (0.5279 and 0.9001 respectively) are
 carried forward unchanged.
 
-\begin{table*}[!t]
+\begin{table*}[!tbp]
 \centering
 \caption{Equal-Budget Hyperparameter Search (40 Trials, 3-Fold CV, Identical Folds, Seed=42)}
 \label{tab:hpsearch}
@@ -1166,7 +1167,7 @@ architectural asymmetry in search-space size that could not be balanced
 computational-tractability setting (random seed, tree method, verbosity)
 with no effect on model capacity.
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig_convergence.pdf}
 \caption{Running-best cross-validation F1 (equal-budget search) as a function of trial index, all four tree-ensemble families; each curve is $\max_{k \le t}$ of that family's own 40-trial sequence. Trial indexing is 0-based, so $t=0$ denotes the first trial; the text's ``very first trial'' accordingly refers to the leftmost point on this axis.}
@@ -1210,7 +1211,7 @@ each adopted their own equal-budget search-found configuration directly
 (Section~\ref{sec:method}-G); logistic regression and the MLP retained their
 hand-picked configurations as fixed-configuration controls (Section~\ref{sec:method}-F).
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\columnwidth]{fig05_threshold_curve.pdf}
 \caption{F1 as a function of decision threshold (validation partition), LightGBM's final (search-found) configuration; the selected threshold (0.4307) is marked.}
@@ -1264,7 +1265,7 @@ fastest model overall, trailing XGBoost (5.4\,ms) and CatBoost (6.9\,ms)
 among the tree ensembles and both the MLP (2.4\,ms) and logistic
 regression (1.1\,ms) outright.
 
-\begin{table*}[!t]
+\begin{table*}[!tbp]
 \centering
 \begin{threeparttable}
 \caption{Final Test Evaluation (95\% Paired-Bootstrap CI, $n=197{,}453$; Every Tree Ensemble Under Its Own Final Configuration)}
@@ -1295,7 +1296,7 @@ Logistic Regr. & 0.3696 & 0.5320 [0.5276, 0.5362] & 0.6050 & 0.4747 & 0.5951 & 0
 \end{table*}
 
 \FloatBarrier
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig06_model_comparison_bootstrap.pdf}
 \caption{(a) Test F1 and PR-AUC, all six models, with 95\% bootstrap confidence intervals (1,000 paired resamples, $n=197{,}453$ test rows); (b) F1 only, the four tree-ensemble models, narrow axis.}
@@ -1329,7 +1330,7 @@ training runs not to be training noise, and still small enough, relative
 to this test partition's size, not to clear the paired-bootstrap
 significance bar against XGBoost specifically.
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\columnwidth]{fig13_seed_variance.pdf}
 \caption{Test F1 across 20 training-seed reruns of LightGBM's final configuration, vs.\ its own seed-mean and the runner-up's (XGBoost) seed=42 test F1.}
@@ -1337,7 +1338,7 @@ significance bar against XGBoost specifically.
 \end{figure}
 
 \FloatBarrier
-\begin{table}[!t]
+\begin{table}[htbp]
 \centering
 \begin{threeparttable}
 \caption{Paired Bootstrap F1 Differences, LightGBM (Final Config.) vs.\ Each Competitor, Test Partition}
@@ -1381,15 +1382,15 @@ seeds for every model (Table~\ref{tab:seedrobust}), and --- critically --- the r
 the four families is identical under both seeds (LightGBM $>$ XGBoost $>$
 CatBoost $>$ Random Forest).
 
-\begin{table*}[!t]
+\begin{table}[htbp]
 \centering
 \caption{Search-Seed Robustness: Seed=42 vs.\ Seed=43}
 \label{tab:seedrobust}
-\footnotesize
-\setlength{\tabcolsep}{5pt}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-Model & CV F1 (42) & CV F1 (43) & $\Delta$ & Val F1 (42) & Val F1 (43) & $\Delta$ \\
+Model & \makecell{CV F1\\(42)} & \makecell{CV F1\\(43)} & $\Delta$ & \makecell{Val F1\\(42)} & \makecell{Val F1\\(43)} & $\Delta$ \\
 \midrule
 LightGBM & 0.9164 & 0.9162 & $-$0.0002 & 0.9180 & 0.9179 & $-$0.0001 \\
 XGBoost & 0.9160 & 0.9155 & $-$0.0005 & 0.9177 & 0.9178 & +0.0001 \\
@@ -1397,10 +1398,10 @@ CatBoost & 0.9137 & 0.9138 & +0.0001 & 0.9152 & 0.9148 & $-$0.0004 \\
 Random Forest & 0.9058 & 0.9063 & +0.0005 & 0.9071 & 0.9074 & +0.0003 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \FloatBarrier
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\columnwidth]{fig14_hpo_robustness.pdf}
 \caption{Best cross-validation F1 (equal-budget search), all four tree-ensemble families, seed=42 vs.\ seed=43.}
@@ -1434,14 +1435,14 @@ five models', while the remaining five are difficult to distinguish
 visually at this scale, matching how closely their point estimates
 cluster in Table~\ref{tab:finaltest}.
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig07_confusion_matrices.pdf}
 \caption{Test-partition confusion matrices for the three highest-F1 models; each cell shows the raw row count and, in parentheses, the row-normalized percentage (share of that row's actual class). These counts are a single pass over the full, unresampled test partition, whereas Table~\ref{tab:finaltest}'s precision/recall/FPR values are means of the 1,000 paired bootstrap resamples used for its 95\% CI; small 4th-decimal differences between the two (e.g., a recall or FPR value derived from this figure's counts vs.\ its Table~\ref{tab:finaltest} counterpart) are therefore expected.}
 \label{fig:f7}
 \end{figure*}
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig08_pr_roc_curves.pdf}
 \caption{(a) Precision-recall and (b) ROC curves, all six models, test partition.}
@@ -1505,14 +1506,14 @@ the final (search-found) configuration are \texttt{Max}, \texttt{Min}, \texttt{I
 with the model's native gain-based ranking (Kendall's $\tau$ = 0.7247; Fig.~\ref{fig:f10}
 shows dependence plots for the top two of these features).
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig09_shap_summary.pdf}
 \caption{SHAP summary plot, winning model (LightGBM, final configuration), top 15 features, validation partition.}
 \label{fig:f9}
 \end{figure*}
 
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig10_shap_dependence.pdf}
 \caption{SHAP dependence plots, top two features.}
@@ -1547,7 +1548,7 @@ discussed above for \texttt{SSH} specifically. LIME's own 20-seed stability
 measurement gives 0.3743 $\pm$ 0.0817 (Fig.~\ref{fig:f11b}), far below the near-total
 self-agreement a stable explainer would show.
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \centering
 \caption{SHAP and LIME Top-15 Feature Rankings, Winning Model (LightGBM, Final Configuration), Validation Sample}
 \label{tab:top15}
@@ -1590,14 +1591,14 @@ stratified validation sample (Section~\ref{sec:method}-H).}
 \end{table}
 
 \FloatBarrier
-\begin{figure*}[!t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=0.92\textwidth]{fig11a_bump_chart.pdf}
 \caption{SHAP-vs-LIME ranking comparison (bump chart), LightGBM --- top-10 union of both methods' rankings; the corresponding top-15 rankings are listed in Table~\ref{tab:top15}.}
 \label{fig:f11a}
 \end{figure*}
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\columnwidth]{fig11b_stability.pdf}
 \caption{LIME's own top-5 feature-set stability across 20 independent seeds, per instance; the vertical line marks the mean (0.3743).}
@@ -1629,7 +1630,7 @@ better attributed to a property of the \textit{data} (which features actually
 separate ARP spoofing traffic from benign traffic) than to an idiosyncrasy
 of one specific fitted LightGBM model.
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\columnwidth]{fig12_cross_model_shap.pdf}
 \caption{Cross-model SHAP ranking comparison (bump chart), LightGBM vs.\ the runner-up, XGBoost --- top-10 union of both models' rankings.}
@@ -2035,7 +2036,7 @@ fixed control for logistic regression and the MLP (Section~\ref{sec:method}-F), 
 because Section~\ref{sec:results}-E directly compares the two, LightGBM's own
 hand-picked configuration alongside its search-found one.
 
-\begin{table*}[!t]
+\begin{table*}[!tbp]
 \centering
 \caption{Optuna TPE Search Space, Four Tree-Ensemble Families (40 Trials, 3-Fold CV, Seed=42/43)}
 \label{tab:searchspace}
@@ -2090,7 +2091,7 @@ analogue under the other three families' default growth strategies
 \end{table*}
 
 \FloatBarrier
-\begin{table*}[!t]
+\begin{table*}[!tbp]
 \centering
 \caption{Final Model Configurations (Parameters and Decision Threshold) for Every Model Reported in This Paper}
 \label{tab:finalconfigs}
@@ -2155,7 +2156,7 @@ S. Kapoor and A. Narayanan, ``Leakage and the reproducibility crisis in machine-
 \bibitem{ref15}
 N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer, ``SMOTE: Synthetic Minority Over-sampling Technique,'' \textit{Journal of Artificial Intelligence Research}, vol.~16, pp.~321--357, 2002, doi: 10.1613/jair.953.
 \bibitem{ref13}
-J. Dem\v{s}ar, ``Statistical Comparisons of Classifiers over Multiple Data Sets,'' \textit{Journal of Machine Learning Research}, vol.~7, no.~1, pp.~1--30, 2006.
+J. Dem\v{s}ar, ``Statistical Comparisons of Classifiers over Multiple Data Sets,'' \textit{Journal of Machine Learning Research}, vol.~7, no.~1, pp.~1--30, 2006. [Online]. Available: \url{https://www.jmlr.org/papers/v7/demsar06a.html}
 \bibitem{ref16}
 B. Efron, ``Bootstrap methods: another look at the jackknife,'' \textit{The Annals of Statistics}, vol.~7, no.~1, pp.~1--26, 1979, doi: 10.1214/aos/1176344552.
 \bibitem{ref17}
@@ -2163,7 +2164,7 @@ J. Davis and M. Goadrich, ``The Relationship Between Precision-Recall and ROC Cu
 \bibitem{ref18}
 T. Saito and M. Rehmsmeier, ``The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets,'' \textit{PLOS ONE}, vol.~10, no.~3, art.~e0118432, 2015, doi: 10.1371/journal.pone.0118432.
 \bibitem{ref21}
-S. M. Lundberg and S.-I. Lee, ``A Unified Approach to Interpreting Model Predictions,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017.
+S. M. Lundberg and S.-I. Lee, ``A Unified Approach to Interpreting Model Predictions,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017. [Online]. Available: \url{https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html}
 \bibitem{ref22}
 M. T. Ribeiro, S. Singh, and C. Guestrin, ``\,`Why Should I Trust You?': Explaining the Predictions of Any Classifier,'' in \textit{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)}, 2016, pp.~1135--1144, doi: 10.1145/2939672.2939778.
 \bibitem{ref24}
@@ -2175,19 +2176,20 @@ G. Visani, E. Bagli, F. Chesani, A. Poluzzi, and D. Capuzzo, ``Statistical stabi
 \bibitem{ref26}
 V. Z. Mohale and I. C. Obagbuwa, ``A systematic review on the integration of explainable artificial intelligence in intrusion detection systems to enhancing transparency and interpretability in cybersecurity,'' \textit{Frontiers in Artificial Intelligence}, vol.~8, art.~1526221, 2025, doi: 10.3389/frai.2025.1526221.
 \bibitem{ref20}
-G. C. Cawley and N. L. C. Talbot, ``On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation,'' \textit{Journal of Machine Learning Research}, vol.~11, pp.~2079--2107, 2010.
+G. C. Cawley and N. L. C. Talbot, ``On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation,'' \textit{Journal of Machine Learning Research}, vol.~11, pp.~2079--2107, 2010. [Online]. Available: \url{https://www.jmlr.org/papers/v11/cawley10a.html}
 \bibitem{ref31}
 N. Cliff, ``Dominance statistics: Ordinal analyses to answer ordinal questions,'' \textit{Psychological Bulletin}, vol.~114, no.~3, pp.~494--509, 1993, doi: 10.1037/0033-2909.114.3.494.
 \bibitem{ref32}
 J. Romano, J. D. Kromrey, J. Coraggio, and J. Skowronek, ``Appropriate statistics for ordinal level data: Should we really be using t-test and Cohen's d for evaluating group differences on the NSSE and other surveys?'' in \textit{Proc. Annual Meeting of the Florida Association of Institutional Research}, 2006, pp.~1--33.
 \bibitem{ref33}
 A. Kraskov, H. St\"{o}gbauer, and P. Grassberger, ``Estimating mutual information,'' \textit{Physical Review E}, vol.~69, art.~066138, 2004, doi: 10.1103/PhysRevE.69.066138.
+\balance
 \bibitem{ref27}
 T. Chen and C. Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' in \textit{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)}, 2016, pp.~785--794, doi: 10.1145/2939672.2939785.
 \bibitem{ref28}
-G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu, ``LightGBM: A Highly Efficient Gradient Boosting Decision Tree,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017, pp.~3149--3157.
+G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu, ``LightGBM: A Highly Efficient Gradient Boosting Decision Tree,'' in \textit{Advances in Neural Information Processing Systems 30 (NeurIPS)}, 2017, pp.~3149--3157. [Online]. Available: \url{https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}
 \bibitem{ref29}
-L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush, and A. Gulin, ``CatBoost: unbiased boosting with categorical features,'' in \textit{Advances in Neural Information Processing Systems 31 (NeurIPS)}, 2018, pp.~6639--6649.
+L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush, and A. Gulin, ``CatBoost: unbiased boosting with categorical features,'' in \textit{Advances in Neural Information Processing Systems 31 (NeurIPS)}, 2018, pp.~6639--6649. [Online]. Available: \url{https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html}
 \bibitem{ref30}
 L. Breiman, ``Random Forests,'' \textit{Machine Learning}, vol.~45, no.~1, pp.~5--32, 2001, doi: 10.1023/A:1010933404324.
 \bibitem{ref34}
