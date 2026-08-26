@@ -1146,8 +1146,10 @@ p()
 p(r"\section{Bulgular}\label{sec:results}")
 p(r"\subsection{Veri Hazırlığı Bulguları}")
 
-iva1 = r"""Ham dosya (kayıtlı bir sağlama toplamına karşı doğrulanmış 45,019,243
-satır), ikili alt kümeye (zararsız ve MITM-ArpSpoofing trafiği;
+iva1 = r"""Ham dosya (kayıtlı bir SHA-256 sağlama toplamına, \texttt{0306261f...272ec10},
+karşı doğrulanmış 45,019,243 satır; yayımlanan depodaki
+\texttt{data/raw/CIC2023\_FULL\_MERGED.csv.sha256} dosyasında saklanır),
+ikili alt kümeye (zararsız ve MITM-ArpSpoofing trafiği;
 Şekil~\ref{fig:f1}) süzülmüştür; bu küme içinde 39 öznitelik sütunundan en
 az birinde eksik değeri olan 679 satır bulunmuştur; bunlar çıkarılmış ve
 1,345,764 satırlık bir tekilleştirme-öncesi ikili alt küme verilmiştir.
@@ -2206,6 +2208,13 @@ sürüm kontrollü bir depoda tutulmaktadır. Erişim şu anda kısıtlıdır ve
 danışman yazarla paylaşılmaktadır; depo, başvuru zamanında hedef
 derginin politikasına göre kamuya açılacak veya anonimleştirilmiş bir
 kopyası sağlanacaktır.
+% TODO(ask): bu depoda şu anda bir Zenodo/OSF DOI'si ya da ayrı bir
+% anonim-GitHub-bağlantısı kopyası bulunmuyor (doğrulandı: depo
+% içinde hiçbir yerde böyle bir referans bulunamadı). Başvurudan önce
+% biri oluşturulacaksa, DOI/URL'si yukarıdaki "hedef derginin
+% politikasına göre" cümlesinin yerine somut bir bağlantıyla
+% geçmelidir; aksi halde bu cümle mevcut durumun doğru,
+% uydurulmamış ifadesi olarak bırakılmıştır.
 
 \begin{itemize}
   \item \textbf{Kod deposu:} \url{https://github.com/mridvannahya/arp-spoofing-ciciot2023}

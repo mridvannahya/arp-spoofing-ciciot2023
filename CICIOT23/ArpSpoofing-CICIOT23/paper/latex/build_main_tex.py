@@ -1052,7 +1052,10 @@ p()
 p(r"\section{Results}\label{sec:results}")
 p(r"\subsection{Data Preparation Results}")
 
-iva1 = r"""The raw file (45,019,243 rows, verified against a recorded checksum)
+iva1 = r"""The raw file (45,019,243 rows, verified against a recorded SHA-256
+checksum, \texttt{0306261f...272ec10}, stored in
+\texttt{data/raw/CIC2023\_FULL\_MERGED.csv.sha256} in the released
+repository)
 was filtered to the binary subset (benign and MITM-ArpSpoofing traffic;
 Fig.~\ref{fig:f1}), within which 679 rows had a missing value in at least
 one of the 39 feature columns; these were removed, giving
@@ -2074,6 +2077,12 @@ repository. Access is currently restricted and shared with the
 supervising author; the repository will be made public, or an
 anonymized copy provided, according to the target venue's policy at
 submission time.
+% TODO(ask): no Zenodo/OSF DOI or separate anonymous-GitHub-link copy
+% currently exists in this repository (verified: no such reference found
+% anywhere in the repo). If one is to be created before submission, its
+% DOI/URL should replace the "according to the target venue's policy"
+% sentence above with a concrete link; otherwise this sentence is left
+% as the accurate, non-fabricated statement of current status.
 
 \begin{itemize}
   \item \textbf{Code repository:} \url{https://github.com/mridvannahya/arp-spoofing-ciciot2023}
