@@ -977,10 +977,23 @@ existing feature despite passing the effect-size threshold (delta =
 0.2456, but $\max|\rho|$ = 0.9518 against \texttt{AVG}).
 The two features that passed the univariate screen produced a change in
 validation ablation F1 of +0.0006 (0.9136 baseline vs.\ 0.9142 extended)
-when added to the 39-feature baseline, under a fixed LightGBM
-configuration; this was judged not clearly distinguishable from noise
-without a formal resampling test, so the two features were not added and
-all subsequent results use the original 39-feature set.
+when added to the 39-feature baseline, under a fixed, provisional
+LightGBM configuration; this was judged not clearly distinguishable
+from noise without a formal resampling test, so the two features were
+not added and all subsequent results use the original 39-feature set.
+This +0.0006 is not directly comparable in scale to the +0.0008
+test-partition margin later shown to be 2.81 times the winning model's
+own training-seed standard deviation (Section~\ref{sec:results}-E):
+that comparison is measured on the test partition under the winning
+model's frozen \textit{final} configuration, whose training-seed
+standard deviation (0.00028) was itself directly measured; no
+corresponding seed-variance measurement exists for the provisional,
+unfrozen configuration used only for this ablation check, so the same
+noise floor cannot be invoked here. The ablation decision is also
+conservative in direction --- not adding a feature, rather than
+reporting a discovery --- so an error here understates rather than
+overstates this study's claims, unlike the margin comparison, which is
+itself a reported finding.
 Fig.~\ref{fig:f3} shows the class-wise distributions and pairwise
 correlation structure of the most discriminative \textit{original}
 features by univariate Spearman correlation with the label, for context ---
@@ -1734,7 +1747,12 @@ explanation were neither trained on nor tested against CICIoT2023's other
 binary task. The equal-budget hyperparameter search covers four
 tree-ensemble families under a fixed 40-trial, 3-fold-cross-validation
 budget; a larger budget or a different number of folds could still shift
-the specific configurations found. Section~\ref{sec:results}-F's sensitivity analysis
+the specific configurations found. The two-engineered-feature ablation
+check (Section~\ref{sec:results}-B) was not paired-bootstrapped, so its
++0.0006 gain is reported as ``below a pre-registered decision
+threshold under an informal check,'' not as a formally measured,
+statistically indistinguishable-from-zero contribution the way the
+model-selection margin in Section~\ref{sec:results}-E is. Section~\ref{sec:results}-F's sensitivity analysis
 found the winning model's feature \textit{ranking} and explainability findings
 largely stable across its hand-picked and search-found configurations,
 but the error-pattern effect sizes are not fully configuration-invariant

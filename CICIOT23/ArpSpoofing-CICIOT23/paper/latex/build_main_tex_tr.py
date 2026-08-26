@@ -1203,12 +1203,26 @@ altında kalarak; ve \texttt{header\_to\_size\_ratio}, etki-büyüklüğü
 eşiğini geçmesine rağmen mevcut bir öznitelikle korelasyon tavanını aşarak
 (delta = 0.2456, ama \texttt{AVG}'ye karşı $\max|\rho|$ = 0.9518).
 Tek-değişkenli taramayı geçen iki
-öznitelik, sabit bir LightGBM konfigürasyonu altında 39-özniteliklik
-taban kümeye eklendiğinde doğrulama ablasyon F1'inde +0.0006'lık bir
-değişim üretmiştir (0.9136 taban vs.\ 0.9142 genişletilmiş); bu, resmi
-bir yeniden-örnekleme testi olmadan gürültüden açıkça ayırt edilemez
-olarak yargılanmıştır, bu nedenle iki öznitelik eklenmemiş ve tüm
-sonraki sonuçlar özgün 39-özniteliklik kümeyi kullanmıştır.
+öznitelik, sabit, geçici bir LightGBM konfigürasyonu altında
+39-özniteliklik taban kümeye eklendiğinde doğrulama ablasyon F1'inde
++0.0006'lık bir değişim üretmiştir (0.9136 taban vs.\ 0.9142
+genişletilmiş); bu, resmi bir yeniden-örnekleme testi olmadan
+gürültüden açıkça ayırt edilemez olarak yargılanmıştır, bu nedenle iki
+öznitelik eklenmemiş ve tüm sonraki sonuçlar özgün 39-özniteliklik
+kümeyi kullanmıştır. Bu +0.0006, daha sonra kazanan modelin kendi
+eğitim-tohumu standart sapmasının 2.81 katı olduğu gösterilen +0.0008
+test-bölümü marjıyla (Bölüm~\ref{sec:results}E) ölçek olarak doğrudan
+karşılaştırılamaz: o karşılaştırma, kazanan modelin dondurulmuş
+\textit{nihai} konfigürasyonu altında test bölümü üzerinde ölçülür ve
+bu konfigürasyonun eğitim-tohumu standart sapması (0.00028) doğrudan
+ölçülmüştür; bu ablasyon kontrolü için kullanılan geçici,
+dondurulmamış konfigürasyon için karşılık gelen bir tohum-varyansı
+ölçümü yoktur, dolayısıyla burada aynı gürültü tabanı öne
+sürülemez. Ablasyon kararı ayrıca yönü itibarıyla muhafazakârdır ---
+bir bulgu raporlamak yerine bir öznitelik eklememek --- bu nedenle
+buradaki bir hata bu çalışmanın iddialarını abartmak yerine
+küçümser, marj karşılaştırmasının aksine, ki o karşılaştırmanın
+kendisi raporlanan bir bulgudur.
 Şekil~\ref{fig:f3}, bağlam için, etiketle tek-değişkenli Spearman
 korelasyonuna göre en ayırt edici \textit{özgün} özniteliklerin
 sınıf-bazlı dağılımlarını ve ikili korelasyon yapısını göstermektedir ---
@@ -2034,7 +2048,13 @@ de test edilmiştir ve bu ikili görevin ötesinde genelleme hakkında hiçbir
 iddia yapılmaz. Eşit-bütçeli hiperparametre araması, sabit bir 40-denemelik,
 3-katlamalı-çapraz-doğrulama bütçesi altında dört ağaç-topluluğu ailesini
 kapsar; daha büyük bir bütçe veya farklı bir katlama sayısı hâlâ bulunan
-belirli konfigürasyonları kaydırabilir. Bölüm~\ref{sec:results}F'nin
+belirli konfigürasyonları kaydırabilir. İki-mühendislik-öznitelikli
+ablasyon kontrolü (Bölüm~\ref{sec:results}B) eşleştirilmiş-bootstrap
+uygulanmamıştır, bu nedenle +0.0006'lık kazancı, Bölüm~\ref{sec:results}E'deki
+model-seçim marjı gibi resmî olarak ölçülmüş, sıfırdan istatistiksel
+olarak ayırt edilemez bir katkı olarak değil, ``önceden-ilan edilmiş
+bir karar eşiğinin altında kalan, gayriresmî bir kontrol altındaki''
+katkı olarak raporlanır. Bölüm~\ref{sec:results}F'nin
 duyarlılık analizi, kazanan modelin öznitelik \textit{sıralamasının} ve
 açıklanabilirlik bulgularının, elle-seçilmiş ve arama-bulunmuş
 konfigürasyonları genelinde büyük ölçüde kararlı olduğunu bulmuştur, ama
