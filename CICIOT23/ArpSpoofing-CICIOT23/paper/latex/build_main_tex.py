@@ -1283,7 +1283,7 @@ p(cp(ivd4))
 p()
 
 fig_wide("fig:fconv", "fig_convergence.pdf",
-    cp("Running-best cross-validation F1 (equal-budget search) as a function of trial index, all four tree-ensemble families; each curve is $\\max_{k \\le t}$ of that family's own 40-trial sequence."))
+    cp("Running-best cross-validation F1 (equal-budget search) as a function of trial index, all four tree-ensemble families; each curve is $\\max_{k \\le t}$ of that family's own 40-trial sequence. Trial indexing is 0-based, so $t=0$ denotes the first trial; the text's ``very first trial'' accordingly refers to the leftmost point on this axis."))
 
 ivd5 = r"""Fig.~\ref{fig:fconv} shows that LightGBM's running-best cross-validation F1 is already within 0.001 of its
 eventual best (0.9164) at the very first trial (0.9159); XGBoost and

@@ -1395,7 +1395,7 @@ p(cp(ivd4))
 p()
 
 fig_wide("fig:fconv", "fig_convergence.pdf",
-    cp("En-iyi-bulunan çapraz-doğrulama F1'i (eşit-bütçeli arama) deneme indeksinin bir fonksiyonu olarak, dört ağaç-topluluğu ailesinin tümü; her eğri, o ailenin kendi 40-denemelik dizisinin $\\max_{k \\le t}$'sidir."))
+    cp("En-iyi-bulunan çapraz-doğrulama F1'i (eşit-bütçeli arama) deneme indeksinin bir fonksiyonu olarak, dört ağaç-topluluğu ailesinin tümü; her eğri, o ailenin kendi 40-denemelik dizisinin $\\max_{k \\le t}$'sidir. Deneme indekslemesi 0-tabanlıdır, yani $t=0$ ilk denemeyi belirtir; metindeki ``ilk deneme'' ifadesi buna göre bu eksenin en soldaki noktasını belirtir."))
 
 ivd5 = r"""LightGBM'in en-iyi-bulunan çapraz-doğrulama F1'i, daha ilk denemede
 (0.9159) kendi nihai en-iyisinin (0.9164) 0.001'i içindedir; XGBoost ve
