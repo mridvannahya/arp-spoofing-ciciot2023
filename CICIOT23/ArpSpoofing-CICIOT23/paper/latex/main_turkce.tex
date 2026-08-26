@@ -842,6 +842,12 @@ en-iyi-bulunan çapraz-doğrulama F1'ini her iki tohum altında yan yana
 raporlar.
 
 \subsection{Değerlendirme Protokolü ve Ölçütler}
+Bu çalışma boyunca MITM-ArpSpoofing pozitif sınıf olarak ele
+alınır: bu makalede raporlanan her kesinlik (precision), duyarlılık
+(recall), F1 ve PR-AUC değeri bu sınıfa göre hesaplanmıştır, ve yanında
+raporlanan yanlış-pozitif oranı (FPR) zararsız sınıf (negatif sınıf)
+üzerinden tanımlanmıştır.
+
 Kesinlik (precision), duyarlılık (recall) ve bunların harmonik
 ortalaması
 $F_1 = 2\cdot\text{Kesinlik}\cdot\text{Duyarlılık}/(\text{Kesinlik}+\text{Duyarlılık})$,
@@ -1337,6 +1343,7 @@ Lojistik Reg. & 0.3696 & 0.5320 [0.5276, 0.5362] & 0.6050 & 0.4747 & 0.5951 & 0.
 \end{tabular}
 \begin{tablenotes}
 \footnotesize
+\item[$\bullet$] MITM-ArpSpoofing pozitif sınıftır: F1, Kes., Duy. ve PR-AUC bu sınıf için hesaplanmıştır, ve YPO zararsız (negatif) sınıf üzerinden tanımlanmıştır (Bölüm~\ref{sec:method}-G).
 \item[$\bullet$] Her eşik, o modelin kendi nihai konfigürasyonu altında doğrulama bölümü üzerinde seçilen F1-optimal değerdir (Bölüm~\ref{sec:results}-E): LightGBM'in eşiği kendi arama-bulunmuş konfigürasyonundan gelir (yukarıdaki karara göre benimsenmiş), diğer üç ağaç topluluğunun eşikleri doğrudan kendi arama-bulunmuş konfigürasyonundan gelir (Tablo~\ref{tab:hpsearch}), MLP ve lojistik regresyon ise elle-seçilmiş konfigürasyonları altında seçilen eşikleri korur (Bölüm~\ref{sec:results}-D). Hiçbiri test bölümü üzerinde yeniden seçilmemiş veya ayarlanmamıştır; hiçbiri, ön işleme kararlarını karşılaştırmak için yalnızca kullanılan geçici konfigürasyon için Bölüm~\ref{sec:results}-C'de raporlanan tek gösterge eşikle (0.4638) doğrudan karşılaştırılabilir değildir.
 \item[$\bullet$] Gecikme, 1.000 test satırı başına ölçülmüştür.
 \item[$\bullet$] Lojistik regresyon ve MLP, arama adayları değil sabit-konfigürasyonlu kontrollerdir (Bölüm~\ref{sec:method}-F): ikisi de tek bir elle-seçilmiş konfigürasyon altında zaten her ağaç topluluğunun belirleyici bir farkla gerisinde kalır, bu da ikisi için de özel bir aramayı sıralama için bilgilendirici olmaktan çıkarır; ikisi de burada aynı elle-seçilmiş konfigürasyon altında değerlendirilmiştir.

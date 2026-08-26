@@ -874,6 +874,15 @@ p()
 
 p(r"\subsection{Evaluation Protocol and Metrics}")
 
+iiig0 = r"""MITM-ArpSpoofing is treated as the positive class throughout this
+study: every precision, recall, F1, and PR-AUC value reported in this
+paper is computed with respect to this class, and the false-positive
+rate (FPR) reported alongside is defined over the benign class (the
+negative class)."""
+
+p(cp(iiig0))
+p()
+
 iiig1 = r"""Precision, recall, and their harmonic mean
 $F_1 = 2\cdot\text{Precision}\cdot\text{Recall}/(\text{Precision}+\text{Recall})$
 are used as the primary metrics rather than accuracy, because accuracy is
@@ -1384,6 +1393,7 @@ Logistic Regr. & 0.3696 & 0.5320 [0.5276, 0.5362] & 0.6050 & 0.4747 & 0.5951 & 0
 \end{tabular}
 \begin{tablenotes}
 \footnotesize
+\item[$\bullet$] MITM-ArpSpoofing is the positive class: F1, Prec., Rec., and PR-AUC are computed for this class, and FPR is defined over the benign (negative) class (Section~\ref{sec:method}G).
 \item[$\bullet$] Each threshold is the F1-optimal value selected on the validation partition under that model's own final configuration (Section~\ref{sec:results}E): LightGBM's threshold comes from its search-found configuration (adopted per the decision above), the other three tree ensembles' thresholds come from their own search-found configuration directly (Table~\ref{tab:hpsearch}), while MLP and logistic regression retain the thresholds selected under their hand-picked configuration (Section~\ref{sec:results}D). None is re-selected on, or tuned against, the test partition; none is directly comparable to the single illustrative threshold (0.4638) reported in Section~\ref{sec:results}C for the provisional configuration used only to compare preprocessing decisions.
 \item[$\bullet$] Latency is measured per 1,000 test rows.
 \item[$\bullet$] Logistic regression and MLP are fixed-configuration controls rather than search candidates (Section~\ref{sec:method}F): both already trail every tree ensemble by a decisive margin under a single hand-picked configuration, making a dedicated search for either uninformative to the ranking; both are evaluated here under that same hand-picked configuration.
