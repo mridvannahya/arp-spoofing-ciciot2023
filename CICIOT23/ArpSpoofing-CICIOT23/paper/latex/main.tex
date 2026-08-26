@@ -837,8 +837,9 @@ Logistic regression and the MLP, held outside the equal-budget search
 (Section~\ref{sec:method}-F), keep their hand-picked configuration throughout, as
 fixed-configuration controls. Only once every family's final
 configuration is fixed by this procedure does the test partition open ---
-exactly once --- for the single frozen-configuration evaluation reported
-in Section~\ref{sec:results}-E.
+once, for model selection --- for the single frozen-configuration evaluation reported
+in Section~\ref{sec:results}-E (the Training-Seed Variance check described below is
+evaluated on this same opening, not a second one).
 
 Two complementary uncertainty-quantification procedures are used, each
 answering a different question. Five-fold cross-validation (class-stratified,
@@ -867,7 +868,7 @@ broader survey of model evaluation and selection practice also draws
 explicitly, alongside the closely related risk that reusing a validation
 partition across many selection decisions can itself bias the final
 performance estimate if not accounted for, precisely the concern this
-study's decision rule (Section~\ref{sec:method}-G) and single-touch test partition
+study's decision rule (Section~\ref{sec:method}-G) and single-opening-for-selection test partition
 (Section~\ref{sec:method}-A) are designed to guard against \cite{ref19}.
 
 \subsubsection{Training-Seed Variance}
@@ -1142,13 +1143,15 @@ Model & Params searched / fixed & CV F1 & Validation F1 & Top-10 range & Train t
 \midrule
 LightGBM & 9 / 2 & 0.9164 & 0.9180 & 0.0005 & 9.37~s & 8.026~MB & 736.9~s \\
 XGBoost & 8 / 3 & 0.9160 & 0.9177 & 0.0008 & 15.16~s & 7.142~MB & 904.6~s \\
-CatBoost & 8 / 2 & 0.9137 & 0.9152 & 0.0015 & 44.61~s & 5.239~MB & 2,084.4~s \\
-Random Forest & 8 / 3 & 0.9058 & 0.9071 & 0.0193 & 178.84~s & 18.966~MB & 9,279.2~s \\
+CatBoost & 8 / 3 & 0.9137 & 0.9152 & 0.0015 & 44.61~s & 5.239~MB & 2,084.4~s \\
+Random Forest & 8 / 2 & 0.9058 & 0.9071 & 0.0193 & 178.84~s & 18.966~MB & 9,279.2~s \\
 \bottomrule
 \end{tabular}
 \vspace{2pt}
 
-{\footnotesize Train time here is a single fit on the smaller
+{\footnotesize ``Fixed'' counts every constructor argument held constant
+across all trials except the search seed itself (Table~\ref{tab:searchspace},
+Appendix~\ref{app:hp}, lists each by name). Train time here is a single fit on the smaller
 3-fold-CV training subset used during the search itself, not the final
 model's full-training-partition time reported in Table~\ref{tab:finaltest}; the two are
 not directly comparable and can reorder the relative speed ranking
@@ -1216,8 +1219,10 @@ hand-picked configurations as fixed-configuration controls (Section~\ref{sec:met
 
 \FloatBarrier
 With every family's final configuration fixed by the decision above, the
-test partition was opened exactly once (Section~\ref{sec:method}-A) for this study's
-only test-partition evaluation: each of the six final configurations was
+test partition was opened once, for model selection (Section~\ref{sec:method}-A), for this study's
+only test-partition evaluation of every family's frozen configuration
+(the Training-Seed Variance check below is evaluated on this same
+opening, not a second one): each of the six final configurations was
 trained on the full training partition and evaluated once, at its own
 selected threshold, with a paired bootstrap (1,000 resamples, identical
 resampled indices across models) providing 95\% confidence intervals ---
@@ -1777,7 +1782,7 @@ with identical features but opposite labels (Section~\ref{sec:results}-A) --- wa
 measured and reported; no classifier, however
 well selected, can be expected to separate these rows correctly.
 This study's test partition is opened
-exactly once (Section~\ref{sec:method}-A, \ref{sec:results}-E): the leading-candidate-vs-search-found
+once, for model selection (Section~\ref{sec:method}-A, \ref{sec:results}-E): the leading-candidate-vs-search-found
 decision is made entirely on the validation partition, and every
 model's final configuration is fixed before the test partition is
 touched at all. The hyperparameter search is equal-budget across every
@@ -1795,10 +1800,11 @@ in most cases their published text does not contain enough methodological
 detail to determine one way or the other, which is itself the gap
 Section~\ref{sec:related} quantifies. It is offered as the reason this study's F1
 should be read as a lower but more defensible number: obtained on a
-harder, unamplified problem, under a leakage-\textit{free} (not merely
-leakage-checked), once-touched, equal-budget, seed-robustness-checked
-protocol, on data whose remaining irreducible ambiguity is directly
-measured and reported.
+harder, unamplified problem, under a protocol in which exact-duplicate
+leakage is prevented by construction rather than merely checked, the
+test partition opened once for model selection, the search conducted
+under an equal budget and checked for seed robustness, on data whose
+remaining irreducible ambiguity is directly measured and reported.
 
 \subsection{Limitations}
 This study is restricted to a single attack family (MITM-ArpSpoofing)
@@ -2065,7 +2071,7 @@ criterion & --- & --- & --- & \{gini,entropy,log\_loss\} \\
 
 {\footnotesize ``int'' denotes an integer-valued suggestion, ``log'' a
 log-uniform continuous suggestion, and an unmarked bracket a
-uniform-continuous suggestion; \texttt{---} marks a parameter not
+uniform-continuous suggestion; --- marks a parameter not
 searched for that family. Held fixed for every family and every
 trial, for reproducibility or computational tractability rather than
 capacity: \texttt{random\_state} (the trial's own search seed, 42 or
@@ -2073,7 +2079,11 @@ capacity: \texttt{random\_state} (the trial's own search seed, 42 or
 held fixed: LightGBM \texttt{verbosity}\,=\,$-1$; XGBoost
 \texttt{tree\_method}\,=\,\texttt{hist}, \texttt{eval\_metric}\,=\,\texttt{logloss};
 CatBoost \texttt{bootstrap\_type}\,=\,\texttt{Bernoulli}, \texttt{verbose}\,=\,0;
-Random Forest \texttt{bootstrap}\,=\,\texttt{True}. LightGBM's
+Random Forest \texttt{bootstrap}\,=\,\texttt{True}. Table~\ref{tab:hpsearch}'s
+``Fixed'' count for each family is exactly this list minus
+\texttt{random\_state} (the search seed itself is not counted): 2 for
+LightGBM, 3 for XGBoost, 3 for CatBoost, 2 for Random Forest.
+LightGBM's
 \texttt{num\_leaves} is the one architectural axis with no direct
 analogue under the other three families' default growth strategies
 (Section~\ref{sec:results}-D).}

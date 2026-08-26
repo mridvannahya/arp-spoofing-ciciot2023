@@ -1300,3 +1300,81 @@ unresolved and flagged for the user rather than silently presented as
 fixed: the Fig. 11/13 bump-chart placement (stuck at +2 pages from their
 discussion, one fix attempt tried and reverted after measuring it made
 things worse).
+
+## Round 4 ("TUR 4"), 2026-08-26 — three missed items + page-whitespace pass
+
+Continuation of the "TUR 3 DÜZELTME TALİMATI" review cycle (P0/P1/P2 items,
+all 24 committed separately to git — this project now uses git, superseding
+the 2026-08-12 no-git note above). This round works from a new prompt,
+"TUR 4 — KALAN ÜÇ MADDE + SAYFA BOŞLUKLARI," git commits tagged A-1..A-4
+and B-1..B-4.
+
+**A-1 (unscoped leakage claim in V-B).** V-B's closing paragraph asserted
+"under a leakage-*free* (not merely leakage-checked)...protocol" — the
+un-narrowed form of the claim that Round 3/P0-1 had deliberately scoped to
+"exact-duplicate" leakage everywhere else (Abstract, III-B, IV-A, VI).
+Reworded to "a protocol in which exact-duplicate leakage is prevented by
+construction rather than merely checked" (EN); TR's parallel "sızıntısız
+(leakage-*free*)" phrase fixed the same way. Document-wide scan for
+`leakage-free`, `no leakage`, `eliminat*+leakage` found no other
+unqualified occurrence in either language.
+
+**A-2 ("opened exactly once" in III-G-1, IV-E, V-B).** Three locations
+still used the un-narrowed "opened exactly once" phrasing that Abstract/
+III-A/Fig. 1 had already been qualified to "opened once for model
+selection" in Round 3/P0-6. Fixed all three (plus one more found in the
+scan, "single-touch test partition" in III-G-2's closing sentence -> 
+"single-opening-for-selection test partition") in both languages, each
+now with a short parenthetical noting the Training-Seed Variance /
+20-seed check is evaluated on that same opening, not a second one.
+Document-wide scan for `exactly once`, `single touch`, `once-touched`,
+`only test-partition evaluation` confirmed no remaining unqualified
+occurrence.
+
+**A-3 (Table II vs Table VII fixed-parameter-count mismatch).** Table II's
+"Params searched/fixed" column read 9/2, 8/3, 8/2, 8/3 for LightGBM/
+XGBoost/CatBoost/RandomForest. Re-derived the "fixed" count directly from
+`src/v2_03_hp_search.py`'s `build_lgbm`/`build_xgb`/`build_cat`/`build_rf`
+constructor calls under the rule "every constructor kwarg held constant
+across trials except `random_state`" (the search seed itself): LightGBM
+2 (`n_jobs`, `verbosity`), XGBoost 3 (`n_jobs`, `tree_method`,
+`eval_metric`), CatBoost 3 (`thread_count`, `bootstrap_type`, `verbose`),
+RandomForest 2 (`n_jobs`, `bootstrap`) — an exact match to Table VII's own
+held-fixed parameter list by name. This reproduces Table II's own
+LightGBM (2) and XGBoost (3) values exactly, and is the exact reverse of
+Table II's CatBoost/RandomForest values (2/3 vs the derived 3/2) —
+i.e. those two cells were transposed. Verified before touching anything
+that only the "fixed" cell, not the rest of the row, was wrong: CatBoost's
+and RandomForest's other columns (model size 5.239 MB / 18.966 MB,
+search time 2,084.4 s / 9,279.2 s, etc.) match their own values
+independently corroborated elsewhere in the paper (Table III's model
+sizes; IV-D's "~19x" RandomForest-vs-LightGBM training-time and
+"736.9 s vs. 9,279.2 s" search-time statements) — confirming no other
+swap. Confirmed with the user before applying (their explicit sign-off
+on the "fix the swap" option) since the rule was inferred, not sourced
+from a script-produced count file (none exists).
+  - Table II (`tab:hpsearch`), EN + TR: CatBoost `8 / 2` → `8 / 3`;
+    Random Forest `8 / 3` → `8 / 2`. (LightGBM `9 / 2` and XGBoost
+    `8 / 3` unchanged — already correct.)
+  - Added one clarifying sentence to Table II's footnote (EN+TR): "Fixed"
+    counts every constructor argument held constant across all trials
+    except the search seed itself (cross-referencing Table VII/Appendix A
+    for the per-family list by name).
+  - Reworded Table VII's (`tab:searchspace`) footnote to state the same
+    rule explicitly and give the resulting per-family counts (2/3/3/2),
+    so both tables now derive from one stated definition instead of an
+    implicit, silently-differing one.
+
+**A-4 (Table VII dash-glyph mismatch).** Table VII's cells use a bare
+`---` (renders as a single em dash, "—") to mark an unsearched
+parameter; the footnote wrapped the same `---` in `\texttt{...}`, which
+under this document's monospace font does not apply the em-dash ligature
+and instead rendered as a visibly different glyph (confirmed via PDF
+text extraction: `\xad-`, a soft-hyphen-plus-hyphen artifact, not "—").
+Removed the `\texttt{}` wrapper in both EN and TR so the footnote's dash
+renders identically to the table cells' dash (verified visually at
+200 DPI after rebuild).
+
+All four re-verified: 0 compile errors / 0 undefined references, EN 29
+pages / TR 33 pages unchanged from before this round's edits, overfull
+hbox count unchanged.

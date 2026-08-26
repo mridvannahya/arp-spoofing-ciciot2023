@@ -917,8 +917,10 @@ sürümünün metodolojisiyle tutarlı biçimde. Eşit-bütçeli aramanın (Böl
 dışında tutulan lojistik regresyon ve MLP, sabit-konfigürasyonlu
 kontroller olarak elle-seçilmiş konfigürasyonlarını boyunca korur. Yalnızca
 her ailenin nihai konfigürasyonu bu prosedürle sabitlendikten sonra test
-bölümü --- tam olarak bir kez --- Bölüm~\ref{sec:results}-E'de raporlanan
-tek dondurulmuş-konfigürasyon değerlendirmesi için açılır.
+bölümü --- model seçimi için bir kez --- Bölüm~\ref{sec:results}-E'de raporlanan
+tek dondurulmuş-konfigürasyon değerlendirmesi için açılır (aşağıda
+açıklanan Eğitim-Tohumu Varyansı kontrolü de bu aynı açılış üzerinde
+değerlendirilir, ikinci bir açılış değildir).
 
 İki tamamlayıcı belirsizlik-niceleme prosedürü kullanılır, her biri
 farklı bir soruyu yanıtlar. Eğitim bölümü üzerinde beş-katlamalı çapraz
@@ -948,7 +950,7 @@ dair daha geniş bir derlemenin de açıkça çizdiği bir ayrım; bir doğrulam
 bölümünün birçok seçim kararı genelinde yeniden kullanılmasının, hesaba
 katılmazsa nihai başarım tahminini kendi başına yanlılaştırabileceği
 yakından ilişkili riskle birlikte --- bu çalışmanın karar kuralının
-(Bölüm~\ref{sec:method}-G) ve tek-dokunuşlu test bölümünün
+(Bölüm~\ref{sec:method}-G) ve model-seçimi-için-bir-kez-açılan test bölümünün
 (Bölüm~\ref{sec:method}-A) korunmak üzere tasarlandığı tam olarak bu
 kaygı~\cite{ref19}.
 
@@ -1243,13 +1245,16 @@ Model & Aranan / sabit parametre & ÇD F1 & Doğrulama F1 & İlk-10 aralık & E�
 \midrule
 LightGBM & 9 / 2 & 0.9164 & 0.9180 & 0.0005 & 9.37~sn & 8.026~MB & 736.9~sn \\
 XGBoost & 8 / 3 & 0.9160 & 0.9177 & 0.0008 & 15.16~sn & 7.142~MB & 904.6~sn \\
-CatBoost & 8 / 2 & 0.9137 & 0.9152 & 0.0015 & 44.61~sn & 5.239~MB & 2,084.4~sn \\
-Random Forest & 8 / 3 & 0.9058 & 0.9071 & 0.0193 & 178.84~sn & 18.966~MB & 9,279.2~sn \\
+CatBoost & 8 / 3 & 0.9137 & 0.9152 & 0.0015 & 44.61~sn & 5.239~MB & 2,084.4~sn \\
+Random Forest & 8 / 2 & 0.9058 & 0.9071 & 0.0193 & 178.84~sn & 18.966~MB & 9,279.2~sn \\
 \bottomrule
 \end{tabular}
 \vspace{2pt}
 
-{\footnotesize Eğitim süresi burada, aramanın kendisi sırasında
+{\footnotesize ``Sabit,'' arama tohumunun kendisi hariç tüm denemeler
+boyunca sabit tutulan her constructor argümanını sayar
+(Tablo~\ref{tab:searchspace}, Ek~\ref{app:hp}, her birini adıyla listeler).
+Eğitim süresi burada, aramanın kendisi sırasında
 kullanılan daha küçük 3-katlamalı ÇD eğitim alt kümesi üzerinde tek bir
 fit'tir; Tablo~\ref{tab:finaltest}'te raporlanan nihai modelin tam-eğitim-bölümü
 süresiyle aynı değildir ve ikisi doğrudan karşılaştırılamaz --- göreli
@@ -1317,8 +1322,11 @@ korumuştur (Bölüm~\ref{sec:method}-F).
 
 \FloatBarrier
 Yukarıdaki kararla her ailenin nihai konfigürasyonu sabitlendikten
-sonra, test bölümü bu çalışmanın tek test-bölümü değerlendirmesi için
-tam olarak bir kez açılmıştır (Bölüm~\ref{sec:method}-A): altı nihai
+sonra, test bölümü, her ailenin dondurulmuş konfigürasyonunun bu
+çalışmanın tek test-bölümü değerlendirmesi için, model seçimi amacıyla
+bir kez açılmıştır (Bölüm~\ref{sec:method}-A) (aşağıdaki Eğitim-Tohumu
+Varyansı kontrolü de bu aynı açılış üzerinde değerlendirilir, ikinci
+bir açılış değildir): altı nihai
 konfigürasyonun her biri, tam eğitim bölümü üzerinde eğitilmiş ve kendi
 seçilmiş eşiğinde, \%95 güven aralıkları sağlayan eşleştirilmiş bir
 bootstrap (1.000 yeniden örneklem, modeller arasında özdeş yeniden
@@ -1891,7 +1899,7 @@ etiket-belirsizliği sinyali --- tekilleştirilmiş popülasyonun \%0.08'i,
 (Bölüm~\ref{sec:results}-A) --- ölçülmüş ve
 raporlanmıştır; ne kadar iyi seçilmiş olursa olsun hiçbir sınıflandırıcının
 bu satırları doğru ayırması beklenemez.
-Bu çalışmanın test bölümü tam olarak bir kez
+Bu çalışmanın test bölümü model seçimi için bir kez
 açılır (Bölüm~\ref{sec:method}-A, \ref{sec:results}-E): öncü-aday-vs-arama-bulunmuş
 kararı tamamen doğrulama bölümü üzerinde verilir ve her modelin nihai
 konfigürasyonu, test bölümüne hiç dokunulmadan önce sabitlenir.
@@ -1912,10 +1920,11 @@ yönde ya da diğerinde belirlemeye yetecek metodolojik ayrıntı içermez,
 bu Bölüm~\ref{sec:related}'in nicelediği boşluğun kendisidir. Bu çalışmanın
 F1'inin neden daha düşük ama daha savunulabilir bir sayı olarak
 okunması gerektiğinin gerekçesi olarak sunulmaktadır: daha zor,
-büyütülmemiş bir problem üzerinde, sızıntı-denetimli olmaktan çok
-sızıntısız (leakage-\textit{free}), bir-kez-dokunulmuş, eşit-bütçeli,
-tohum-sağlamlığı-kontrollü bir protokol altında elde edilmiştir, kalan
-indirgenemez belirsizliği doğrudan ölçülüp
+büyütülmemiş bir problem üzerinde, tam-yinelenen sızıntının yalnızca
+denetlenmek yerine yapı gereği önlendiği, test bölümünün model seçimi
+için bir kez açıldığı, aramanın eşit bütçe altında yürütülüp
+tohum-sağlamlığı için kontrol edildiği bir protokol altında elde
+edilmiştir, kalan indirgenemez belirsizliği doğrudan ölçülüp
 raporlanan veri üzerinde.
 
 \subsection{Sınırlılıklar}
@@ -2198,7 +2207,7 @@ criterion & --- & --- & --- & \{gini,entropy,log\_loss\} \\
 
 {\footnotesize ``tam'' tamsayı-değerli bir öneriyi, ``log'' log-uniform
 sürekli bir öneriyi, ve işaretsiz bir parantez uniform-sürekli bir
-öneriyi belirtir; \texttt{---} ilgili ailenin taramadığı bir parametreyi
+öneriyi belirtir; --- ilgili ailenin taramadığı bir parametreyi
 işaretler. Her aile ve her deneme için sabit tutulan, kapasite değil
 tekrarlanabilirlik ya da hesaplama uygulanabilirliği gerekçesiyle:
 \texttt{random\_state} (denemenin kendi arama tohumu, 42 veya 43),
@@ -2206,7 +2215,11 @@ tekrarlanabilirlik ya da hesaplama uygulanabilirliği gerekçesiyle:
 tutulan: LightGBM \texttt{verbosity}\,=\,$-1$; XGBoost
 \texttt{tree\_method}\,=\,\texttt{hist}, \texttt{eval\_metric}\,=\,\texttt{logloss};
 CatBoost \texttt{bootstrap\_type}\,=\,\texttt{Bernoulli}, \texttt{verbose}\,=\,0;
-Random Forest \texttt{bootstrap}\,=\,\texttt{True}. LightGBM'in
+Random Forest \texttt{bootstrap}\,=\,\texttt{True}. Tablo~\ref{tab:hpsearch}'nin
+her aile için ``Sabit'' sayısı, tam olarak bu listeden
+\texttt{random\_state}'in çıkarılmış hâlidir (arama tohumunun kendisi
+sayılmaz): LightGBM için 2, XGBoost için 3, CatBoost için 3, Random
+Forest için 2. LightGBM'in
 \texttt{num\_leaves} parametresi, diğer üç ailenin varsayılan büyüme
 stratejileri altında doğrudan bir karşılığı olmayan tek mimari
 eksendir (Bölüm~\ref{sec:results}-D).}
