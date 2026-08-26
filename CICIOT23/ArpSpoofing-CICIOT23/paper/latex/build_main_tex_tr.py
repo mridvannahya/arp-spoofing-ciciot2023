@@ -86,6 +86,14 @@ p(r"""\documentclass[10pt,conference]{IEEEtran}
 
 \title{CICIoT2023 Üzerinde ARP Sahtekârlığı (ARP Spoofing) Tespiti için Tekrarlanabilir Bir Model Seçim Protokolü: Hiperparametre Adilliği, Bootstrap Güven Aralıkları ve Açıklayıcı Yöntem Uyuşmazlığı}
 
+% TODO(ask): P2-6 -- her iki yazar için ORCID, IEEE/AISC şablonu
+% tarafından gerekli ancak bu depoda hiçbir yerde bir ORCID kimliği
+% bulunamadı; burada uydurulmamıştır. Varsa, aşağıya yazar başına
+% "ORCID: 0000-0000-0000-0000" olarak eklenmelidir. Ayrıca: her iki
+% yazar da şu anda bir @gmail.com adresi listeliyor; varsa kurumsal
+% (@balikesir.edu.tr) bir adres tercih edilir -- doğrulama beklenirken
+% olduğu gibi bırakılmıştır, tahmin edilmek yerine kullanıcıya
+% raporlanmıştır.
 \author{
 \IEEEauthorblockN{Muhammed R\i dvan Nahya\IEEEauthorrefmark{1}, Umut Ayberk Zeybek}
 \IEEEauthorblockA{Bilgisayar M\"{u}hendisli\u{g}i B\"{o}l\"{u}m\"{u}\\
