@@ -99,35 +99,33 @@ def fig_narrow(label, fname, caption):
 
 # ---------------------------------------------------------------- ABSTRACT
 abstract = r"""Reported performance for machine-learning-based ARP spoofing detectors
-varies widely across the literature, often without enough methodological
-detail --- leakage control, equal-budget hyperparameter search, more than
-one explainability method --- to judge whether a higher score reflects a
-better model or a less audited evaluation. This study executes a fully
-audited protocol on CICIoT2023: exact-duplicate rows are removed
-\textit{before}, not after, the train/validation/test split, making
-cross-partition leakage structurally impossible; six model families are
-compared under identical preprocessing; the four tree-ensemble families
-are searched under an equal, published hyperparameter budget, repeated
-with a second sampler seed for robustness; the winning configuration is
-validated with a paired bootstrap confidence interval on a test partition
-opened exactly once; and the winner is explained with two independent
-methods, SHAP and LIME, cross-checked against an explicit LIME stability
-measurement and an independently-trained competitor model's own SHAP
-ranking. LightGBM attained the highest test F1 (0.9190, 95\% CI [0.9170,
-0.9209]), but its margin over the closest competitor, XGBoost, is small
-(+0.0008) and not statistically distinguishable from zero under the paired
-bootstrap; secondary criteria (training time, model size) do not
-additionally favor LightGBM either, so selection rests on the F1 point
-estimate alone. A 20-seed training-variance check shows this margin is
-2.81 times LightGBM's own training-run-to-run noise, ruling out training
-stochasticity as the explanation without establishing that the margin
-generalizes beyond this test partition. SHAP's feature ranking agrees
-strongly with XGBoost's own SHAP ranking (Kendall's $\tau$ = 0.8920) ---
+varies widely, often without enough methodological detail --- leakage
+control, equal-budget hyperparameter search, more than one
+explainability method --- obscuring whether a higher score reflects a
+better model or weaker auditing. This study executes a fully audited
+protocol on CICIoT2023: exact-duplicate rows are removed \textit{before}, not
+after, the train/validation/test split, eliminating cross-partition
+leakage by construction; six model families are compared under
+identical preprocessing; the four tree-ensemble families share an
+equal, published hyperparameter-search budget, repeated under a second
+sampler seed for robustness; the winning configuration is validated by
+a paired-bootstrap confidence interval on a test partition opened
+exactly once, with training-seed variance measured via 20 further
+retrainings under that configuration; and the winner is explained by
+two independent methods, SHAP and LIME, cross-checked via LIME's
+stability and a competitor model's SHAP ranking. LightGBM
+attained the highest test F1 (0.9190, 95\% CI [0.9170, 0.9209]), a
+margin over the closest competitor, XGBoost, that is small (+0.0008),
+not statistically distinguishable from zero, and only
+2.81 times LightGBM's own 20-seed training noise --- ruling
+out training stochasticity without establishing that the margin
+generalizes beyond this partition. SHAP's feature ranking agrees
+strongly with XGBoost's own SHAP ranking (Kendall's $\tau$ = 0.8920),
 evidence that the reported feature-importance findings reflect the data
 rather than one specific fitted model. SHAP and LIME diverge sharply
-for the winning model's final configuration ($\tau \approx -0.01$), attributable to
-LIME's own measured re-run instability rather than to either explainer
-disagreeing with the model."""
+for the winning model's final configuration ($\tau \approx -0.01$),
+attributable to LIME's own measured re-run instability rather than to
+either explainer disagreeing with the model."""
 
 p(r"\begin{abstract}")
 p(cp(abstract))
@@ -361,10 +359,7 @@ explanation is corroborated both by an independent explainer and by an
 independent model. We did not identify a CICIoT2023 or ARP-spoofing
 study that jointly evaluates pre-split deduplication, seed-repeated
 equal-budget search, and cross-model explainability agreement under one
-disclosed protocol; this is the combination this study targets (a
-self-assessed Gap Validation Score is reported in Appendix~B alongside
-the changelog, for transparency about how this claim was arrived at
-rather than asserted)."""
+disclosed protocol; this is the combination this study targets."""
 
 p(cp(iif2))
 p()
@@ -552,7 +547,10 @@ benchmark, assembled here from a subset of the publicly released
 CICIoT2023 CSV files, comprising 45,019,243 flow-level records across 33 attack types
 and benign traffic, each described by 39 numeric flow features (packet
 counts, protocol flags, inter-arrival-time statistics, and payload-size
-statistics) plus a multiclass and a binary label. This study restricts
+statistics) plus a multiclass and a binary label; these 39 columns are
+the complete per-flow numeric schema published in the CICIoT2023 CSV
+files used here, with no feature columns dropped by this study beyond
+the two label columns themselves. This study restricts
 attention to a single attack family, MITM-ArpSpoofing, together with
 benign traffic, extracted as a binary subset prior to any modeling step
 (Fig.~\ref{fig:f1}). Records with a missing value in any of the 39 feature
@@ -561,8 +559,9 @@ from this subset, before deduplication and before the train/validation/test
 split, on the grounds that a coarser screen limited to the label
 column would miss rows with missing feature values that would otherwise
 enter the pipeline as silently-imputed NaNs. The subset was then
-split into training, validation, and test partitions using a stratified
-70/15/15 split with a fixed random seed. The training partition is sized
+deduplicated (described immediately below) and split into training,
+validation, and test partitions using a stratified 70/15/15 split with
+a fixed random seed. The training partition is sized
 to support adequate statistical power for the five-fold cross-validation
 described in Section~\ref{sec:method}F; the validation partition supports every
 tunable decision in this pipeline (scaler choice, class-balancing choice,
@@ -618,8 +617,8 @@ applied (i)~within each class of the deduplicated population, to
 distinguish benign-internal from attack-internal duplication that
 survived because the two duplicate rows carried different labels; (ii)~across
 the two classes, to quantify the label-ambiguity phenomenon
-introduced in Section~\ref{sec:method}A; and (iii)~across the full, un-subsetted raw
-file, broken down by top-level attack category, to test whether any
+introduced in Section~\ref{sec:method}A; and (iii)~across the full 45.0M-row
+corpus, broken down by top-level attack category, to test whether any
 duplication-rate discrepancy against prior work on the same dataset~\cite{ref10}
 is explained by differences in attack-category composition rather than by
 a difference in measurement method."""
@@ -1036,11 +1035,11 @@ the label-ambiguity ceiling described in Section~\ref{sec:method}A. This
 figure counts residual instances in the deduplicated population; exact
 duplicates have already been removed."""
 
-iva2 = r"""A category-level breakdown of the full, un-subsetted raw file --- a
-property of the raw file itself and therefore unaffected by this study's
+iva2 = r"""A category-level breakdown of the full 45.0M-row corpus --- a
+property of the raw corpus itself and therefore unaffected by this study's
 own split protocol --- attributes 65.18\% duplication to DDoS traffic and
 48.71\% to DoS traffic, the two flood-type categories that together
-comprise 89\% of the full file's rows, versus 8.98\% for the
+comprise 89\% of the corpus's rows, versus 8.98\% for the
 MITM-ArpSpoofing class used in this study and 0.47\% for benign traffic;
 this reconciles a substantially higher 53.34\% duplication rate reported
 for the same raw dataset elsewhere~\cite{ref10}, whose aggregate figure is driven
@@ -1076,14 +1075,12 @@ the pre-registered screen (\texttt{ttl\_deviation}: Cliff's delta = 0.1810,
 MI = 0.0717, $\max|\rho|$ = 0.641 against \texttt{Time\_To\_Live}, constant-ratio =
 0.0818; \texttt{size\_range\_ratio}: delta = 0.1911, MI = 0.1553, $\max|\rho|$ = 0.635
 against \texttt{Variance}, constant-ratio = 0.0631). The other four were
-rejected: \texttt{arp\_isolation\_score} for a Cliff's delta of 0.000, replicating
-an independent negative result from prior work on a different dataset;
+rejected: \texttt{arp\_isolation\_score} for a Cliff's delta of 0.000;
 \texttt{arp\_without\_dhcp} (delta = 0.0518) and \texttt{size\_cv} (delta = 0.1125) for
 falling short of the 0.15 effect-size threshold; and
 \texttt{header\_to\_size\_ratio} for exceeding the correlation ceiling against an
 existing feature despite passing the effect-size threshold (delta =
-0.2456, but $\max|\rho|$ = 0.9518 against \texttt{AVG}). \texttt{size\_cv} does not
-pass the univariate screen (delta = 0.1125, below the 0.15 threshold).
+0.2456, but $\max|\rho|$ = 0.9518 against \texttt{AVG}).
 The two features that passed the univariate screen produced a change in
 validation ablation F1 of +0.0006 (0.9136 baseline vs.\ 0.9142 extended)
 when added to the 39-feature baseline, under a fixed LightGBM
@@ -1092,7 +1089,10 @@ without a formal resampling test, so the two features were not added and
 all subsequent results use the original 39-feature set.
 Fig.~\ref{fig:f3} shows the class-wise distributions and pairwise
 correlation structure of the most discriminative \textit{original}
-features by the same effect-size ranking, for context."""
+features by univariate Spearman correlation with the label, for context ---
+a screening-stage ranking distinct from the Cliff's-delta effect sizes
+used for the ablation-candidate features above and from the
+SHAP-based importance ranking reported in Section~\ref{sec:results}G."""
 
 p(cp(ivb1))
 p()
@@ -1118,7 +1118,7 @@ threshold, since this comparison's purpose is isolating the effect of
 scaling alone; these scores are consequently not comparable to logistic
 regression's F1 elsewhere in this paper (e.g., Section~\ref{sec:results}D), which uses
 the tuned hand-picked configuration and its own F1-optimal threshold.
-LightGBM's F1 changed by only 0.0001 across scalers (0.9136 unscaled vs.\
+LightGBM's F1 changed by less than 0.0001 across scalers (0.9136 unscaled vs.\
 0.9136 robust-scaled), the expected behavior of a scale-invariant split
 rule. Robust scaling was retained for all models. Under a fixed LightGBM
 configuration used only for this comparison --- not the tuned
@@ -1158,14 +1158,16 @@ fold-to-fold variance among the tree ensembles --- Fig.~\ref{fig:f4})."""
 
 ivd_hpo = r"""An equal-budget hyperparameter search (40 Optuna TPE trials per model,
 identical three-fold cross-validation splits, sampler seed 42; Section~\ref{sec:method}F)
-confirmed the hand-picked ranking among the four tree ensembles: LightGBM led
-(CV F1 = 0.9164, validation F1 = 0.9180), followed by XGBoost (0.9160 / 0.9177),
-CatBoost (0.9137 / 0.9152), and Random Forest (0.9058 / 0.9071) --- Table~\ref{tab:hpsearch}.
+confirmed the top two of the hand-picked ranking among the four tree ensembles ---
+LightGBM led (CV F1 = 0.9164, validation F1 = 0.9180), followed by XGBoost
+(0.9160 / 0.9177) --- but swapped the bottom two: CatBoost (0.9137 / 0.9152) now
+outranks Random Forest (0.9058 / 0.9071), reversing their hand-picked order
+(Random Forest 0.9115 above CatBoost's 0.9095; Table~\ref{tab:hpsearch}).
 The Top-10-range column reports the spread between the best and tenth-best trial's
 cross-validation F1 within each model's own 40-trial search, a proxy for how much of
 the ranking reflects search noise versus a genuine capacity difference: LightGBM's
-range is the tightest (0.0005) and Random Forest's the widest (0.0193, roughly 38x
-LightGBM's and 13--25x the three boosting families'), consistent with LightGBM's
+range is the tightest (0.0005) and Random Forest's the widest (0.0193, roughly 39x
+LightGBM's and 13--24x the other two boosting families'), consistent with LightGBM's
 leaf-wise growth strategy and smaller per-tree cost letting it converge on strong
 configurations more consistently within a fixed 40-trial budget, while Random
 Forest's bagged, depth-limited trees leave more of the space's value unresolved at
@@ -1203,6 +1205,14 @@ CatBoost & 8 / 2 & 0.9137 & 0.9152 & 0.0015 & 44.61~s & 5.239~MB & 2,084.4~s \\
 Random Forest & 8 / 3 & 0.9058 & 0.9071 & 0.0193 & 178.84~s & 18.966~MB & 9,279.2~s \\
 \bottomrule
 \end{tabular}
+\vspace{2pt}
+
+{\footnotesize Train time here is a single fit on the smaller
+3-fold-CV training subset used during the search itself, not the final
+model's full-training-partition time reported in Table~\ref{tab:finaltest}; the two are
+not directly comparable and can reorder the relative speed ranking
+between models (e.g., LightGBM is faster than XGBoost here but
+marginally slower under the full training partition; Section~\ref{sec:results}E).}
 \end{table*}
 """)
 
@@ -1223,9 +1233,13 @@ ivd5 = r"""LightGBM's running-best cross-validation F1 is already within 0.001 o
 eventual best (0.9164) at the very first trial (0.9159); XGBoost and
 CatBoost need substantially longer --- trial 16 and trial 30, respectively
 --- before their own running-best comes within that same 0.001 margin of
-their eventual best (0.9160 and 0.9137); Random Forest's running-best does
-not reach its own eventual best (0.9058) until trial 13, consistent with
-its markedly wider Top-10-range already reported in Table~\ref{tab:hpsearch}.
+their eventual best (0.9160 and 0.9137); Random Forest's running-best
+reaches its own eventual best (0.9058) at trial 13 --- earlier than both
+XGBoost and CatBoost by this measure, despite Random Forest's markedly
+wider Top-10-range already reported in Table~\ref{tab:hpsearch}; the two
+statistics describe different properties of the search (how early the
+single best configuration was found, versus how tightly the best ten
+cluster together) and need not move in the same direction.
 No claim of search \textit{saturation} --- that a longer budget could not have
 found a still-better configuration for any family --- is made or supported
 by this figure; Table~\ref{tab:hpsearch}'s Top-10-range column was not
@@ -1390,9 +1404,12 @@ ive6 = r"""LightGBM's final configuration was retrained
 internal random seed with the data split and hyperparameters held fixed,
 and evaluated on the test partition each time under its fixed threshold
 (0.4307). Test F1 ranged narrowly, from 0.9187 to 0.9198 (mean 0.9190,
-std 0.0003) --- a distribution far tighter than the margin separating
-LightGBM from its closest competitor, XGBoost (0.0008): the margin is
-2.81 times the training-seed standard deviation. This is a distinct, and
+std 0.00028 at full precision, 0.0003 rounded) --- a distribution far
+tighter than the margin separating LightGBM from its closest competitor,
+XGBoost (0.0008): the margin is 2.81 times the training-seed standard
+deviation (computed from unrounded values; the two figures as rounded
+above --- 0.0008 and 0.0003 --- do not divide exactly to 2.81 for the
+same reason). This is a distinct, and
 not contradictory, finding relative to the paired-bootstrap result above
 (which found the same margin statistically indistinguishable from zero
 under test-sampling uncertainty): training-seed variance and
@@ -1488,7 +1505,14 @@ stable across the two configurations: the top four features (\texttt{Max},
 fifth differing (\texttt{AVG} under the hand-picked configuration, \texttt{HTTPS}
 under the search-found one); across the full 39-feature ranking,
 Kendall's $\tau$ = 0.7652 and top-10 Jaccard = 0.6667. LIME's ranking is more
-stable across the two configurations than SHAP's (Kendall's $\tau$ = 0.8516).
+stable across the two configurations than SHAP's (Kendall's $\tau$ = 0.8516) ---
+not a contradiction of LIME's much lower 20-seed stability reported next,
+because the two statistics measure different things: this $\tau$ is computed
+over the complete 39-feature ranking, where the roughly two dozen sparse,
+near-constant protocol-flag features occupy essentially the same low ranks
+regardless of configuration \textit{or} seed and dominate the correlation, while
+the seed-stability figure isolates only the volatile top-5 set per instance,
+where LIME's known local-perturbation sensitivity has the most room to act.
 LIME's own 20-seed stability measurement gives 0.3743 $\pm$ 0.0817 under the
 final configuration, against 0.3658 $\pm$ 0.0428 under the hand-picked one ---
 close in mean, though the final configuration's own stability has a
@@ -1531,7 +1555,7 @@ ivg1 = r"""SHAP and LIME
 disagree sharply: Kendall's
 $\tau$ between their rankings is $-$0.0094 ($p$ = 0.9325), and of the twenty
 feature slots across both top-10 lists, only two features are shared ---
-\texttt{Min} and \texttt{Max} (Jaccard = 0.11; Fig.~\ref{fig:f11}a). Table~\ref{tab:top15}
+\texttt{Min} and \texttt{Max} (Jaccard = 0.11; Fig.~\ref{fig:f11a}). Table~\ref{tab:top15}
 lists both methods' complete top-15 rankings side by side. The top-15
 Jaccard overlap is 0.11 (3 of 27 unioned feature slots shared: \texttt{Max},
 \texttt{Min}, \texttt{SSH}), the same qualitative conclusion of weak rank
@@ -1551,7 +1575,7 @@ indicator features (\texttt{ece\_flag\_number}, \texttt{cwr\_flag\_number},
 \texttt{syn\_flag\_number}, \texttt{syn\_count}, \texttt{IRC}), consistent
 with LIME's known sensitivity to sparse, near-constant variables
 discussed above for \texttt{SSH} specifically. LIME's own 20-seed stability
-measurement gives 0.3743 $\pm$ 0.0817 (Fig.~\ref{fig:f11}b), far below the near-total
+measurement gives 0.3743 $\pm$ 0.0817 (Fig.~\ref{fig:f11b}), far below the near-total
 self-agreement a stable explainer would show."""
 
 ivg2 = r"""\textbf{Cross-model SHAP comparison.} SHAP was additionally computed for
@@ -1644,10 +1668,15 @@ p(r"""\bottomrule
 \end{tabular}
 \vspace{2pt}
 
-{\footnotesize The ``Shared'' column marks features appearing in both
-top-15 lists (3 of 27 unioned slots; Jaccard = 0.11). Ranks are ordered
-independently within each column; a shared feature need not occupy the
-same rank in both. SHAP ranks are TreeSHAP mean $|\phi|$; LIME ranks are
+{\footnotesize A $\bullet$ marks a row in which the SHAP and/or LIME
+entry is one of the 3 features (\texttt{Max}, \texttt{Min}, \texttt{SSH})
+that appear in both top-15 lists (3 of 27 unioned slots; Jaccard = 0.11);
+because each shared feature occupies a different rank in each column, a
+single shared feature can produce a $\bullet$ on two different rows
+(once where it appears in the SHAP column, once where it appears in the
+LIME column), so the number of marked rows exceeds the count of shared
+features. Ranks are ordered independently within each column. SHAP ranks
+are TreeSHAP mean $|\phi|$; LIME ranks are
 the mean per-instance surrogate coefficient magnitude over the same
 stratified validation sample (Section~\ref{sec:method}H).}
 \end{table}
@@ -1655,12 +1684,20 @@ stratified validation sample (Section~\ref{sec:method}H).}
 
 p(r"\FloatBarrier")
 
-p(r"\begin{figure*}[!t]")
+p(r"\begin{figure}[!t]")
 p(r"\centering")
-p(r"\includegraphics[width=0.62\textwidth]{fig11_shap_lime_bump_stability.pdf}")
-p(r"\caption{" + cp("(a) SHAP-vs-LIME top-10 ranking comparison (bump chart), LightGBM; the corresponding top-15 rankings are listed in Table~\\ref{tab:top15}. (b) LIME's own top-5 feature-set stability across 20 independent seeds, per instance.") + "}")
-p(r"\label{fig:f11}")
-p(r"\end{figure*}")
+p(r"\includegraphics[width=\columnwidth]{fig11a_bump_chart.pdf}")
+p(r"\caption{" + cp("SHAP-vs-LIME top-10 ranking comparison (bump chart), LightGBM; the corresponding top-15 rankings are listed in Table~\\ref{tab:top15}.") + "}")
+p(r"\label{fig:f11a}")
+p(r"\end{figure}")
+p()
+
+p(r"\begin{figure}[!t]")
+p(r"\centering")
+p(r"\includegraphics[width=0.85\columnwidth]{fig11b_stability.pdf}")
+p(r"\caption{" + cp("LIME's own top-5 feature-set stability across 20 independent seeds, per instance.") + "}")
+p(r"\label{fig:f11b}")
+p(r"\end{figure}")
 p()
 
 p(r"\FloatBarrier")
@@ -1736,12 +1773,15 @@ by itself, control for this one: a criterion with higher variance is
 more likely to have its best-observed value driven upward by favorable
 noise rather than a genuinely superior configuration, independent of
 whether the search itself was conducted fairly. This is offered as a
-plausible contributing explanation for Random Forest's consistent
-last-place ranking among the tree ensembles across every protocol tested
-in this study (hand-picked, cross-validation, and equal-budget search
-alike --- Section~\ref{sec:results}D), not as a claim that Random Forest is inherently
-worse suited to this task; a wider or differently-structured search
-budget might narrow this gap."""
+plausible contributing explanation for Random Forest's last-place
+ranking among the tree ensembles under the equal-budget search and on
+the final test partition (Section~\ref{sec:results}D--E); under the
+single hand-picked configuration and under five-fold cross-validation,
+Random Forest instead outranks CatBoost (Section~\ref{sec:results}D), so
+this is not a claim that Random Forest is inherently worse suited to
+this task across every protocol --- only that it is the most
+search-budget-sensitive of the four tree ensembles; a wider or
+differently-structured search budget might narrow this gap."""
 
 va4 = r"""Finally, this study's explainability results support treating the
 winning model's decision mechanism as a property of the model family and
@@ -1781,10 +1821,10 @@ finds a maximum of 0.699 (inter-arrival time, \texttt{IAT}) --- far short of the
 near-1.0 AUC a dominant single feature would show if the attack were
 trivially separable from benign traffic. The reported
 duplicate-row rate is measured, not assumed, and its apparent conflict
-with \cite{ref10} resolves under inspection: a full re-scan of the raw file by
-attack category, using the identical feature-hashing method used for
-this study's own subset, attributes 65.18\% and 48.71\% duplication to the
-two flood-type categories that together comprise 89\% of the full file's
+with \cite{ref10} resolves under inspection: a full re-scan of the 45.0M-row
+corpus by attack category, using the identical feature-hashing method used for
+this study's own binary subset, attributes 65.18\% and 48.71\% duplication to the
+two flood-type categories that together comprise 89\% of the corpus's
 rows, against 8.98\% for the attack class studied here --- the aggregate
 figure in \cite{ref10} is driven almost entirely by categories this study's
 binary subset excludes by construction, and both the aggregate and the
@@ -1980,8 +2020,13 @@ p(r"""\section*{Author Contributions (CRediT)}
 \textbf{Writing --- original draft:} M.\,R.\ Nahya.
 \textbf{Writing --- review \& editing:} U.\,A.\ Zeybek.
 \textbf{Visualization:} U.\,A.\ Zeybek.
-\textbf{Supervision:} Mustafa Furkan Ceylan.
 \textbf{Project administration:} M.\,R.\ Nahya.""")
+p()
+
+p(r"""\section*{Acknowledgments}
+
+The authors thank Mustafa Furkan Ceylan for supervision and guidance
+during this study.""")
 p()
 
 p(r"""\section*{Declarations}

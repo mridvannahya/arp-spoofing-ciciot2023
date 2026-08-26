@@ -66,23 +66,28 @@ def fig03_feature_dist_corr(train, feature_cols):
     top8 = sorted(corrs, key=corrs.get, reverse=True)[:8]
     top15 = sorted(corrs, key=corrs.get, reverse=True)[:15]
 
-    fig, axes = plt.subplots(2, 4, figsize=(DOUBLE_COL_IN, 3.6))
+    fig, axes = plt.subplots(2, 4, figsize=(DOUBLE_COL_IN, 3.8))
+    class_colors = {0: "#0072B2", 1: "#D55E00"}
     for ax, feat in zip(axes.flat, top8):
         lo, hi = train[feat].quantile([0.01, 0.99])
-        for cls, color in [(0, "#0072B2"), (1, "#D55E00")]:
+        for cls, color in class_colors.items():
             vals = train.loc[train.binary_label == cls, feat].clip(lo, hi)
             ax.hist(vals, bins=25, alpha=0.55, color=color, density=True)
         ax.set_title(feat, fontsize=7)
         ax.tick_params(labelsize=6)
-    fig.tight_layout()
+    legend_handles = [plt.Rectangle((0, 0), 1, 1, fc=class_colors[0], alpha=0.55),
+                       plt.Rectangle((0, 0), 1, 1, fc=class_colors[1], alpha=0.55)]
+    fig.legend(legend_handles, ["Benign", "ARP Spoofing"], loc="upper center",
+               ncol=2, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 1.04))
+    fig.tight_layout(rect=[0, 0, 1, 0.94])
     save_both(fig, str(FIGURES_DIR / "fig03a_feature_distributions"))
     plt.close(fig)
 
     corr_mat = train[top15].corr(method="spearman")
-    fig2, ax2 = plt.subplots(figsize=(SINGLE_COL_IN + 1.2, SINGLE_COL_IN + 1.2))
+    fig2, ax2 = plt.subplots(figsize=(SINGLE_COL_IN + 1.4, SINGLE_COL_IN + 1.4))
     im = ax2.imshow(corr_mat, cmap="RdBu_r", vmin=-1, vmax=1)
-    ax2.set_xticks(range(len(top15))); ax2.set_xticklabels(top15, rotation=90, fontsize=6)
-    ax2.set_yticks(range(len(top15))); ax2.set_yticklabels(top15, fontsize=6)
+    ax2.set_xticks(range(len(top15))); ax2.set_xticklabels(top15, rotation=90, fontsize=7)
+    ax2.set_yticks(range(len(top15))); ax2.set_yticklabels(top15, fontsize=7)
     fig2.colorbar(im, ax=ax2, shrink=0.8)
     fig2.tight_layout()
     save_both(fig2, str(FIGURES_DIR / "fig03b_correlation_heatmap"))
@@ -254,10 +259,10 @@ def _bump_chart(ax, merged, col_a, col_b, name_a, name_b, top_shap, top_other):
         ax.plot([0, 1], [ra, rb], color=color, ls="-" if both else "--", lw=1.3 if both else 0.8)
         ax.plot([0], [ra], marker="o", ms=3, color=color)
         ax.plot([1], [rb], marker="o", ms=3, color=color)
-        ax.text(-0.04, ra, f"{feat} ({int(ra)})", ha="right", va="center", fontsize=6)
-        ax.text(1.04, rb, f"{feat} ({int(rb)})", ha="left", va="center", fontsize=6)
-    ax.set_xlim(-0.6, 1.6); ax.set_ylim(max_rank, 0)
-    ax.set_xticks([0, 1]); ax.set_xticklabels([name_a, name_b], fontsize=7)
+        ax.text(-0.04, ra, f"{feat} ({int(ra)})", ha="right", va="center", fontsize=7.5)
+        ax.text(1.04, rb, f"{feat} ({int(rb)})", ha="left", va="center", fontsize=7.5)
+    ax.set_xlim(-0.75, 1.75); ax.set_ylim(max_rank, 0)
+    ax.set_xticks([0, 1]); ax.set_xticklabels([name_a, name_b], fontsize=8)
     ax.set_yticks([])
     for s in ["top", "right", "left"]:
         ax.spines[s].set_visible(False)
@@ -275,18 +280,22 @@ def fig11_shap_lime_bump_and_stability(winner):
     summ = pd.read_csv(TABLES_DIR / "v2_lime_stability_summary.csv", index_col=0)
     mean_j = summ.loc["ortalama_jaccard_kararliligi", "deger"]
 
-    fig, (ax, ax_stab) = plt.subplots(1, 2, figsize=(DOUBLE_COL_IN, 6.0), gridspec_kw={"width_ratios": [1.35, 1]})
+    fig, ax = plt.subplots(1, 1, figsize=(DOUBLE_COL_IN, 7.6))
     _bump_chart(ax, sub, "shap_sira", "lime_sira", "SHAP rank", "LIME rank", top_shap, top_lime)
-    ax.text(0, -0.11, f"(a) SHAP vs. LIME ({winner}) top-10 ranking", ha="left", va="top", fontsize=7, transform=ax.transAxes)
+    ax.text(0, -0.045, f"(a) SHAP vs. LIME ({winner}) top-10 ranking", ha="left", va="top", fontsize=8, transform=ax.transAxes)
+    fig.tight_layout(rect=[0, 0.02, 1, 1])
+    save_both(fig, str(FIGURES_DIR / "fig11a_bump_chart"))
+    plt.close(fig)
 
+    fig2, ax_stab = plt.subplots(1, 1, figsize=(SINGLE_COL_IN + 0.6, 2.6))
     ax_stab.hist(stab["jaccard_kararliligi"], bins=10, color="#999999", edgecolor="black", linewidth=0.6, range=(0, 1))
     ax_stab.axvline(mean_j, color="#D55E00", lw=1.3)
     ax_stab.set_xlabel("Top-5 Jaccard overlap\nacross 20 LIME seeds")
     ax_stab.set_ylabel("Number of instances")
-    ax_stab.text(0, -0.24, "(b) LIME seed-stability", ha="left", va="top", fontsize=7, transform=ax_stab.transAxes)
-    fig.tight_layout(rect=[0, 0.04, 1, 1])
-    save_both(fig, str(FIGURES_DIR / "fig11_shap_lime_bump_stability"))
-    plt.close(fig)
+    ax_stab.text(0, -0.30, "(b) LIME seed-stability", ha="left", va="top", fontsize=8, transform=ax_stab.transAxes)
+    fig2.tight_layout(rect=[0, 0.06, 1, 1])
+    save_both(fig2, str(FIGURES_DIR / "fig11b_stability"))
+    plt.close(fig2)
     print("Fig11 saved.", flush=True)
 
 

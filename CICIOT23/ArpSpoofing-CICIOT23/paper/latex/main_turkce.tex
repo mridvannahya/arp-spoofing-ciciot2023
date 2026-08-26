@@ -101,9 +101,11 @@ arası sızıntı yapısal olarak imkânsız hâle gelir;
 altı model ailesi özdeş ön işleme altında karşılaştırılır; dört
 ağaç-topluluğu ailesi eşit, yayımlanmış bir bütçe
 altında aranır ve arama ikinci bir bağımsız
-tohumla tekrarlanır; kazanan konfigürasyon, yalnızca bir
-kez açılan bir test bölümü üzerinde eşleştirilmiş bootstrap güven
-aralığıyla doğrulanır; ve kazanan model SHAP ve
+tohumla tekrarlanır; kazanan konfigürasyon, o değerlendirme için
+yalnızca bir kez açılan bir test bölümü üzerinde eşleştirilmiş bootstrap
+güven aralığıyla doğrulanır, eğitim-tohumu varyansı ise aynı sabit
+konfigürasyon altında 20 ek yeniden-eğitimle ayrıca ölçülür; ve kazanan
+model SHAP ve
 LIME ile açıklanır, LIME kararlılık ölçümü ve
 bağımsız eğitilmiş bir rakip modelin kendi SHAP
 sıralamasıyla çapraz kontrol edilerek. LightGBM en yüksek test F1 skoruna
@@ -343,9 +345,7 @@ doğrulanmadığına dair sınırlı kanıt sunmaktadır. Ön-bölme tekilleşti
 tohum-tekrarlı eşit-bütçeli aramayı ve çapraz-model açıklanabilirlik
 uyuşmasını tek bir açıklanmış protokol altında birlikte değerlendiren bir
 CICIoT2023 veya ARP-spoofing çalışması belirleyemedik; bu çalışmanın
-hedeflediği bileşim tam olarak budur (kendi-değerlendirmeli bir Boşluk
-Doğrulama Skoru, bu iddiaya nasıl ulaşıldığı konusunda saydamlık için,
-değişiklik günlüğüyle birlikte Ek~B'de raporlanmıştır).
+hedeflediği bileşim tam olarak budur.
 
 \begin{table*}[!t]
 \centering
@@ -524,7 +524,10 @@ türü ile zararsız trafik genelinde 45,019,243 akış-düzeyi kayıttan
 oluşan büyük ölçekli bir IoT ağ-trafiği kıyaslama kümesidir; her kayıt
 39 sayısal akış özniteliğiyle (paket sayıları, protokol bayrakları,
 gelişler-arası-süre istatistikleri ve yük-boyutu istatistikleri) artı
-bir çok-sınıflı ve bir ikili etiketle tanımlanır. Bu çalışma dikkatini
+bir çok-sınıflı ve bir ikili etiketle tanımlanır; bu 39 sütun, burada
+kullanılan CICIoT2023 CSV dosyalarında yayımlanan tam akış-başına
+sayısal şemadır, bu çalışma tarafından iki etiket sütunu dışında
+hiçbir öznitelik sütunu düşürülmemiştir. Bu çalışma dikkatini
 tek bir saldırı ailesine, MITM-ArpSpoofing'e, zararsız trafikle birlikte
 sınırlar; herhangi bir modelleme adımından önce ikili bir alt küme
 olarak çıkarılır (Şekil~\ref{fig:f1}). 39 öznitelik sütunundan herhangi
@@ -533,7 +536,8 @@ bu alt küme içinden, tekilleştirmeden ve eğitim/doğrulama/test
 bölmesinden önce tespit edilip çıkarılmıştır; bunun gerekçesi, yalnızca
 etiket sütunuyla sınırlı daha kaba bir taramanın, aksi halde işlem
 hattına sessizce doldurulmuş NaN'lar olarak girecek eksik öznitelik
-değerli satırları kaçıracak olmasıdır. Alt küme daha sonra sabit
+değerli satırları kaçıracak olmasıdır. Alt küme daha sonra (hemen
+aşağıda açıklandığı gibi) tekilleştirilmiş ve sabit
 bir rastgele tohum ile katmanlı bir 70/15/15 bölmeyle eğitim, doğrulama
 ve test bölümlerine ayrılmıştır. Eğitim bölümü, Bölüm~\ref{sec:method}-F'de
 açıklanan beş-katlamalı çapraz doğrulama için yeterli istatistiksel güç
@@ -585,7 +589,7 @@ boyutlarını raporlar. Aynı yalnızca-öznitelik özetleme prosedürü
 içinde, etiketleri farklı olduğu için hayatta kalan zararsız-içi ile
 saldırı-içi yinelemeyi ayırt etmek için; (ii) iki sınıf arasında,
 Bölüm~\ref{sec:method}-A'da tanıtılan etiket-belirsizliği olgusunu
-nicelemek için; ve (iii) tam, alt-kümelenmemiş ham dosya genelinde,
+nicelemek için; ve (iii) tam 45,0 milyon satırlık külliyat genelinde,
 üst-düzey saldırı kategorisine göre kırılımlı olarak, aynı veri kümesi
 üzerindeki önceki çalışmaya karşı~\cite{ref10} herhangi bir
 yineleme-oranı tutarsızlığının ölçüm yöntemindeki bir farktan çok
@@ -987,10 +991,10 @@ popülasyonun \%0.08'i) 39 özniteliği karşı sınıfın bir satırıyla özde
 rakam tekilleştirilmiş popülasyondaki kalan örnekleri sayar; tam
 yinelenenler zaten kaldırılmıştır.
 
-Tam, alt-kümelenmemiş ham dosyanın kategori-düzeyinde bir kırılımı ---
-ham dosyanın kendisinin bir özelliği ve bu nedenle bu çalışmanın kendi
+Tam 45,0 milyon satırlık külliyatın kategori-düzeyinde bir kırılımı ---
+ham külliyatın kendisinin bir özelliği ve bu nedenle bu çalışmanın kendi
 bölme protokolünden etkilenmeyen --- \%65.18 yinelemeyi DDoS trafiğine ve
-\%48.71'i DoS trafiğine atfeder; bu iki taşkın-türü kategori tam dosyanın
+\%48.71'i DoS trafiğine atfeder; bu iki taşkın-türü kategori külliyatın
 satırlarının \%89'unu birlikte oluşturur, bu çalışmada kullanılan
 MITM-ArpSpoofing sınıfı için \%8.98'e ve zararsız trafik için \%0.47'ye
 karşı; bu, aynı ham veri kümesi için başka bir yerde raporlanan önemli
@@ -1029,24 +1033,25 @@ Cliff's delta = 0.1810, MI = 0.0717, \texttt{Time\_To\_Live}'a karşı
 $\max|\rho|$ = 0.641, sabit-oran = 0.0818; \texttt{size\_range\_ratio}:
 delta = 0.1911, MI = 0.1553, \texttt{Variance}'a karşı $\max|\rho|$ =
 0.635, sabit-oran = 0.0631). Diğer dördü reddedilmiştir:
-\texttt{arp\_isolation\_score}, 0.000'lık bir Cliff's delta için, farklı
-bir veri kümesindeki önceki çalışmadan bağımsız bir olumsuz sonucu
-tekrarlayarak; \texttt{arp\_without\_dhcp} (delta = 0.0518) ve
+\texttt{arp\_isolation\_score}, 0.000'lık bir Cliff's delta için;
+\texttt{arp\_without\_dhcp} (delta = 0.0518) ve
 \texttt{size\_cv} (delta = 0.1125), 0.15'lik etki-büyüklüğü eşiğinin
 altında kalarak; ve \texttt{header\_to\_size\_ratio}, etki-büyüklüğü
 eşiğini geçmesine rağmen mevcut bir öznitelikle korelasyon tavanını aşarak
 (delta = 0.2456, ama \texttt{AVG}'ye karşı $\max|\rho|$ = 0.9518).
-\texttt{size\_cv} tek-değişkenli taramayı geçmez (delta = 0.1125, 0.15
-eşiğinin altında). Tek-değişkenli taramayı geçen iki
+Tek-değişkenli taramayı geçen iki
 öznitelik, sabit bir LightGBM konfigürasyonu altında 39-özniteliklik
 taban kümeye eklendiğinde doğrulama ablasyon F1'inde +0.0006'lık bir
 değişim üretmiştir (0.9136 taban vs.\ 0.9142 genişletilmiş); bu, resmi
 bir yeniden-örnekleme testi olmadan gürültüden açıkça ayırt edilemez
 olarak yargılanmıştır, bu nedenle iki öznitelik eklenmemiş ve tüm
 sonraki sonuçlar özgün 39-özniteliklik kümeyi kullanmıştır.
-Şekil~\ref{fig:f3}, bağlam için, aynı etki-büyüklüğü sıralamasına göre
-en ayırt edici \textit{özgün} özniteliklerin sınıf-bazlı dağılımlarını ve
-ikili korelasyon yapısını göstermektedir.
+Şekil~\ref{fig:f3}, bağlam için, etiketle tek-değişkenli Spearman
+korelasyonuna göre en ayırt edici \textit{özgün} özniteliklerin
+sınıf-bazlı dağılımlarını ve ikili korelasyon yapısını göstermektedir ---
+yukarıdaki ablasyon-aday özniteliklerinde kullanılan Cliff's-delta etki
+büyüklüklerinden ve Bölüm~\ref{sec:results}-G'de raporlanan SHAP-tabanlı
+önem sıralamasından ayrı bir tarama-aşaması sıralaması.
 
 \begin{figure*}[!t]
 \centering
@@ -1068,7 +1073,7 @@ etkisini yalıtmaktır; bu skorlar dolayısıyla bu makalenin başka
 yerlerindeki lojistik regresyon F1'iyle (örn., Bölüm~\ref{sec:results}-D),
 ayarlanmış elle-seçilmiş konfigürasyonu ve kendi F1-optimal eşiğini
 kullanan) karşılaştırılabilir değildir. LightGBM'in F1'i ölçekleyiciler
-arasında yalnızca 0.0001 değişmiştir (0.9136 ölçeklenmemiş vs.\ 0.9136
+arasında 0.0001'den az değişmiştir (0.9136 ölçeklenmemiş vs.\ 0.9136
 gürbüz-ölçekli), ölçekten-bağımsız bir bölünme kuralının beklenen
 davranışı. Gürbüz ölçekleme tüm modeller için tutulmuştur. Yalnızca bu
 karşılaştırma için kullanılan sabit bir LightGBM konfigürasyonu altında
@@ -1116,16 +1121,20 @@ toplulukları arasında en düşük katlamadan-katlamaya varyans ---
 Eşit-bütçeli bir hiperparametre araması (model başına 40 Optuna TPE
 denemesi, özdeş üç-katlamalı çapraz doğrulama bölmeleri, örnekleyici
 tohumu 42; Bölüm~\ref{sec:method}-F), dört ağaç topluluğu arasında
-elle-seçilmiş sıralamayı doğrulamıştır: LightGBM önde (ÇD F1 = 0.9164,
-doğrulama F1 = 0.9180), ardından XGBoost (0.9160 / 0.9177), CatBoost
-(0.9137 / 0.9152) ve Random Forest (0.9058 / 0.9071) --- Tablo~\ref{tab:hpsearch}.
+elle-seçilmiş sıralamanın yalnızca ilk ikisini doğrulamıştır ---
+LightGBM önde (ÇD F1 = 0.9164, doğrulama F1 = 0.9180), ardından XGBoost
+(0.9160 / 0.9177) --- ama alttaki ikiliyi yer değiştirmiştir: CatBoost
+(0.9137 / 0.9152) artık Random Forest'ı (0.9058 / 0.9071) geride
+bırakmaktadır, bu da elle-seçilmiş sıradaki (Random Forest'ın 0.9115 ile
+CatBoost'un 0.9095'inin üzerinde olduğu) durumu tersine çevirir
+(Tablo~\ref{tab:hpsearch}).
 İlk-10-Aralık sütunu, her modelin kendi 40-denemelik araması içindeki en
 iyi ve onuncu-en-iyi denemenin çapraz-doğrulama F1'i arasındaki farkı
 raporlar; bu, sıralamanın ne kadarının arama gürültüsünü mü yoksa
 gerçek bir kapasite farkını mı yansıttığına dair bir vekildir: LightGBM'in
 aralığı en dardır (0.0005) ve Random Forest'ınki en geniştir (0.0193,
-LightGBM'inkinin kabaca 38 katı ve üç artırma ailesininkinin 13--25 katı);
-bu, LightGBM'in yaprak-öncelikli büyüme stratejisi ve daha düşük
+LightGBM'inkinin kabaca 39 katı ve diğer iki artırma ailesininkinin
+13--24 katı); bu, LightGBM'in yaprak-öncelikli büyüme stratejisi ve daha düşük
 ağaç-başına maliyetin, sabit bir 40-denemelik bütçe içinde güçlü
 konfigürasyonlara daha tutarlı biçimde yakınsamasına izin vermesiyle
 tutarlıdır; Random Forest'ın torbalanmış (bagged), derinlik-sınırlı
@@ -1156,6 +1165,15 @@ CatBoost & 8 / 2 & 0.9137 & 0.9152 & 0.0015 & 44.61~sn & 5.239~MB & 2,084.4~sn \
 Random Forest & 8 / 3 & 0.9058 & 0.9071 & 0.0193 & 178.84~sn & 18.966~MB & 9,279.2~sn \\
 \bottomrule
 \end{tabular}
+\vspace{2pt}
+
+{\footnotesize Eğitim süresi burada, aramanın kendisi sırasında
+kullanılan daha küçük 3-katlamalı ÇD eğitim alt kümesi üzerinde tek bir
+fit'tir; Tablo~\ref{tab:finaltest}'te raporlanan nihai modelin tam-eğitim-bölümü
+süresiyle aynı değildir ve ikisi doğrudan karşılaştırılamaz --- göreli
+hız sıralaması modeller arasında değişebilir (örn. LightGBM burada
+XGBoost'tan hızlıdır, ama tam eğitim bölümü altında marjinal olarak
+daha yavaştır; Bölüm~\ref{sec:results}-E).}
 \end{table*}
 
 LightGBM'in yaprak-sayısı parametresinin (\texttt{num\_leaves}) diğer üç
@@ -1349,9 +1367,12 @@ yalnızca modelin kendi iç rastgele tohumu değiştirilerek, veri bölmesi
 ve hiperparametreler sabit tutularak 20 kez daha yeniden eğitilmiş ve
 sabit eşiği (0.4307) altında her seferinde test bölümü üzerinde
 değerlendirilmiştir. Test F1'i dar bir aralıkta, 0.9187'den 0.9198'e
-kadar değişmiştir (ortalama 0.9190, std 0.0003) --- LightGBM'i en yakın
+kadar değişmiştir (ortalama 0.9190, tam hassasiyette std 0.00028,
+yuvarlanmış 0.0003) --- LightGBM'i en yakın
 rakibi XGBoost'tan (0.0008) ayıran marjdan çok daha dar bir dağılım:
-marj, eğitim-tohumu standart sapmasının 2.81 katıdır. Bu, yukarıdaki
+marj, eğitim-tohumu standart sapmasının 2.81 katıdır (yuvarlanmamış
+değerlerden hesaplanmıştır; yukarıdaki iki yuvarlanmış rakam --- 0.0008
+ve 0.0003 --- aynı nedenle tam olarak 2.81'e bölünmez). Bu, yukarıdaki
 eşleştirilmiş-bootstrap sonucuna göre (aynı marjı test-örnekleme
 belirsizliği altında istatistiksel olarak sıfırdan ayırt edilemez bulan)
 farklı ve çelişkili olmayan bir bulgudur: eğitim-tohumu varyansı ve
@@ -1443,7 +1464,15 @@ yalnızca beşincisi farklıdır (elle-seçilmiş konfigürasyon altında
 \texttt{AVG}, arama-bulunmuş konfigürasyon altında \texttt{HTTPS}); tam
 39-özniteliklik sıralama genelinde, Kendall $\tau$ = 0.7652 ve ilk-10
 Jaccard = 0.6667. LIME'ın sıralaması, iki konfigürasyon genelinde
-SHAP'ınkinden daha kararlıdır (Kendall $\tau$ = 0.8516). LIME'ın kendi
+SHAP'ınkinden daha kararlıdır (Kendall $\tau$ = 0.8516) --- bu, aşağıda
+raporlanan LIME'ın çok daha düşük 20-tohumlu kararlılığıyla çelişmez,
+çünkü iki istatistik farklı şeyleri ölçer: bu $\tau$, yaklaşık iki
+düzine seyrek, neredeyse-sabit protokol-bayrağı özniteliğinin
+konfigürasyondan \textit{ve} tohumdan bağımsız olarak esasen aynı düşük
+sıralarda kalıp korelasyona hakim olduğu tam 39-özniteliklik sıralama
+üzerinden hesaplanırken, tohum-kararlılığı rakamı yalnızca örnek başına
+oynak ilk-5 kümesini yalıtır; LIME'ın bilinen yerel-pertürbasyon
+duyarlılığının en çok etki edebileceği yer burasıdır. LIME'ın kendi
 20-tohumlu kararlılık ölçümü, nihai konfigürasyon altında 0.3743 $\pm$
 0.0817, elle-seçilmiş olan altında 0.3658 $\pm$ 0.0428 verir --- ortalamada
 yakın, ancak nihai konfigürasyonun kendi kararlılığı belirgin biçimde
@@ -1482,7 +1511,7 @@ sıralamasıyla orta-ila-güçlü düzeyde örtüşerek (Kendall $\tau$ = 0.7247
 grafiklerini gösterir). SHAP ve LIME keskin biçimde uyuşmaz: sıralamaları arasındaki
 Kendall $\tau$ değeri $-$0.0094'tür ($p$ = 0.9325) ve her iki ilk-10
 listesi genelindeki yirmi öznitelik yuvasından yalnızca ikisi paylaşılır
---- \texttt{Min} ve \texttt{Max} (Jaccard = 0.11; Şekil~\ref{fig:f11}a).
+--- \texttt{Min} ve \texttt{Max} (Jaccard = 0.11; Şekil~\ref{fig:f11a}).
 Tablo~\ref{tab:top15}, her iki yöntemin tam ilk-15 sıralamasını yan yana
 listeler. İlk-15 Jaccard örtüşmesi 0.11'dir (27 birleşik öznitelik
 yuvasından 3'ü paylaşılır: \texttt{Max}, \texttt{Min}, \texttt{SSH}), ilk-10
@@ -1505,7 +1534,7 @@ oluşur (\texttt{ece\_flag\_number}, \texttt{cwr\_flag\_number},
 \texttt{syn\_count}, \texttt{IRC}), yukarıda \texttt{SSH} için tartışılan
 seyrek, neredeyse-sabit değişkenlere karşı LIME'ın bilinen
 duyarlılığıyla tutarlı. LIME'ın kendi 20-tohumlu kararlılık
-ölçümü 0.3743 $\pm$ 0.0817 verir (Şekil~\ref{fig:f11}b), kararlı bir
+ölçümü 0.3743 $\pm$ 0.0817 verir (Şekil~\ref{fig:f11b}), kararlı bir
 açıklayıcının göstereceği neredeyse-tam kendiliğinden-uyuşmanın çok
 altında.
 
@@ -1538,10 +1567,15 @@ Sıra & SHAP & LIME & Ortak \\
 \end{tabular}
 \vspace{2pt}
 
-{\footnotesize ``Ortak'' sütunu her iki ilk-15 listesinde de görünen
-öznitelikleri işaretler (27 birleşik yuvadan 3'ü; Jaccard = 0.11).
-Sıralar her sütun içinde bağımsız olarak sıralanmıştır; ortak bir
-öznitelik iki listede de aynı sırada olmak zorunda değildir. SHAP
+{\footnotesize Bir $\bullet$, SHAP ve/veya LIME hücresinin her iki
+ilk-15 listesinde de görünen 3 öznitelikten (\texttt{Max}, \texttt{Min},
+\texttt{SSH}; 27 birleşik yuvadan 3'ü, Jaccard = 0.11) biri olduğu bir
+satırı işaretler; her ortak öznitelik her sütunda farklı bir sırada
+göründüğünden, tek bir ortak öznitelik iki farklı satırda $\bullet$
+üretebilir (bir kez SHAP sütununda göründüğü satırda, bir kez LIME
+sütununda göründüğü satırda), bu yüzden işaretli satır sayısı ortak
+öznitelik sayısını aşar. Sıralar her sütun içinde bağımsız olarak
+sıralanmıştır. SHAP
 sıraları TreeSHAP ortalama $|\phi|$'dir; LIME sıraları aynı katmanlı
 doğrulama örneklemi üzerinde ortalama örnek-başına vekil katsayı
 büyüklüğüdür (Bölüm~\ref{sec:method}-H).}
@@ -1562,12 +1596,19 @@ büyüklüğüdür (Bölüm~\ref{sec:method}-H).}
 \label{fig:f10}
 \end{figure*}
 
-\begin{figure*}[!t]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.62\textwidth]{fig11_shap_lime_bump_stability.pdf}
-\caption{(a) SHAP-vs-LIME ilk-10 sıralama karşılaştırması (bump chart), LightGBM; ilgili ilk-15 sıralamalar Tablo~\ref{tab:top15}'te listelenmiştir. (b) LIME'ın kendi ilk-5 öznitelik kümesinin 20 bağımsız tohum genelinde, örnek başına, kararlılığı.}
-\label{fig:f11}
-\end{figure*}
+\includegraphics[width=\columnwidth]{fig11a_bump_chart.pdf}
+\caption{SHAP-vs-LIME ilk-10 sıralama karşılaştırması (bump chart), LightGBM; ilgili ilk-15 sıralamalar Tablo~\ref{tab:top15}'te listelenmiştir.}
+\label{fig:f11a}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.85\columnwidth]{fig11b_stability.pdf}
+\caption{LIME'ın kendi ilk-5 öznitelik kümesinin 20 bağımsız tohum genelinde, örnek başına, kararlılığı.}
+\label{fig:f11b}
+\end{figure}
 
 \FloatBarrier
 \textbf{Çapraz-model SHAP karşılaştırması.} SHAP, ikinci-sıradaki
@@ -1689,12 +1730,16 @@ başına kontrol etmez: daha yüksek varyanslı bir ölçütün en-iyi-gözlemle
 değerinin, gerçekten üstün bir konfigürasyondan çok elverişli gürültü
 tarafından yukarı sürüklenmesi, aramanın kendisinin adil yürütülüp
 yürütülmediğinden bağımsız olarak, daha olasıdır. Bu, Random Forest'ın
-bu çalışmada test edilen her protokolde (elle-seçilmiş, çapraz-doğrulama
-ve eşit-bütçeli arama --- Bölüm~\ref{sec:results}-D) ağaç toplulukları
-arasındaki tutarlı son-sıradaki konumu için makul bir katkıda bulunan
-açıklama olarak sunulmaktadır, Random Forest'ın bu göreve doğası gereği
-daha az uygun olduğu iddiası olarak değil; daha geniş veya farklı
-yapılandırılmış bir arama bütçesi bu farkı daraltabilir.
+eşit-bütçeli arama altında ve nihai test bölümünde ağaç toplulukları
+arasındaki son-sıradaki konumu için makul bir katkıda bulunan
+açıklama olarak sunulmaktadır (Bölüm~\ref{sec:results}-D--E); tek
+elle-seçilmiş konfigürasyon altında ve beş-katlamalı çapraz doğrulama
+altında Random Forest, CatBoost'u geride bırakmaktadır
+(Bölüm~\ref{sec:results}-D), dolayısıyla bu, Random Forest'ın her
+protokolde bu göreve doğası gereği daha az uygun olduğu iddiası değildir
+--- yalnızca dört ağaç topluluğu arasında arama bütçesine en duyarlı olanı
+olduğu anlamına gelir; daha geniş veya farklı yapılandırılmış bir arama
+bütçesi bu farkı daraltabilir.
 
 Son olarak, bu çalışmanın açıklanabilirlik sonuçları, kazanan modelin
 karar mekanizmasının, tek bir keyfi olarak uydurulmuş modelin değil,
@@ -1731,10 +1776,10 @@ tek başına kullanarak, en fazla 0.699 bulur (gelişler-arası-süre,
 olsaydı baskın bir tek özniteliğin göstereceği neredeyse-1.0 AUC'nin çok
 gerisinde. Raporlanan yinelenen-satır
 oranı ölçülmüştür, varsayılmamıştır ve \cite{ref10} ile görünürdeki
-çelişkisi incelemeyle çözülür: bu çalışmanın kendi alt kümesi için
-kullanılan aynı öznitelik-özetleme yöntemiyle ham dosyanın saldırı
-kategorisine göre tam bir yeniden taraması, tam dosyanın satırlarının
-\%89'unu birlikte oluşturan iki taşkın-türü kategoriye \%65.18 ve
+çelişkisi incelemeyle çözülür: bu çalışmanın kendi ikili alt kümesi için
+kullanılan aynı öznitelik-özetleme yöntemiyle 45,0 milyon satırlık
+külliyatın saldırı kategorisine göre tam bir yeniden taraması, külliyatın
+satırlarının \%89'unu birlikte oluşturan iki taşkın-türü kategoriye \%65.18 ve
 \%48.71 yineleme atfeder, burada incelenen saldırı sınıfı için
 \%8.98'e karşı --- \cite{ref10}'daki toplu rakam neredeyse tamamen bu
 çalışmanın ikili alt kümesinin yapı gereği dışladığı kategorilerden
@@ -1928,8 +1973,12 @@ deponun tohum manifestosunda listelenmiştir.
 \textbf{Yazım --- özgün taslak:} M.\,R.\ Nahya.
 \textbf{Yazım --- gözden geçirme ve düzenleme:} U.\,A.\ Zeybek.
 \textbf{Görselleştirme:} U.\,A.\ Zeybek.
-\textbf{Danışmanlık:} Mustafa Furkan Ceylan.
 \textbf{Proje yönetimi:} M.\,R.\ Nahya.
+
+\section*{Teşekkür}
+
+Yazarlar, bu çalışma boyunca danışmanlığı ve rehberliği için Mustafa
+Furkan Ceylan'a teşekkür eder.
 
 \section*{Beyanlar}
 
