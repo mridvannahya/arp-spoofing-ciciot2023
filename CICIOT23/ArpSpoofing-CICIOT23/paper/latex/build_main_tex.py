@@ -110,9 +110,9 @@ cross-partition leakage by construction; six model families are compared under
 identical preprocessing; the four tree-ensemble families share an
 equal, published hyperparameter-search budget, repeated under a second
 sampler seed for robustness; the winning configuration is validated by
-a paired-bootstrap confidence interval on a test partition opened
-exactly once, with training-seed variance measured via 20 further
-retrainings under that configuration; and the winner is explained by
+a paired-bootstrap confidence interval on a test partition opened once
+for model selection, with training-seed variance then measured via 20
+further retrainings under that already-frozen configuration; and the winner is explained by
 two independent methods, SHAP and LIME, cross-checked via LIME's
 stability and a competitor model's SHAP ranking. LightGBM
 attained the highest test F1 (0.9190, 95\% CI [0.9170, 0.9209]), a
@@ -509,7 +509,7 @@ p(r"""\begin{figure*}[!t]
 \draw[ar] (seed43.east) -- (48,-74) -- (48,-68) -- (rule.west);
 
 %======================= STAGE 4 : TEST (opened once) ===================
-\node[test] (once) at (140,-68) {\textbf{Single frozen eval.}\\{\tiny test opened exactly once}};
+\node[test] (once) at (140,-68) {\textbf{Single frozen eval.}\\{\tiny test opened once, for selection}};
 \node[test] (boot) at (140,-80) {Paired bootstrap\\{\tiny 1{,}000 resamples $\to$ 95\% CI}};
 \node[test] (tvar) at (140,-96) {Training-seed variance\\{\tiny 20 re-trainings, config fixed}};
 
@@ -537,7 +537,7 @@ p(r"""\begin{figure*}[!t]
 \node[lbl] at (0, -107) {Explain-\\ability};
 
 \end{tikzpicture}
-\caption{""" + cp("Methodology flowchart: data acquisition through explainability. Cylinders denote stored data partitions; amber panels denote decisions taken on the validation partition only; the green lane denotes the test partition's single, final use, entered only after every model family's configuration has been frozen, with the dashed blue arrow marking the one point at which the test partition is opened.") + r"""}
+\caption{""" + cp("Methodology flowchart: data acquisition through explainability. Cylinders denote stored data partitions; amber panels denote decisions taken on the validation partition only; the green lane denotes the test partition's use, entered only after every model family's configuration has been frozen, with the dashed blue arrow marking the one point at which the test partition is opened for model selection; the winning model's 20 training-seed retrainings shown lower in the green lane are evaluated on this same, already-opened test partition under that one frozen configuration, not a second selection-relevant opening.") + r"""}
 \label{fig:f1}
 \end{figure*}
 """)
@@ -574,8 +574,12 @@ tunable decision in this pipeline (scaler choice, class-balancing choice,
 decision threshold, hyperparameter search); the test partition is
 reserved for evaluation once the full modeling pipeline --- including the
 winning model's hyperparameters, threshold, and feature set --- is frozen
-(Section~\ref{sec:method}G), and is opened exactly once, for a single final
-evaluation."""
+(Section~\ref{sec:method}G), and is opened once for model selection, for a single
+final evaluation of every model's frozen configuration; the 20 further
+training-seed retrainings used to measure the winning model's own
+retraining variance (Section~\ref{sec:method}G) are evaluated on this same,
+already-opened test partition under that one frozen configuration, not
+a second, independent opening for a new selection decision."""
 
 p(cp(iiia1))
 p()

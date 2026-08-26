@@ -102,10 +102,10 @@ arası tam-yinelenen sızıntı yapısal olarak imkânsız hâle gelir;
 altı model ailesi özdeş ön işleme altında karşılaştırılır; dört
 ağaç-topluluğu ailesi eşit, yayımlanmış bir bütçe
 altında aranır ve arama ikinci bir bağımsız
-tohumla tekrarlanır; kazanan konfigürasyon, o değerlendirme için
-yalnızca bir kez açılan bir test bölümü üzerinde eşleştirilmiş bootstrap
-güven aralığıyla doğrulanır, eğitim-tohumu varyansı ise aynı sabit
-konfigürasyon altında 20 ek yeniden-eğitimle ayrıca ölçülür; ve kazanan
+tohumla tekrarlanır; kazanan konfigürasyon, model seçimi için bir kez
+açılan bir test bölümü üzerinde eşleştirilmiş bootstrap güven
+aralığıyla doğrulanır, eğitim-tohumu varyansı ise bu dondurulmuş
+konfigürasyon altında 20 ek yeniden-eğitimle ardından ayrıca ölçülür; ve kazanan
 model SHAP ve
 LIME ile açıklanır, LIME kararlılık ölçümü ve
 bağımsız eğitilmiş bir rakip modelin kendi SHAP
@@ -486,7 +486,7 @@ için kullanılan açıklanabilirlik yöntemleri (Bölüm~\ref{sec:method}-H).
 \draw[ar] (seed43.east) -- (48,-74) -- (48,-68) -- (rule.west);
 
 %======================= AŞAMA 4 : TEST (bir kez açılır) ===================
-\node[test] (once) at (140,-68) {\textbf{Tek dondurulmuş değ.}\\{\tiny test tam olarak bir kez açılır}};
+\node[test] (once) at (140,-68) {\textbf{Tek dondurulmuş değ.}\\{\tiny test seçim için bir kez açılır}};
 \node[test] (boot) at (140,-80) {Eşleştirilmiş bootstrap\\{\tiny 1.000 yeniden örneklem $\to$ \%95 GA}};
 \node[test] (tvar) at (140,-96) {Eğitim-tohumu varyansı\\{\tiny 20 yeniden eğitim, konfig sabit}};
 
@@ -514,7 +514,7 @@ için kullanılan açıklanabilirlik yöntemleri (Bölüm~\ref{sec:method}-H).
 \node[lbl] at (0, -107) {Açıklana-\\bilirlik};
 
 \end{tikzpicture}
-\caption{Yöntem akış şeması: veri temininden açıklanabilirliğe. Silindirler saklanan veri bölümlerini; kehribar paneller yalnızca doğrulama bölümü üzerinde alınan kararları; yeşil şerit, yalnızca her model ailesinin konfigürasyonu donduktan sonra girilen, test bölümünün tek ve nihai kullanımını gösterir; kesikli mavi ok test bölümünün açıldığı tek noktayı işaretler.}
+\caption{Yöntem akış şeması: veri temininden açıklanabilirliğe. Silindirler saklanan veri bölümlerini; kehribar paneller yalnızca doğrulama bölümü üzerinde alınan kararları; yeşil şerit, yalnızca her model ailesinin konfigürasyonu donduktan sonra girilen test bölümünün kullanımını gösterir; kesikli mavi ok test bölümünün model seçimi için açıldığı tek noktayı işaretler; yeşil şeridin altında gösterilen kazanan modelin 20 eğitim-tohumu yeniden eğitimi, bu aynı, zaten açılmış test bölümü üzerinde, o tek dondurulmuş konfigürasyon altında değerlendirilir, ikinci bir seçime-ilişkin açılış değildir.}
 \label{fig:f1}
 \end{figure*}
 
@@ -552,8 +552,13 @@ ayarlanabilir kararı (ölçekleyici seçimi, sınıf-dengeleme seçimi, karar
 eşiği, hiperparametre araması) destekler; test bölümü, kazanan modelin
 hiperparametreleri, eşiği ve öznitelik kümesi dahil olmak üzere tüm
 modelleme hattı donduktan sonra değerlendirme için ayrılmıştır
-(Bölüm~\ref{sec:method}-G) ve tam olarak bir kez
-açılmaktadır.
+(Bölüm~\ref{sec:method}-G) ve her modelin dondurulmuş konfigürasyonunun tek bir
+nihai değerlendirmesi için, model seçimi amacıyla bir kez açılmaktadır;
+kazanan modelin kendi yeniden-eğitim varyansını ölçmek için kullanılan
+20 ek eğitim-tohumu yeniden eğitimi (Bölüm~\ref{sec:method}-G) bu aynı,
+zaten açılmış test bölümü üzerinde, o tek dondurulmuş konfigürasyon
+altında değerlendirilir; yeni bir seçim kararı için ikinci bir açılış
+değildir.
 
 \textbf{Tekilleştirme bölmeden önce gelir.}
 Tekilleştirme bölmeden önce uygulanır, çünkü örtüşmeyi satırlar bölümlere atandıktan
