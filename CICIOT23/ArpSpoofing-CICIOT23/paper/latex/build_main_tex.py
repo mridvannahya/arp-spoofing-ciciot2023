@@ -2142,6 +2142,15 @@ p(r"""\section*{Author Contributions (CRediT)}
 \textbf{Project administration:} M.\,R.\ Nahya.
 \textbf{Supervision:} M.\,F.\ Ceylan (see Acknowledgments).""")
 p()
+p(r"""% TODO(ask): P2-4 -- CRediT decision. Listing a "Supervision" role for a
+% non-author (Ceylan is not a byline author) may read as an authorship
+% inconsistency to some venues. Two options, decision left to the user:
+%   (a) add Ceylan as a listed byline author and keep this CRediT line; or
+%   (b) remove this CRediT line and keep Ceylan only in Acknowledgments
+%       (current Acknowledgments text is already sufficient on its own).
+% Not resolved here -- current text (both CRediT line and Acknowledgments)
+% left unchanged pending the user's decision.""")
+p()
 
 p(r"""\section*{Acknowledgments}
 

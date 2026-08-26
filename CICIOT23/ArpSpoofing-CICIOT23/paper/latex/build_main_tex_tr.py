@@ -2272,6 +2272,17 @@ p(r"""\section*{Yazar Katkıları (CRediT)}
 \textbf{Proje yönetimi:} M.\,R.\ Nahya.
 \textbf{Danışmanlık:} M.\,F.\ Ceylan (bkz.\ Teşekkür).""")
 p()
+p(r"""% TODO(ask): P2-4 -- CRediT kararı. Yazar olmayan biri (Ceylan bir
+% yazar değildir) için "Danışmanlık" rolü listelenmesi bazı dergilerde
+% yazarlık tutarsızlığı olarak okunabilir. İki seçenek, karar
+% kullanıcıya bırakılmıştır:
+%   (a) Ceylan'ı listelenmiş bir yazar olarak ekle ve bu CRediT satırını
+%       koru; veya
+%   (b) bu CRediT satırını kaldır ve Ceylan'ı yalnızca Teşekkür'de tut
+%       (mevcut Teşekkür metni kendi başına zaten yeterlidir).
+% Burada çözülmemiştir -- mevcut metin (hem CRediT satırı hem Teşekkür)
+% kullanıcının kararı beklenirken değiştirilmeden bırakılmıştır.""")
+p()
 
 p(r"""\section*{Teşekkür}
 
