@@ -116,7 +116,7 @@ two independent methods, SHAP and LIME, cross-checked via LIME's
 stability and a competitor model's SHAP ranking. LightGBM
 attained the highest test F1 (0.9190, 95\% CI [0.9170, 0.9209]), a
 margin over the closest competitor, XGBoost, that is small (+0.0008),
-not statistically distinguishable from zero, and only
+not statistically distinguishable from zero, and
 2.81 times LightGBM's own 20-seed training noise --- ruling
 out training stochasticity without establishing that the margin
 generalizes beyond this partition. SHAP's feature ranking agrees
@@ -413,11 +413,14 @@ p(r"\FloatBarrier")
 p(r"\section{Method}\label{sec:method}")
 
 iiiintro = r"""This section documents the complete experimental protocol
-summarized in Fig.~\ref{fig:f1}: dataset preparation and partitioning
-(Section~\ref{sec:method}A--C), feature engineering and the train/validation/test
-split (Section~\ref{sec:method}D--E), the six compared model families and their
-equal-budget hyperparameter search (Section~\ref{sec:method}F), the evaluation
-protocol and final-configuration decision rule (Section~\ref{sec:method}G), and
+summarized in Fig.~\ref{fig:f1}: dataset preparation, deduplication, and
+the train/validation/test split (Section~\ref{sec:method}A), data-quality and
+leakage verification (Section~\ref{sec:method}B), exploratory analysis
+(Section~\ref{sec:method}C), feature engineering (Section~\ref{sec:method}D), and
+class-balancing, scaling, and threshold selection (Section~\ref{sec:method}E);
+the six compared model families and their equal-budget hyperparameter
+search (Section~\ref{sec:method}F); the evaluation protocol and
+final-configuration decision rule (Section~\ref{sec:method}G); and
 the explainability methods used to interpret the winning model
 (Section~\ref{sec:method}H)."""
 
@@ -547,10 +550,12 @@ benchmark, assembled here from a subset of the publicly released
 CICIoT2023 CSV files, comprising 45,019,243 flow-level records across 33 attack types
 and benign traffic, each described by 39 numeric flow features (packet
 counts, protocol flags, inter-arrival-time statistics, and payload-size
-statistics) plus a multiclass and a binary label; these 39 columns are
-the complete per-flow numeric schema published in the CICIoT2023 CSV
-files used here, with no feature columns dropped by this study beyond
-the two label columns themselves. This study restricts
+statistics) plus a multiclass and a binary label; these are every
+feature column present in the specific, publicly released CICIoT2023
+CSV files merged for this study --- this study's own merge and filtering
+code did not drop any feature column, only rows (Section~\ref{sec:method}A--B) --- though
+other released variants or distributions of CICIoT2023 elsewhere in the
+literature may enumerate a different total feature count. This study restricts
 attention to a single attack family, MITM-ArpSpoofing, together with
 benign traffic, extracted as a binary subset prior to any modeling step
 (Fig.~\ref{fig:f1}). Records with a missing value in any of the 39 feature
@@ -689,7 +694,7 @@ univariate pre-test alone."""
 p(cp(iiid1))
 p()
 
-p(r"\subsection{Split, Balancing, and Scaling}")
+p(r"\subsection{Balancing, Scaling, and Threshold Selection}")
 
 iiie1 = r"""Two scalers --- z-score standardization, $z=(x-\mu)/\sigma$, and robust
 scaling, $z=(x-\text{median})/\text{IQR}$ --- were compared on a
@@ -707,7 +712,10 @@ x_i)$, $u \sim \text{Uniform}(0,1)$, between a minority example $x_i$ and
 one of its $k$ nearest minority-class neighbors) --- were compared on a
 fixed LightGBM configuration, with the decision applied uniformly across
 all subsequently compared model families for a fair cross-model
-comparison rather than tuned per model. The binary decision threshold
+comparison rather than tuned per model. SMOTE, in every comparison and
+every subsequently reported result in this paper, was fitted on the
+training partition only and was never applied to, or allowed to
+influence, the validation or test partitions. The binary decision threshold
 applied to each model's predicted probability was selected, per model, as
 the value maximizing F1 on the validation partition's precision-recall
 curve --- never on the test partition."""
@@ -1298,7 +1306,9 @@ primary selection criterion, and its use as such continues throughout
 the remainder of this paper (Sections~\ref{sec:results}F, \ref{sec:results}G, \ref{sec:discussion}A) --- but the
 statistical tie with XGBoost, on both the primary and secondary criteria,
 is revisited under
-training-seed variance below and in Section~\ref{sec:discussion}A. A third practical
+training-seed variance below and in Section~\ref{sec:discussion}A."""
+
+ive3b = r"""A third practical
 criterion, inference latency, is reported in Table~\ref{tab:finaltest} for completeness
 but is deliberately not part of the
 selection justification: LightGBM (7.1\,ms per 1,000 rows) is not the
@@ -1314,7 +1324,7 @@ fig_narrow("fig:f5", "fig05_threshold_curve.pdf",
 
 p(r"\FloatBarrier")
 
-for para in (ive2, ive3):
+for para in (ive2, ive3, ive3b):
     p(cp(para))
     p()
 
@@ -1347,6 +1357,41 @@ Logistic Regr. & 0.3696 & 0.5320 [0.5276, 0.5362] & 0.6050 & 0.4747 & 0.5951 & 0
 \end{threeparttable}
 \end{table*}
 """)
+
+p(r"\FloatBarrier")
+
+p(r"\subsubsection{Training-Seed Variance}")
+
+ive6 = r"""LightGBM's final configuration was retrained
+20 additional times (Section~\ref{sec:method}G), varying only the model's own
+internal random seed with the data split and hyperparameters held fixed,
+and evaluated on the test partition each time under its fixed threshold
+(0.4307). Test F1 ranged narrowly, from 0.9187 to 0.9198 (mean 0.9190,
+std 0.00028 at full precision, 0.0003 rounded) --- a distribution far
+tighter than the margin separating LightGBM from its closest competitor,
+XGBoost (0.0008): the margin is 2.81 times the training-seed standard
+deviation (computed from unrounded values; the two figures as rounded
+above --- 0.0008 and 0.0003 --- do not divide exactly to 2.81 for the
+same reason). This is a distinct, and
+not contradictory, finding relative to the paired-bootstrap result above
+(which found the same margin statistically indistinguishable from zero
+under test-sampling uncertainty): training-seed variance and
+test-sampling variance answer different questions, and this analysis's
+contribution is to rule out one specific explanation for the observed
+margin --- that it is an artifact of LightGBM's own training-run-to-run
+randomness --- without thereby resolving the separate question of whether
+it reflects a genuine, generalizable model-family advantage or a
+favorable draw of this particular test partition. Both are true
+simultaneously: the margin is consistent enough across LightGBM's own
+training runs not to be training noise, and still small enough, relative
+to this test partition's size, not to clear the paired-bootstrap
+significance bar against XGBoost specifically."""
+
+p(cp(ive6))
+p()
+
+fig_narrow("fig:f13", "fig13_seed_variance.pdf",
+    cp("Test F1 across 20 training-seed reruns of LightGBM's final configuration, vs.\\ its own seed-mean and the runner-up's (XGBoost) seed=42 test F1."))
 
 p(r"\FloatBarrier")
 
@@ -1386,49 +1431,6 @@ reported and interpreted throughout.
 \end{threeparttable}
 \end{table}
 """)
-
-p(r"\FloatBarrier")
-
-fig_wide("fig:f7", "fig07_confusion_matrices.pdf",
-    cp("Test-partition confusion matrices for the three highest-F1 models; each cell shows the raw row count and, in parentheses, the row-normalized percentage (share of that row's actual class)."))
-
-fig_wide("fig:f8", "fig08_pr_roc_curves.pdf",
-    cp("(a) Precision-recall and (b) ROC curves, all six models, test partition."))
-
-p(r"\FloatBarrier")
-
-p(r"\subsubsection{Training-Seed Variance}")
-
-ive6 = r"""LightGBM's final configuration was retrained
-20 additional times (Section~\ref{sec:method}G), varying only the model's own
-internal random seed with the data split and hyperparameters held fixed,
-and evaluated on the test partition each time under its fixed threshold
-(0.4307). Test F1 ranged narrowly, from 0.9187 to 0.9198 (mean 0.9190,
-std 0.00028 at full precision, 0.0003 rounded) --- a distribution far
-tighter than the margin separating LightGBM from its closest competitor,
-XGBoost (0.0008): the margin is 2.81 times the training-seed standard
-deviation (computed from unrounded values; the two figures as rounded
-above --- 0.0008 and 0.0003 --- do not divide exactly to 2.81 for the
-same reason). This is a distinct, and
-not contradictory, finding relative to the paired-bootstrap result above
-(which found the same margin statistically indistinguishable from zero
-under test-sampling uncertainty): training-seed variance and
-test-sampling variance answer different questions, and this analysis's
-contribution is to rule out one specific explanation for the observed
-margin --- that it is an artifact of LightGBM's own training-run-to-run
-randomness --- without thereby resolving the separate question of whether
-it reflects a genuine, generalizable model-family advantage or a
-favorable draw of this particular test partition. Both are true
-simultaneously: the margin is consistent enough across LightGBM's own
-training runs not to be training noise, and still small enough, relative
-to this test partition's size, not to clear the paired-bootstrap
-significance bar against XGBoost specifically."""
-
-p(cp(ive6))
-p()
-
-fig_narrow("fig:f13", "fig13_seed_variance.pdf",
-    cp("Test F1 across 20 training-seed reruns of LightGBM's final configuration, vs.\\ its own seed-mean and the runner-up's (XGBoost) seed=42 test F1."))
 
 p(r"\FloatBarrier")
 
@@ -1487,6 +1489,14 @@ seed."""
 
 p(cp(ive8))
 p()
+
+p(r"\FloatBarrier")
+
+fig_wide("fig:f7", "fig07_confusion_matrices.pdf",
+    cp("Test-partition confusion matrices for the three highest-F1 models; each cell shows the raw row count and, in parentheses, the row-normalized percentage (share of that row's actual class)."))
+
+fig_wide("fig:f8", "fig08_pr_roc_curves.pdf",
+    cp("(a) Precision-recall and (b) ROC curves, all six models, test partition."))
 
 p(r"\FloatBarrier")
 
@@ -1684,12 +1694,12 @@ stratified validation sample (Section~\ref{sec:method}H).}
 
 p(r"\FloatBarrier")
 
-p(r"\begin{figure}[!t]")
+p(r"\begin{figure*}[!t]")
 p(r"\centering")
-p(r"\includegraphics[width=\columnwidth]{fig11a_bump_chart.pdf}")
+p(r"\includegraphics[width=0.92\textwidth]{fig11a_bump_chart.pdf}")
 p(r"\caption{" + cp("SHAP-vs-LIME top-10 ranking comparison (bump chart), LightGBM; the corresponding top-15 rankings are listed in Table~\\ref{tab:top15}.") + "}")
 p(r"\label{fig:f11a}")
-p(r"\end{figure}")
+p(r"\end{figure*}")
 p()
 
 p(r"\begin{figure}[!t]")
@@ -1725,7 +1735,8 @@ absolute terms (+0.0008 F1) and not statistically distinguishable from
 zero under the paired-bootstrap test-sampling procedure (95\% CI
 [$-$0.0001, +0.0016]; Section~\ref{sec:results}E) --- yet the training-seed-variance check
 (Section~\ref{sec:results}E) shows this same margin is 2.81 times LightGBM's own
-training-run-to-run standard deviation (0.0003), ruling out one specific
+training-run-to-run standard deviation (0.00028 at full precision, 0.0003
+rounded), ruling out one specific
 alternative explanation (that the margin is an artifact of LightGBM's
 training stochasticity) without establishing that it generalizes beyond
 this particular test partition. Model selection in this study is not

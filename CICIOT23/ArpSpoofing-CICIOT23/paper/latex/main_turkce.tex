@@ -394,13 +394,15 @@ nedeniyle bu yoğunlaştırılmış tablodan çıkarılmıştır; karşılaştı
 \FloatBarrier
 \section{Yöntem}\label{sec:method}
 Bu bölüm, Şekil~\ref{fig:f1}'de özetlenen tam deneysel protokolü
-belgeler: veri kümesi hazırlığı ve bölümlenmesi (Bölüm~\ref{sec:method}-A--C),
-öznitelik mühendisliği ve eğitim/doğrulama/test bölmesi
-(Bölüm~\ref{sec:method}-D--E), karşılaştırılan altı model ailesi ve bunların
-eşit-bütçeli hiperparametre araması (Bölüm~\ref{sec:method}-F), değerlendirme
-protokolü ve nihai-konfigürasyon karar kuralı (Bölüm~\ref{sec:method}-G), ve
-kazanan modeli yorumlamak için kullanılan açıklanabilirlik yöntemleri
-(Bölüm~\ref{sec:method}-H).
+belgeler: veri kümesi hazırlığı, tekilleştirme ve eğitim/doğrulama/test
+bölmesi (Bölüm~\ref{sec:method}-A), veri kalitesi ve sızıntı doğrulaması
+(Bölüm~\ref{sec:method}-B), keşifsel analiz (Bölüm~\ref{sec:method}-C),
+öznitelik mühendisliği (Bölüm~\ref{sec:method}-D), ve sınıf-dengeleme,
+ölçekleme ve eşik seçimi (Bölüm~\ref{sec:method}-E); karşılaştırılan altı
+model ailesi ve bunların eşit-bütçeli hiperparametre araması
+(Bölüm~\ref{sec:method}-F); değerlendirme protokolü ve nihai-konfigürasyon
+karar kuralı (Bölüm~\ref{sec:method}-G); ve kazanan modeli yorumlamak
+için kullanılan açıklanabilirlik yöntemleri (Bölüm~\ref{sec:method}-H).
 
 \begin{figure*}[!t]
 \centering
@@ -524,10 +526,13 @@ türü ile zararsız trafik genelinde 45,019,243 akış-düzeyi kayıttan
 oluşan büyük ölçekli bir IoT ağ-trafiği kıyaslama kümesidir; her kayıt
 39 sayısal akış özniteliğiyle (paket sayıları, protokol bayrakları,
 gelişler-arası-süre istatistikleri ve yük-boyutu istatistikleri) artı
-bir çok-sınıflı ve bir ikili etiketle tanımlanır; bu 39 sütun, burada
-kullanılan CICIoT2023 CSV dosyalarında yayımlanan tam akış-başına
-sayısal şemadır, bu çalışma tarafından iki etiket sütunu dışında
-hiçbir öznitelik sütunu düşürülmemiştir. Bu çalışma dikkatini
+bir çok-sınıflı ve bir ikili etiketle tanımlanır; bunlar, bu çalışma
+için birleştirilen, kamuya açık olarak yayımlanmış belirli CICIoT2023
+CSV dosyalarında bulunan tüm öznitelik sütunlarıdır --- bu çalışmanın
+kendi birleştirme ve filtreleme kodu hiçbir öznitelik sütunu
+düşürmemiştir, yalnızca satırlar düşürülmüştür (Bölüm~\ref{sec:method}-A--B) --- ancak
+literatürdeki diğer yayımlanmış CICIoT2023 varyantları veya
+dağıtımları farklı bir toplam öznitelik sayısı listeleyebilir. Bu çalışma dikkatini
 tek bir saldırı ailesine, MITM-ArpSpoofing'e, zararsız trafikle birlikte
 sınırlar; herhangi bir modelleme adımından önce ikili bir alt küme
 olarak çıkarılır (Şekil~\ref{fig:f1}). 39 öznitelik sütunundan herhangi
@@ -660,7 +665,7 @@ LightGBM modeline marjinal katkıları açısından kontrollü bir ablasyonla
 (taban 39-özniteliklik kümeye tek tek ve topluca eklenerek, diğer tüm
 işlem hattı seçimleri sabit tutularak) değerlendirilmiştir.
 
-\subsection{Bölme, Dengeleme ve Ölçekleme}
+\subsection{Dengeleme, Ölçekleme ve Eşik Seçimi}
 İki ölçekleyici --- z-skor standartlaştırması, $z=(x-\mu)/\sigma$, ve
 gürbüz (robust) ölçekleme, $z=(x-\text{medyan})/\text{IQR}$ --- ölçeğe
 duyarlı bir model (lojistik regresyon) üzerinde karşılaştırılmış ve
@@ -678,7 +683,10 @@ x_i)$, $u \sim \text{Uniform}(0,1)$, bir azınlık örneği $x_i$ ile onun
 $k$ en yakın azınlık-sınıf komşusundan biri arasında) --- sabit bir
 LightGBM konfigürasyonu üzerinde karşılaştırılmış, karar tüm sonraki
 karşılaştırılan model aileleri genelinde model başına ayarlanmak yerine
-tek tip olarak uygulanmıştır. Her modelin öngörülen olasılığına
+tek tip olarak uygulanmıştır. SMOTE, bu makaledeki her karşılaştırmada
+ve sonrasında raporlanan her sonuçta, yalnızca eğitim bölümü üzerinde
+uygulanmış; doğrulama veya test bölümlerine hiçbir zaman uygulanmamış
+veya onları etkilememiştir. Her modelin öngörülen olasılığına
 uygulanan ikili karar eşiği, model başına, doğrulama bölümünün
 kesinlik-duyarlılık eğrisinde F1'i en üst düzeye çıkaran değer olarak
 seçilmiştir --- asla test bölümü üzerinde değil.
@@ -1266,7 +1274,9 @@ makalenin geri kalanında böyle kullanılmaya devam eder
 ancak hem birincil hem de ikincil ölçütlerde XGBoost ile istatistiksel
 berabere durumu aşağıda
 eğitim-tohumu varyansı altında ve Bölüm~\ref{sec:discussion}-A'da yeniden
-ele alınır. Üçüncü bir pratik ölçüt, çıkarım gecikmesi,
+ele alınır.
+
+Üçüncü bir pratik ölçüt, çıkarım gecikmesi,
 Tablo~\ref{tab:finaltest}'te bütünlük için raporlanır ama kasıtlı olarak
 seçim gerekçesinin bir parçası değildir: LightGBM (1.000 satır başına 7.1~ms) genel olarak en
 hızlı model değildir, ağaç toplulukları arasında XGBoost'un (5.4~ms) ve
@@ -1301,6 +1311,40 @@ Lojistik Reg. & 0.3696 & 0.5320 [0.5276, 0.5362] & 0.6050 & 0.4747 & 0.5951 & 0.
 \end{tablenotes}
 \end{threeparttable}
 \end{table*}
+
+\FloatBarrier
+\subsubsection{Eğitim-Tohumu Varyansı}
+LightGBM'in nihai konfigürasyonu,
+yalnızca modelin kendi iç rastgele tohumu değiştirilerek, veri bölmesi
+ve hiperparametreler sabit tutularak 20 kez daha yeniden eğitilmiş ve
+sabit eşiği (0.4307) altında her seferinde test bölümü üzerinde
+değerlendirilmiştir. Test F1'i dar bir aralıkta, 0.9187'den 0.9198'e
+kadar değişmiştir (ortalama 0.9190, tam hassasiyette std 0.00028,
+yuvarlanmış 0.0003) --- LightGBM'i en yakın
+rakibi XGBoost'tan (0.0008) ayıran marjdan çok daha dar bir dağılım:
+marj, eğitim-tohumu standart sapmasının 2.81 katıdır (yuvarlanmamış
+değerlerden hesaplanmıştır; yukarıdaki iki yuvarlanmış rakam --- 0.0008
+ve 0.0003 --- aynı nedenle tam olarak 2.81'e bölünmez). Bu, yukarıdaki
+eşleştirilmiş-bootstrap sonucuna göre (aynı marjı test-örnekleme
+belirsizliği altında istatistiksel olarak sıfırdan ayırt edilemez bulan)
+farklı ve çelişkili olmayan bir bulgudur: eğitim-tohumu varyansı ve
+test-örnekleme varyansı farklı soruları yanıtlar ve bu analizin katkısı,
+gözlemlenen marj için belirli bir açıklamayı --- LightGBM'in kendi
+eğitim-çalıştırmadan-çalıştırmaya rastgeleliğinin bir yapaylığı olduğunu
+--- bunun bu belirli test bölümünün gerçek, genellenebilir bir
+model-ailesi avantağını mı yoksa elverişli bir çekilişi mi yansıttığı
+ayrı sorusunu çözmeden elemektir. İkisi de aynı anda doğrudur: marj,
+LightGBM'in kendi eğitim çalıştırmaları genelinde eğitim gürültüsü
+olmayacak kadar tutarlıdır ve yine de, bu test bölümünün büyüklüğüne
+göre, özellikle XGBoost'a karşı eşleştirilmiş-bootstrap anlamlılık
+çubuğunu geçmeyecek kadar küçüktür.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fig13_seed_variance.pdf}
+\caption{LightGBM'in nihai konfigürasyonunun 20 eğitim-tohumu yeniden çalıştırması genelinde test F1'i, kendi tohum-ortalamasına ve ikinci-sıradaki modelin (XGBoost) tohum=42 test F1'ine karşı.}
+\label{fig:f13}
+\end{figure}
 
 \FloatBarrier
 \begin{figure*}[!t]
@@ -1344,55 +1388,6 @@ ve yorumlanan şeydir.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
-
-\FloatBarrier
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.85\textwidth]{fig07_confusion_matrices.pdf}
-\caption{Test-bölümü karışıklık matrisleri, en yüksek F1'li üç model; her hücre ham satır sayısını ve, parantez içinde, satır-normalize edilmiş yüzdeyi (o satırın gerçek sınıfının payı) gösterir.}
-\label{fig:f7}
-\end{figure*}
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.85\textwidth]{fig08_pr_roc_curves.pdf}
-\caption{(a) Kesinlik-duyarlılık ve (b) ROC eğrileri, altı model, test bölümü.}
-\label{fig:f8}
-\end{figure*}
-
-\FloatBarrier
-\subsubsection{Eğitim-Tohumu Varyansı}
-LightGBM'in nihai konfigürasyonu,
-yalnızca modelin kendi iç rastgele tohumu değiştirilerek, veri bölmesi
-ve hiperparametreler sabit tutularak 20 kez daha yeniden eğitilmiş ve
-sabit eşiği (0.4307) altında her seferinde test bölümü üzerinde
-değerlendirilmiştir. Test F1'i dar bir aralıkta, 0.9187'den 0.9198'e
-kadar değişmiştir (ortalama 0.9190, tam hassasiyette std 0.00028,
-yuvarlanmış 0.0003) --- LightGBM'i en yakın
-rakibi XGBoost'tan (0.0008) ayıran marjdan çok daha dar bir dağılım:
-marj, eğitim-tohumu standart sapmasının 2.81 katıdır (yuvarlanmamış
-değerlerden hesaplanmıştır; yukarıdaki iki yuvarlanmış rakam --- 0.0008
-ve 0.0003 --- aynı nedenle tam olarak 2.81'e bölünmez). Bu, yukarıdaki
-eşleştirilmiş-bootstrap sonucuna göre (aynı marjı test-örnekleme
-belirsizliği altında istatistiksel olarak sıfırdan ayırt edilemez bulan)
-farklı ve çelişkili olmayan bir bulgudur: eğitim-tohumu varyansı ve
-test-örnekleme varyansı farklı soruları yanıtlar ve bu analizin katkısı,
-gözlemlenen marj için belirli bir açıklamayı --- LightGBM'in kendi
-eğitim-çalıştırmadan-çalıştırmaya rastgeleliğinin bir yapaylığı olduğunu
---- bunun bu belirli test bölümünün gerçek, genellenebilir bir
-model-ailesi avantağını mı yoksa elverişli bir çekilişi mi yansıttığı
-ayrı sorusunu çözmeden elemektir. İkisi de aynı anda doğrudur: marj,
-LightGBM'in kendi eğitim çalıştırmaları genelinde eğitim gürültüsü
-olmayacak kadar tutarlıdır ve yine de, bu test bölümünün büyüklüğüne
-göre, özellikle XGBoost'a karşı eşleştirilmiş-bootstrap anlamlılık
-çubuğunu geçmeyecek kadar küçüktür.
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=0.92\columnwidth]{fig13_seed_variance.pdf}
-\caption{LightGBM'in nihai konfigürasyonunun 20 eğitim-tohumu yeniden çalıştırması genelinde test F1'i, kendi tohum-ortalamasına ve ikinci-sıradaki modelin (XGBoost) tohum=42 test F1'ine karşı.}
-\label{fig:f13}
-\end{figure}
 
 \FloatBarrier
 \subsubsection{Arama-Tohumu Sağlamlığı}
@@ -1446,6 +1441,21 @@ tutarlı biçimde --- ama büyüklük olarak çok daha küçük; bu ailenin en
 büyük tohumlar-arası kayması bile, her iki tohum altında da onu üç
 artırma ailesinden ayıran farktan bir büyüklük mertebesi daha küçük
 kalmaktadır.
+
+\FloatBarrier
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig07_confusion_matrices.pdf}
+\caption{Test-bölümü karışıklık matrisleri, en yüksek F1'li üç model; her hücre ham satır sayısını ve, parantez içinde, satır-normalize edilmiş yüzdeyi (o satırın gerçek sınıfının payı) gösterir.}
+\label{fig:f7}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig08_pr_roc_curves.pdf}
+\caption{(a) Kesinlik-duyarlılık ve (b) ROC eğrileri, altı model, test bölümü.}
+\label{fig:f8}
+\end{figure*}
 
 \FloatBarrier
 \subsection{Hiperparametre Konfigürasyonuna Duyarlılık}
@@ -1596,12 +1606,12 @@ büyüklüğüdür (Bölüm~\ref{sec:method}-H).}
 \label{fig:f10}
 \end{figure*}
 
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{fig11a_bump_chart.pdf}
+\includegraphics[width=0.92\textwidth]{fig11a_bump_chart.pdf}
 \caption{SHAP-vs-LIME ilk-10 sıralama karşılaştırması (bump chart), LightGBM; ilgili ilk-15 sıralamalar Tablo~\ref{tab:top15}'te listelenmiştir.}
 \label{fig:f11a}
-\end{figure}
+\end{figure*}
 
 \begin{figure}[!t]
 \centering
@@ -1680,7 +1690,8 @@ prosedürü altında sıfırdan istatistiksel olarak ayırt edilemez (\%95 GA
 [$-$0.0001, +0.0016]; Bölüm~\ref{sec:results}-E) --- yine de
 eğitim-tohumu-varyansı kontrolü (Bölüm~\ref{sec:results}-E), aynı marjın
 LightGBM'in kendi eğitim-çalıştırmadan-çalıştırmaya standart sapmasının
-(0.0003) 2.81 katı olduğunu gösterir; bu, belirli bir alternatif
+(tam hassasiyette 0.00028, yuvarlanmış 0.0003) 2.81 katı olduğunu
+gösterir; bu, belirli bir alternatif
 açıklamayı (marjın LightGBM'in eğitim rastgeleliğinin bir yapaylığı
 olduğunu) eler, ama bunun bu belirli test bölümünün ötesine genellediğini
 kurmaz. Bu çalışmada model

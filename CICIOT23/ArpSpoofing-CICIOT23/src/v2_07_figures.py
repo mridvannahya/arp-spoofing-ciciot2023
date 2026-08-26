@@ -280,10 +280,9 @@ def fig11_shap_lime_bump_and_stability(winner):
     summ = pd.read_csv(TABLES_DIR / "v2_lime_stability_summary.csv", index_col=0)
     mean_j = summ.loc["ortalama_jaccard_kararliligi", "deger"]
 
-    fig, ax = plt.subplots(1, 1, figsize=(DOUBLE_COL_IN, 7.6))
+    fig, ax = plt.subplots(1, 1, figsize=(DOUBLE_COL_IN, 4.6))
     _bump_chart(ax, sub, "shap_sira", "lime_sira", "SHAP rank", "LIME rank", top_shap, top_lime)
-    ax.text(0, -0.045, f"(a) SHAP vs. LIME ({winner}) top-10 ranking", ha="left", va="top", fontsize=8, transform=ax.transAxes)
-    fig.tight_layout(rect=[0, 0.02, 1, 1])
+    fig.tight_layout()
     save_both(fig, str(FIGURES_DIR / "fig11a_bump_chart"))
     plt.close(fig)
 
@@ -292,8 +291,7 @@ def fig11_shap_lime_bump_and_stability(winner):
     ax_stab.axvline(mean_j, color="#D55E00", lw=1.3)
     ax_stab.set_xlabel("Top-5 Jaccard overlap\nacross 20 LIME seeds")
     ax_stab.set_ylabel("Number of instances")
-    ax_stab.text(0, -0.30, "(b) LIME seed-stability", ha="left", va="top", fontsize=8, transform=ax_stab.transAxes)
-    fig2.tight_layout(rect=[0, 0.06, 1, 1])
+    fig2.tight_layout()
     save_both(fig2, str(FIGURES_DIR / "fig11b_stability"))
     plt.close(fig2)
     print("Fig11 saved.", flush=True)
