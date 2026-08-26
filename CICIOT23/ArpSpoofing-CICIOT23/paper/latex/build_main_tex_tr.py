@@ -251,9 +251,22 @@ bulguları Bölüm~\ref{sec:related}'de incelenen literatüre karşı
 konumlandırır ve bu çalışmanın sınırlılıklarını belirtir.
 Bölüm~\ref{sec:conclusion} sonuçlandırır."""
 
-for para in (intro1, intro2, intro3, intro4):
+for para in (intro1, intro2, intro3):
     p(cp(para))
     p()
+
+p(cp(r"""Somut olarak, bu çalışmanın katkıları şunlardır:"""))
+p(r"\begin{itemize}")
+p(r"\item bölme-öncesi tekilleştirme, tam-yinelenen-satır eğitim-test sızıntısını yapısal olarak imkânsız kılar; sıfır kalan bölümler-arası örtüşme, varsayılmak yerine doğrudan doğrulanır (Bölüm~\ref{sec:method}A--B, Bölüm~\ref{sec:results}A);")
+p(r"\item eşit, yayımlanmış bir hiperparametre-arama bütçesi, karşılaştırılan dört ağaç-topluluğu ailesinin tümüne özdeş biçimde uygulanır, sağlamlık için ikinci bağımsız bir örnekleyici tohumu altında tekrarlanır (Bölüm~\ref{sec:method}F, Bölüm~\ref{sec:results}D--E);")
+p(r"\item test bölümü, model seçimi için bir kez açılır; kazanan konfigürasyon eşleştirilmiş-bootstrap güven aralığıyla doğrulanır ve eğitim-tohumu varyansı, bu dondurulmuş konfigürasyon altında 20 ek yeniden-eğitimle ayrıca ölçülür (Bölüm~\ref{sec:method}A, G, Bölüm~\ref{sec:results}E);")
+p(r"\item kazanan modelin açıklaması, matematiksel olarak birbirinden bağımsız iki yöntem (SHAP ve LIME) arasında çapraz kontrol edilir; LIME'ın kendi tohumdan-tohuma kararlılığı varsayılmak yerine ölçülür ve ikinci-sıradaki modele karşı ayrıca bir çapraz-model SHAP kontrolü yapılır (Bölüm~\ref{sec:method}H, Bölüm~\ref{sec:results}G);")
+p(r"\item model boyutu, eğitim süresi ve çıkarım gecikmesi, karşılaştırılan altı modelin tümü için her doğruluk ölçütünün yanında raporlanır; Bölüm~\ref{sec:related}B'nin belirttiğine göre bu, Tablo~\ref{tab:related}'de incelenen en yakın önceki çalışmaların hiçbirinde raporlanmamıştır (Tablo~\ref{tab:finaltest}, Bölüm~\ref{sec:results}E).")
+p(r"\end{itemize}")
+p()
+
+p(cp(intro4))
+p()
 
 # ------------------------------------------------------------ BÖLÜM II
 p(r"\section{İlgili Çalışmalar}\label{sec:related}")
@@ -786,7 +799,8 @@ p(r"\subsection{Öznitelik Mühendisliği}")
 iiid1 = r"""Aday mühendislik öznitelikleri, ARP-spoofing davranışına dair alan
 hipotezlerinden (akış-boyutu varyasyon katsayısı, akış-başına bir
 taban çizgisine göre TTL sapması, ARP trafiğinin eşzamanlı DHCP
-etkinliğinden yalıtılması ve diğerleri) önerilmiş ve herhangi bir model
+etkinliğinden yalıtılması, ve benzerleri) önerilmiştir --- altı adayın
+tam listesi Bölüm~\ref{sec:results}B'de adlarıyla verilmiştir --- ve herhangi bir model
 kurulmadan önce dört önceden ilan edilmiş eşiğe karşı taranmıştır: ikili
 etikete karşı en az 0.15 mutlak Cliff's delta, en az 0.01 karşılıklı
 bilgi, halihazırda var olan herhangi bir öznitelikle 0.95'in altında

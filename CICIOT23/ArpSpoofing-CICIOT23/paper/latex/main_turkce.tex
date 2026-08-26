@@ -187,6 +187,15 @@ cevaba götüren her kararı gerekçelendirmek, ölçmek ve açıklamaktır ---
 kanıt gerektirdiğinde, istatistiksel olarak ayırt edilebilir bir farkın
 işlevsel olarak küçük olduğunu kabul etmek dahil.
 
+Somut olarak, bu çalışmanın katkıları şunlardır:
+\begin{itemize}
+\item bölme-öncesi tekilleştirme, tam-yinelenen-satır eğitim-test sızıntısını yapısal olarak imkânsız kılar; sıfır kalan bölümler-arası örtüşme, varsayılmak yerine doğrudan doğrulanır (Bölüm~\ref{sec:method}-A--B, Bölüm~\ref{sec:results}-A);
+\item eşit, yayımlanmış bir hiperparametre-arama bütçesi, karşılaştırılan dört ağaç-topluluğu ailesinin tümüne özdeş biçimde uygulanır, sağlamlık için ikinci bağımsız bir örnekleyici tohumu altında tekrarlanır (Bölüm~\ref{sec:method}-F, Bölüm~\ref{sec:results}-D--E);
+\item test bölümü, model seçimi için bir kez açılır; kazanan konfigürasyon eşleştirilmiş-bootstrap güven aralığıyla doğrulanır ve eğitim-tohumu varyansı, bu dondurulmuş konfigürasyon altında 20 ek yeniden-eğitimle ayrıca ölçülür (Bölüm~\ref{sec:method}-A, G, Bölüm~\ref{sec:results}-E);
+\item kazanan modelin açıklaması, matematiksel olarak birbirinden bağımsız iki yöntem (SHAP ve LIME) arasında çapraz kontrol edilir; LIME'ın kendi tohumdan-tohuma kararlılığı varsayılmak yerine ölçülür ve ikinci-sıradaki modele karşı ayrıca bir çapraz-model SHAP kontrolü yapılır (Bölüm~\ref{sec:method}-H, Bölüm~\ref{sec:results}-G);
+\item model boyutu, eğitim süresi ve çıkarım gecikmesi, karşılaştırılan altı modelin tümü için her doğruluk ölçütünün yanında raporlanır; Bölüm~\ref{sec:related}-B'nin belirttiğine göre bu, Tablo~\ref{tab:related}'de incelenen en yakın önceki çalışmaların hiçbirinde raporlanmamıştır (Tablo~\ref{tab:finaltest}, Bölüm~\ref{sec:results}-E).
+\end{itemize}
+
 Bu makalenin geri kalanı şu şekilde düzenlenmiştir. Bölüm~\ref{sec:related},
 bu çalışmayı ARP spoofing tespiti, özellikle CICIoT2023, adil model
 karşılaştırma metodolojisi ve ağ güvenliğinde açıklanabilir yapay zekâ
@@ -684,7 +693,8 @@ kararsızlıktır.
 Aday mühendislik öznitelikleri, ARP-spoofing davranışına dair alan
 hipotezlerinden (akış-boyutu varyasyon katsayısı, akış-başına bir
 taban çizgisine göre TTL sapması, ARP trafiğinin eşzamanlı DHCP
-etkinliğinden yalıtılması ve diğerleri) önerilmiş ve herhangi bir model
+etkinliğinden yalıtılması, ve benzerleri) önerilmiştir --- altı adayın
+tam listesi Bölüm~\ref{sec:results}-B'de adlarıyla verilmiştir --- ve herhangi bir model
 kurulmadan önce dört önceden ilan edilmiş eşiğe karşı taranmıştır: ikili
 etikete karşı en az 0.15 mutlak Cliff's delta, en az 0.01 karşılıklı
 bilgi, halihazırda var olan herhangi bir öznitelikle 0.95'in altında

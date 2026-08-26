@@ -200,9 +200,22 @@ the same order. Section~\ref{sec:discussion} discusses why the winning architect
 positions the findings against the literature reviewed in Section~\ref{sec:related}, and
 states this study's limitations. Section~\ref{sec:conclusion} concludes."""
 
-for para in (intro1, intro2, intro3, intro4):
+for para in (intro1, intro2, intro3):
     p(cp(para))
     p()
+
+p(cp(r"""Concretely, this study's contributions are:"""))
+p(r"\begin{itemize}")
+p(r"\item pre-split deduplication that makes exact-duplicate train-test leakage structurally impossible by construction, with zero residual cross-partition overlap directly verified rather than assumed (Section~\ref{sec:method}A--B, Section~\ref{sec:results}A);")
+p(r"\item an equal, published hyperparameter-search budget applied identically across all four compared tree-ensemble families, repeated under a second independent sampler seed for robustness (Section~\ref{sec:method}F, Section~\ref{sec:results}D--E);")
+p(r"\item a test partition opened once for model selection, with the winning configuration validated by a paired-bootstrap confidence interval and its training-seed variance separately measured via 20 further retrainings under that frozen configuration (Section~\ref{sec:method}A, G, Section~\ref{sec:results}E);")
+p(r"\item the winning model's explanation cross-checked between two mathematically independent methods (SHAP and LIME), with LIME's own seed-to-seed stability measured rather than assumed and a further cross-model SHAP check against the runner-up (Section~\ref{sec:method}H, Section~\ref{sec:results}G);")
+p(r"\item model size, training time, and inference latency reported alongside every accuracy metric for all six compared models, a combination Section~\ref{sec:related}B notes as reported by none of the closely-compared prior studies surveyed in Table~\ref{tab:related} (Table~\ref{tab:finaltest}, Section~\ref{sec:results}E).")
+p(r"\end{itemize}")
+p()
+
+p(cp(intro4))
+p()
 
 # ------------------------------------------------------------ SECTION II
 p(r"\section{Related Work}\label{sec:related}")
@@ -706,7 +719,8 @@ p(r"\subsection{Feature Engineering}")
 iiid1 = r"""Candidate engineered features were proposed from domain hypotheses about
 ARP-spoofing behavior (flow-size coefficient of variation, TTL deviation
 from a per-flow baseline, isolation of ARP traffic from concurrent DHCP
-activity, and others) and screened against four pre-registered thresholds
+activity, among others) --- the complete set of six candidates is listed
+by name in Section~\ref{sec:results}B --- and screened against four pre-registered thresholds
 before any model was fit: an absolute Cliff's delta against the binary
 label of at least 0.15, a mutual information of at least 0.01, a maximum
 absolute Spearman correlation with any existing feature below 0.95 (to
