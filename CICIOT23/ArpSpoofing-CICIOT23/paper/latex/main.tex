@@ -312,7 +312,7 @@ Abd Elaziz et al.~\cite{ref11} & '25 & \textit{Front.\ Big Data}, Q not fully ve
 Asry et al.~\cite{ref12} & '25 & \textit{PLOS ONE}, Q2(JCR)\slash{}Q1(Scim.) & UNSW + CICIDS19 + CICIoT2023; minority & 3-fold; no & yes (compar.) & XGB\slash{}LGBM ens.; SHAP only & F1=0.936 \\[3pt]
 Mvah et al.~\cite{ref4} & '24 & \textit{Int.\ J.\ Inf.\ Secur.}, Q2 & n/a (non-ML); ARP defense & n/a & n/a & game-theoretic; n/a & n/a \\[3pt]
 Soltani et al.~\cite{ref6} & '26 & \textit{Neural Comput.\ Appl.}, Q1 & Unspec.\ mixed; ARP (bin.) & n/r & n/r & CRO-FS + MLP; none & n/r \\[3pt]
-\textbf{This study} & 2026 & --- & \textbf{CICIoT2023, pre-split-dedup.; ARP (bin.), 6-model audit} & \textbf{5-f.\ CV + 3-f.\ search $\times$ 2 seeds; yes, pre-split, 0\%, verified} & \textbf{3-way, w/ formulas} & \textbf{LGBM\slash{}XGB\slash{}Cat\slash{}RF (searched) + MLP\slash{}LR (ctrl); SHAP (2 models) + LIME + stability} & \textbf{F1=0.9190 [.9170,.9209]; 8.03\,MB; 7.1\,ms\slash{}1k} \\
+\textbf{This study} & '26 & --- & \textbf{CICIoT2023, pre-split-dedup.; ARP (bin.), 6-model audit} & \textbf{5-f.\ CV + 3-f.\ search $\times$ 2 seeds; yes, pre-split, 0\%, verified} & \textbf{3-way, w/ formulas} & \textbf{LGBM\slash{}XGB\slash{}Cat\slash{}RF (searched) + MLP\slash{}LR (ctrl); SHAP (2 models) + LIME + stability} & \textbf{F1=0.9190 [0.9170,0.9209]; 8.03\,MB; 7.1\,ms\slash{}1k} \\
 \bottomrule
 \end{tabular}
 \vspace{2pt}
@@ -1575,7 +1575,16 @@ the runner-up model, XGBoost, on the identical validation sample and
 feature-ranking method (Section~\ref{sec:method}-H). Agreement between LightGBM's and
 XGBoost's SHAP rankings is strong: Kendall's $\tau$ = 0.8920 ($p < 0.0001$),
 top-10 Jaccard = 0.6667 (Fig.~\ref{fig:f12}) --- markedly higher than either model's
-agreement with LIME on its own ranking. This distinguishes two different
+agreement with LIME on its own ranking. This is numerically the same
+rounded value as the cross-configuration top-10 Jaccard reported in
+Section~\ref{sec:results}-F for LightGBM's own hand-picked-vs-search-found
+comparison; with two 10-feature top-10 sets, 8 shared features out of a
+12-feature union is the only integer count that rounds to 0.6667, so
+this identical figure is a coincidence of the specific counts involved
+in each comparison, not evidence that the two comparisons --- one
+across two configurations of the same model family, the other across
+two independently-trained, architecturally-different models --- share
+any deeper relationship. This distinguishes two different
 explanations for this study's explainability findings: because two
 independently-trained, architecturally-distinct tree ensembles (different
 growth strategy, different regularization, different final

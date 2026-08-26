@@ -452,7 +452,7 @@ Abd Elaziz ve ark.~\cite{ref11} & '25 & \textit{Front.\ Big Data}, Ç tam doğr.
 Asry ve ark.~\cite{ref12} & '25 & \textit{PLOS ONE}, Ç2(JCR)\slash{}Ç1(Scim.) & UNSW + CICIDS19 + CICIoT2023; azınlık & 3-katlı; hayır & evet (karş.) & XGB\slash{}LGBM top.; yalnızca SHAP & F1=0.936 \\[3pt]
 Mvah ve ark.~\cite{ref4} & '24 & \textit{Int.\ J.\ Inf.\ Secur.}, Ç2 & yok (ML değil); ARP savunması & yok & yok & oyun-teorik; yok & yok \\[3pt]
 Soltani ve ark.~\cite{ref6} & '26 & \textit{Neural Comput.\ Appl.}, Ç1 & Karışık, belirsiz; ARP (ikili) & r/y & r/y & CRO-ÖS + MLP; yok & r/y \\[3pt]
-\textbf{Bu çalışma} & 2026 & --- & \textbf{CICIoT2023, bölme-öncesi-tekilleştirilmiş; ARP (ikili), 6-model denetimi} & \textbf{5-k.\ ÇD + 3-k.\ arama $\times$ 2 tohum; evet, bölme-öncesi, \%0, doğrulanmış} & \textbf{3-yönlü, formüllü} & \textbf{LGBM\slash{}XGB\slash{}Cat\slash{}RF (aranmış) + MLP\slash{}LR (kontrol); SHAP (2 model) + LIME + kararlılık} & \textbf{F1=0.9190 [.9170,.9209]; 8.03\,MB; 7.1\,ms\slash{}1k} \\
+\textbf{Bu çalışma} & '26 & --- & \textbf{CICIoT2023, bölme-öncesi-tekilleştirilmiş; ARP (ikili), 6-model denetimi} & \textbf{5-k.\ ÇD + 3-k.\ arama $\times$ 2 tohum; evet, bölme-öncesi, \%0, doğrulanmış} & \textbf{3-yönlü, formüllü} & \textbf{LGBM\slash{}XGB\slash{}Cat\slash{}RF (aranmış) + MLP\slash{}LR (kontrol); SHAP (2 model) + LIME + kararlılık} & \textbf{F1=0.9190 [0.9170,0.9209]; 8.03\,MB; 7.1\,ms\slash{}1k} \\
 \bottomrule
 \end{tabular}
 \vspace{2pt}
@@ -1774,7 +1774,16 @@ yöntemi üzerinde ayrıca hesaplanmıştır (Bölüm~\ref{sec:method}H). LightG
 ve XGBoost'un SHAP sıralamaları arasındaki uyuşma güçlüdür: Kendall $\tau$
 = 0.8920 ($p < 0.0001$), ilk-10 Jaccard = 0.6667 (Şekil~\ref{fig:f12}) ---
 her iki modelin kendi sıralamasında LIME ile uyuşmasından belirgin
-biçimde daha yüksek. Bu, bu çalışmanın açıklanabilirlik bulguları için
+biçimde daha yüksek. Bu, Bölüm~\ref{sec:results}F'de LightGBM'in kendi
+elle-seçilmiş-vs-arama-bulunmuş karşılaştırması için raporlanan
+çapraz-konfigürasyon ilk-10 Jaccard'ıyla sayısal olarak aynı yuvarlanmış
+değerdir; iki adet 10-öznitelikli ilk-10 kümesiyle, 12-özniteliklik bir
+birleşim üzerinden 8 paylaşılan öznitelik, 0.6667'ye yuvarlanan tek tam
+sayı sayımıdır, bu nedenle bu özdeş rakam her karşılaştırmadaki belirli
+sayımların bir rastlantısıdır, iki karşılaştırmanın --- biri aynı model
+ailesinin iki konfigürasyonu genelinde, diğeri bağımsız olarak
+eğitilmiş, mimari olarak farklı iki model genelinde --- daha derin bir
+ilişki paylaştığının kanıtı değildir. Bu, bu çalışmanın açıklanabilirlik bulguları için
 iki farklı açıklamayı ayırt eder: bağımsız olarak eğitilmiş, mimari
 olarak farklı iki ağaç topluluğu (farklı büyüme stratejisi, farklı
 düzenlileştirme, farklı nihai hiperparametreler) yüksek derecede benzer
