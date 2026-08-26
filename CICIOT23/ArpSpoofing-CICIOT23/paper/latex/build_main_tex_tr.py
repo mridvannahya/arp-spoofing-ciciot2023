@@ -906,9 +906,9 @@ nedenle bu aramanın parçası değildir: aramanın amacı, kazanan model için
 gerçekçi her \textit{adaya} kendi en iyi konfigürasyonu için eşit derecede
 adil bir şans vermektir ve Bölüm~\ref{sec:results}D'nin
 tek-konfigürasyonlu sonuçları, ikisinin de dört ağaç topluluğunun
-yeterince altında kaldığını (lojistik regresyon F1'de bir büyüklük
-mertebesi kadar, MLP daha küçük ama yine de belirleyici bir farkla)
-zaten göstermektedir; bu nedenle olası hiçbir hiperparametre
+yeterince altında kaldığını (lojistik regresyon F1'de yaklaşık 0.39
+kadar, 0.5279'a karşı 0.9157, MLP daha küçük ama yine de belirleyici bir
+farkla) zaten göstermektedir; bu nedenle olası hiçbir hiperparametre
 yeniden-ayarlaması sıralamayı değiştirmeyecektir; ikisi de bu çalışma
 boyunca sabit-konfigürasyonlu \textit{kontroller} --- kasıtlı olarak zayıf
 bir doğrusal sınır ve kasıtlı olarak ayarlanmamış doğrusal-olmayan bir
@@ -1915,7 +1915,7 @@ kontrol olarak dahil edilen lojistik regresyon (Bölüm~\ref{sec:method}F),
 yalnızca 0.5320'lik bir test F1'ine ulaşır, kazanan modelin 0.9190'ının
 \%58'inden azı; dört ağaç topluluğunun her biri birbirinin 0.0092 F1
 içinde kümelenir (0.9098--0.9190), herhangi birini lojistik regresyondan
-ayıran $\geq$0.37'lik farktan bir büyüklük mertebesi daha dar, ve MLP'nin
+ayıran $\geq$0.37'lik farktan bir büyüklük mertebesinden de daha dar, ve MLP'nin
 0.9011'inin de rahatça önünde --- ağaç-yapılı olmayan ikinci, doğrusal
 olmayan bir mimari, her ağaç topluluğunun en az 0.0087 F1 gerisinde
 kalan. Bu örüntü --- ``herhangi bir ağaç topluluğu'' ile kasıtlı olarak

@@ -719,8 +719,8 @@ not part of this search, for a reason distinct from cost: the search's
 purpose is to give every realistic \textit{candidate} for the winning model an
 equally fair chance at its best configuration, and Section~\ref{sec:results}-D's
 single-configuration results already show both sit far enough below the
-four tree ensembles (logistic regression by an order of magnitude in F1,
-the MLP by a smaller but still-decisive margin) that no plausible
+four tree ensembles (logistic regression by roughly 0.39 F1, 0.5279 vs.\
+0.9157, the MLP by a smaller but still-decisive margin) that no plausible
 hyperparameter re-tuning would change the ranking; both are retained
 throughout this study as fixed-configuration \textit{controls} --- a deliberately
 weak linear boundary and a deliberately un-tuned nonlinear alternative ---
@@ -1633,8 +1633,8 @@ family} wins at all. Logistic regression --- included throughout this
 study as a deliberately weak, linear-boundary control (Section~\ref{sec:method}-F) ---
 attains a test F1 of only 0.5320, less than 58\% of the winning model's
 0.9190; every one of the four tree ensembles clusters within 0.0092 F1
-of each other (0.9098--0.9190), an order of magnitude tighter than the
-$\geq$0.37 gap separating any of them from logistic regression, and
+of each other (0.9098--0.9190), more than an order of magnitude tighter
+than the $\geq$0.37 gap separating any of them from logistic regression, and
 comfortably ahead of the MLP's 0.9011 as well --- a second, nonlinear
 architecture that is not tree-structured, and which trails every tree
 ensemble by at least 0.0087 F1. This pattern --- near-total separation
