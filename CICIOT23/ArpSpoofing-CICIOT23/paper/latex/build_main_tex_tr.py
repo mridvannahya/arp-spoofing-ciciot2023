@@ -922,7 +922,9 @@ kurulmuştur; sabit tutulan her parametre açıkça gerekçelendirilmiş ve
 dengelenemeyen tek mimari asimetri (LightGBM'in yaprak-sayısı
 parametresinin diğer ailelerin varsayılan büyüme stratejileri altında
 doğrudan bir karşılığı yoktur) gizlenmek yerine belirtilmiştir
-(Tablo~\ref{tab:hpsearch}, Bölüm~\ref{sec:results}D). 40-deneme rakamının kendisi mutlak anlamda optimal ya da yeterli bir bütçe
+(Tablo~\ref{tab:hpsearch}, Bölüm~\ref{sec:results}D; taranan parametre başına
+tam aralıklar ve dağılımlar Tablo~\ref{tab:searchspace}'te, Ek~\ref{app:hp}'te
+verilmiştir). 40-deneme rakamının kendisi mutlak anlamda optimal ya da yeterli bir bütçe
 olarak iddia edilmemektedir --- bu çalışmanın yaptığı iddia daha dardır:
 bütçe, dört ağaç-topluluğu ailesinin tümüne özdeş ve bağımsız biçimde
 uygulanmıştır, böylece hiçbir ailenin sıralaması diğerinden daha büyük bir
@@ -1427,7 +1429,9 @@ ulaşmıştır (0.9190, \%95 GA [0.9170, 0.9209]), XGBoost'un (0.9182,
 [0.9161, 0.9202]), CatBoost'un (0.9165, [0.9145, 0.9185]) ve Random
 Forest'ın (0.9098, [0.9076, 0.9119]) hemen önünde; MLP (0.9011, [0.8989,
 0.9034]) ve lojistik regresyon (0.5320, [0.5276, 0.5362]), bu çalışmadaki
-her önceki karşılaştırmayla tutarlı geniş bir farkla geride kalmıştır."""
+her önceki karşılaştırmayla tutarlı geniş bir farkla geride kalmıştır. Her
+modelin nihai konfigürasyonunun tam parametre değerleri
+Tablo~\ref{tab:finalconfigs}'te, Ek~\ref{app:hp}'te verilmiştir."""
 
 ive3 = r"""LightGBM'e karşı eşleştirilmiş bootstrap farkları (Tablo~\ref{tab:pairdiff})
 marjın --- \%95 GA sıfırı dışlıyor --- Random Forest'a (+0.0092, [+0.0079,
@@ -2270,6 +2274,115 @@ p()
 # taşındı (ayrı ek materyal PDF'i). Değişiklik Günlüğü + Boşluk
 # Doğrulama Skoru paper/arsiv/eski_ek_B_changelog_ve_gap_score.md'ye
 # arşivlendi, hiçbir yerde yayınlanmıyor. Bkz. AJAN_PROMPT_v2_TAM.md Görev B.
+
+# ------------------------------------------------------------- EK A (P0-3)
+p(r"\clearpage")
+p(r"\appendices")
+p(r"\section{Hiperparametre Arama Uzayı ve Nihai Konfigürasyonlar}\label{app:hp}")
+
+appa_intro_tr = r"""Tablo~\ref{tab:searchspace}, dört ağaç-topluluğu ailesinin
+her biri için (Bölüm~\ref{sec:method}F) taranan Optuna TPE arama uzayını listeler;
+aşağıdaki her dağılım ve sınır doğrudan arama betiğinden okunmuştur ve
+seed=42 ile seed=43 çalışmaları arasında özdeştir (Bölüm~\ref{sec:results}D).
+Tablo~\ref{tab:finalconfigs}, bu çalışmada raporlanan her model için ortaya
+çıkan parametre değerlerini listeler: dört ağaç topluluğunun her biri için
+nihai olarak benimsenen arama-ile-bulunmuş konfigürasyon
+(Bölüm~\ref{sec:results}D--E), lojistik regresyon ve MLP için sabit kontrol olarak
+kullanılan elle-seçilmiş konfigürasyon, ve Bölüm~\ref{sec:results}E ikisini doğrudan
+karşılaştırdığı için, LightGBM'in arama-ile-bulunmuş konfigürasyonunun
+yanında kendi elle-seçilmiş konfigürasyonu."""
+
+p(cp(appa_intro_tr))
+p()
+
+p(r"""\begin{table*}[!t]
+\centering
+\caption{Optuna TPE Arama Uzayı, Dört Ağaç-Topluluğu Ailesi (40 Deneme, 3-Katlamalı ÇD, Seed=42/43)}
+\label{tab:searchspace}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Parametre & LightGBM & XGBoost & CatBoost & Random Forest \\
+\midrule
+n\_estimators / iterations & tam[100,400] & tam[100,400] & tam[100,400] & tam[100,400] \\
+learning\_rate & log[0.01,0.2] & log[0.01,0.2] & log[0.01,0.2] & --- \\
+max\_depth / depth & tam[3,15] & tam[3,12] & tam[3,10] & tam[5,30] \\
+num\_leaves & tam[15,255] & --- & --- & --- \\
+min\_child\_samples & tam[5,100] & --- & --- & --- \\
+min\_child\_weight & --- & tam[1,20] & --- & --- \\
+subsample & [0.6,1.0] & [0.6,1.0] & [0.6,1.0] & --- \\
+colsample\_bytree & [0.6,1.0] & [0.6,1.0] & --- & --- \\
+reg\_alpha & log[1e-8,10] & log[1e-8,10] & --- & --- \\
+reg\_lambda & log[1e-8,10] & log[1e-8,10] & --- & --- \\
+l2\_leaf\_reg & --- & --- & log[1.0,20.0] & --- \\
+random\_strength & --- & --- & log[1e-8,10] & --- \\
+border\_count & --- & --- & tam[32,255] & --- \\
+rsm & --- & --- & [0.6,1.0] & --- \\
+min\_samples\_split & --- & --- & --- & tam[2,20] \\
+min\_samples\_leaf & --- & --- & --- & tam[1,20] \\
+max\_features & --- & --- & --- & [0.3,1.0] \\
+max\_samples & --- & --- & --- & [0.5,1.0] \\
+min\_impurity\_decrease & --- & --- & --- & [0.0,0.01] \\
+criterion & --- & --- & --- & \{gini,entropy,log\_loss\} \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+
+{\footnotesize ``tam'' tamsayı-değerli bir öneriyi, ``log'' log-uniform
+sürekli bir öneriyi, ve işaretsiz bir parantez uniform-sürekli bir
+öneriyi belirtir; \texttt{---} ilgili ailenin taramadığı bir parametreyi
+işaretler. Her aile ve her deneme için sabit tutulan, kapasite değil
+tekrarlanabilirlik ya da hesaplama uygulanabilirliği gerekçesiyle:
+\texttt{random\_state} (denemenin kendi arama tohumu, 42 veya 43),
+\texttt{n\_jobs}\slash\texttt{thread\_count}\,=\,$-1$. Ayrıca sabit
+tutulan: LightGBM \texttt{verbosity}\,=\,$-1$; XGBoost
+\texttt{tree\_method}\,=\,\texttt{hist}, \texttt{eval\_metric}\,=\,\texttt{logloss};
+CatBoost \texttt{bootstrap\_type}\,=\,\texttt{Bernoulli}, \texttt{verbose}\,=\,0;
+Random Forest \texttt{bootstrap}\,=\,\texttt{True}. LightGBM'in
+\texttt{num\_leaves} parametresi, diğer üç ailenin varsayılan büyüme
+stratejileri altında doğrudan bir karşılığı olmayan tek mimari
+eksendir (Bölüm~\ref{sec:results}D).}
+\end{table*}
+""")
+
+p(r"\FloatBarrier")
+
+p(r"""\begin{table*}[!t]
+\centering
+\caption{Bu Çalışmada Raporlanan Her Model İçin Nihai Konfigürasyonlar (Parametreler ve Karar Eşiği)}
+\label{tab:finalconfigs}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{10.8cm}c@{}}
+\toprule
+Model (konfigürasyon) & Kaynak & Parametreler & Eşik \\
+\midrule
+LightGBM (nihai) & arama-ile-bulunmuş & n\_estimators=375, learning\_rate=0.0988, num\_leaves=207, max\_depth=13, min\_child\_samples=68, subsample=0.9998, colsample\_bytree=0.7145, reg\_alpha=0.0308, reg\_lambda=2.69e-06 & 0.4307 \\
+LightGBM (elle-seçilmiş) & elle-seçilmiş & num\_leaves=127, learning\_rate=0.1, n\_estimators=200 & 0.4712 \\
+XGBoost (nihai) & arama-ile-bulunmuş & n\_estimators=336, learning\_rate=0.1033, max\_depth=12, min\_child\_weight=6, subsample=0.8347, colsample\_bytree=0.6854, reg\_alpha=6.15e-07, reg\_lambda=0.5565 & 0.4571 \\
+CatBoost (nihai) & arama-ile-bulunmuş & iterations=332, learning\_rate=0.1684, depth=10, l2\_leaf\_reg=5.1505, subsample=0.8486, random\_strength=2.73e-07, border\_count=177, rsm=0.8672 & 0.4391 \\
+Random Forest (nihai) & arama-ile-bulunmuş & n\_estimators=204, max\_depth=15, min\_samples\_split=13, min\_samples\_leaf=1, max\_features=0.6166, max\_samples=0.9979, min\_impurity\_decrease=1.92e-05, criterion=log\_loss & 0.3914 \\
+Lojistik Regresyon (nihai) & elle-seçilmiş kontrol & C=100 & 0.3696 \\
+MLP (nihai) & elle-seçilmiş kontrol & hidden\_layer\_sizes=(64,32,16) & 0.4598 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+
+{\footnotesize ``Nihai,'' her modelin Tablo~\ref{tab:finaltest}'e (Bölüm~\ref{sec:results}E)
+taşıdığı konfigürasyondur. LightGBM'in elle-seçilmiş satırı,
+Bölüm~\ref{sec:results}E'nin eşleştirilmiş-bootstrap kararında
+nihai satırıyla karşılaştırılan satırdır; bu karşılaştırma ve
+Bölüm~\ref{sec:results}F'nin duyarlılık kontrolü dışında
+raporlanan hiçbir sonuçta kendisi kullanılmaz. Tablo~\ref{tab:searchspace}'in
+notunda listelenen tüm sabit-tutulan parametreler burada da aynen
+geçerlidir. Her eşik, o satırın kendi konfigürasyonu altında doğrulama
+bölümünde F1-optimal değerdir (Bölüm~\ref{sec:results}E, \ref{sec:results}C).}
+\end{table*}
+""")
+
+p(r"\FloatBarrier")
+
 # --------------------------------------------------------------- KAYNAKLAR
 # NOT: Kaynakça, akademik gelenek gereği özgün (İngilizce) dilinde
 # bırakılmıştır; içerik ve sıra build_main_tex.py'deki İngilizce sürümle
