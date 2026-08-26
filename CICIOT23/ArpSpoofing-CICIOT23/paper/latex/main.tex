@@ -572,9 +572,10 @@ feature-selection decision in this paper.
 \textbf{Cliff's delta}, a rank-based, distribution-free effect size, is
 computed from the Mann--Whitney $U$ statistic between a feature's values
 in the two classes ($a$: benign, $b$: attack, sizes $n_a$, $n_b$):
-\begin{equation*}
-\hat{\delta} = \frac{2U}{n_a n_b} - 1 \in [-1, 1],\tag{i}
-\end{equation*}
+\begin{equation}
+\hat{\delta} = \frac{2U}{n_a n_b} - 1 \in [-1, 1],
+\label{eq:eq1}
+\end{equation}
 with $|\hat\delta|$ conventionally interpreted as negligible ($<0.147$),
 small ($<0.33$), medium ($<0.474$), or large ($\geq 0.474$)~\cite{ref31,ref32}. Unlike a
 difference in means or medians, $\hat\delta$ is sensitive to a
@@ -583,17 +584,19 @@ signal a median-only comparison misses (Section~\ref{sec:results}-G).
 
 \textbf{Wasserstein-1 distance} (earth mover's distance) between two
 one-dimensional empirical distributions $F_a, F_b$ is
-\begin{equation*}
-W_1(F_a, F_b) = \int_{-\infty}^{\infty} |F_a(x) - F_b(x)|\, dx,\tag{ii}
-\end{equation*}
+\begin{equation}
+W_1(F_a, F_b) = \int_{-\infty}^{\infty} |F_a(x) - F_b(x)|\, dx,
+\label{eq:eq2}
+\end{equation}
 used alongside Cliff's delta in the error-pattern analysis (Section~\ref{sec:results}-G)
 as a second, differently-scaled effect-size measure of the same
 distributional shift.
 
 \textbf{Mutual information} between a feature $X$ and the binary label $Y$,
-\begin{equation*}
-I(X;Y) = \sum_{y \in \{0,1\}} \int p(x,y) \log\frac{p(x,y)}{p(x)p(y)}\, dx,\tag{iii}
-\end{equation*}
+\begin{equation}
+I(X;Y) = \sum_{y \in \{0,1\}} \int p(x,y) \log\frac{p(x,y)}{p(x)p(y)}\, dx,
+\label{eq:eq3}
+\end{equation}
 is estimated with a $k$-nearest-neighbor entropy estimator ($k=3$)~\cite{ref33},
 chosen because it does not require discretizing continuous features into
 bins, at the cost of the instability on near-constant variables noted
@@ -647,9 +650,10 @@ implementations (XGBoost, LightGBM, CatBoost), and a multilayer
 perceptron (three hidden layers of 64, 32, and 16 units). All are additive or averaging ensembles of decision functions
 except logistic regression, which is included as a deliberately weak,
 linear-boundary control:
-\begin{equation*}
-P(y{=}1\mid x) = \sigma(w^\top x + b), \qquad \sigma(z)=\frac{1}{1+e^{-z}},\tag{1}
-\end{equation*}
+\begin{equation}
+P(y{=}1\mid x) = \sigma(w^\top x + b), \qquad \sigma(z)=\frac{1}{1+e^{-z}},
+\label{eq:eq4}
+\end{equation}
 fit by minimizing the log-loss $L(y,p) = -[y\log p + (1-y)\log(1-p)]$.
 
 \subsubsection{Gradient Boosting}
@@ -660,21 +664,24 @@ current ensemble's predictions. In the second-order (Newton) formulation
 used by XGBoost~\cite{ref27} and, with modification, by LightGBM~\cite{ref28} and
 CatBoost~\cite{ref29}, the loss at step $t$ is approximated by its Taylor
 expansion to second order,
-\begin{equation*}
-\mathcal{L}^{(t)} \approx \sum_i \left[g_i f_t(x_i) + \tfrac12 h_i f_t(x_i)^2\right] + \Omega(f_t),\tag{2}
-\end{equation*}
+\begin{equation}
+\mathcal{L}^{(t)} \approx \sum_i \left[g_i f_t(x_i) + \tfrac12 h_i f_t(x_i)^2\right] + \Omega(f_t),
+\label{eq:eq5}
+\end{equation}
 where $g_i,h_i$ are the first and second derivatives of the loss at the
 current prediction and $\Omega$ is an explicit regularization term on
 tree complexity. For a fixed tree structure, the loss-minimizing weight
 of leaf $j$ has the closed form
-\begin{equation*}
-w_j^{*} = -\frac{G_j}{H_j+\lambda},\tag{3}
-\end{equation*}
+\begin{equation}
+w_j^{*} = -\frac{G_j}{H_j+\lambda},
+\label{eq:eq6}
+\end{equation}
 ($G_j,H_j$: the summed gradients/Hessians of examples routed to leaf
 $j$), and the gain of a candidate split is
-\begin{equation*}
-\text{Gain} = \tfrac12\!\left[\tfrac{G_L^2}{H_L+\lambda} + \tfrac{G_R^2}{H_R+\lambda} - \tfrac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right] - \gamma.\tag{4}
-\end{equation*}
+\begin{equation}
+\text{Gain} = \tfrac12\!\left[\tfrac{G_L^2}{H_L+\lambda} + \tfrac{G_R^2}{H_R+\lambda} - \tfrac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right] - \gamma.
+\label{eq:eq7}
+\end{equation}
 XGBoost grows trees depth-wise and evaluates this gain over a
 histogram-binned approximation of each feature for tractability at this
 dataset's scale. LightGBM instead grows leaf-wise --- at each step
@@ -699,9 +706,10 @@ faster inference.
 resample of the training data with a random feature subset considered at
 each split. For $B$ trees of equal variance $\sigma^2$ and pairwise
 correlation $\rho$, the variance of the ensemble's average prediction is
-\begin{equation*}
-\text{Var}(\bar f) = \rho\sigma^2 + \frac{1-\rho}{B}\sigma^2\tag{5}
-\end{equation*}
+\begin{equation}
+\text{Var}(\bar f) = \rho\sigma^2 + \frac{1-\rho}{B}\sigma^2
+\label{eq:eq8}
+\end{equation}
 : averaging drives the second term toward zero as $B$ grows, but the first
 term, governed entirely by inter-tree correlation, is a floor that
 averaging alone cannot remove --- the role of per-split feature
@@ -869,9 +877,10 @@ The winning model is explained with two methods chosen for being
 mathematically independent of one another, so that agreement between
 them is evidence against either being a method-specific artifact. SHAP
 \cite{ref21} assigns each feature $j$ a Shapley value
-\begin{equation*}
-\phi_j = \sum_{S \subseteq F\setminus\{j\}} \frac{|S|!\,(|F|-|S|-1)!}{|F|!}\left[f_x(S\cup\{j\}) - f_x(S)\right]\tag{6}
-\end{equation*}
+\begin{equation}
+\phi_j = \sum_{S \subseteq F\setminus\{j\}} \frac{|S|!\,(|F|-|S|-1)!}{|F|!}\left[f_x(S\cup\{j\}) - f_x(S)\right]
+\label{eq:eq9}
+\end{equation}
 --- its average marginal contribution across every possible ordering of the
 remaining features --- the unique allocation satisfying local accuracy (the
 explanation sums exactly to the model's output), missingness (an absent
@@ -880,9 +889,10 @@ attribution cannot decrease if its marginal contribution to the model
 does not decrease). For tree ensembles, TreeSHAP computes these values
 exactly, in polynomial rather than exponential time, by exploiting the
 tree structure directly. LIME~\cite{ref22} instead fits a local surrogate,
-\begin{equation*}
-\xi(x) = \arg\min_{g \in G} \mathcal{L}(f,g,\pi_x) + \Omega(g),\tag{7}
-\end{equation*}
+\begin{equation}
+\xi(x) = \arg\min_{g \in G} \mathcal{L}(f,g,\pi_x) + \Omega(g),
+\label{eq:eq10}
+\end{equation}
 where $g$ is a simple (linear) model fit to random perturbations of $x$,
 weighted by a proximity kernel $\pi_x$, and $\Omega$ penalizes surrogate
 complexity. Because LIME's perturbation sampling is stochastic, its

@@ -2477,13 +2477,19 @@ p(r"\end{document}")
 
 final_text = "\n".join(W) + "\n"
 
-# İngilizce sürümle özdeş: "$$ ... \eqno{(N)} $$" (plain-TeX display+eqno)
-# yapısını amsmath-güvenli "\begin{equation*} ... \tag{N} \end{equation*}"
-# biçimine dönüştür.
+# İngilizce sürümle özdeş (P2-1): "$$ ... \eqno{(N)} $$" yapısını gerçek,
+# otomatik-numaralı "\begin{equation}\label{eq:eqK}...\end{equation}"
+# biçimine dönüştür, böylece (daha önce roman (i)-(iii) ve arabik (1)-(7)
+# karışımı olan) her denklem, belgedeki gerçek fiziksel görünme sırasına
+# göre kesintisiz (1)-(10) olarak numaralanır; K bu eşleşmenin belgedeki
+# 1-tabanlı sırasıdır. Orijinal \eqno{(...)} değeri artık numaralama için
+# kullanılmaz.
+_eq_counter = [0]
 def _eq_repl(m):
+    _eq_counter[0] += 1
     body = m.group(1).strip()
-    num = m.group(2).strip("()")
-    return r"\begin{equation*}" + "\n" + body + r"\tag{" + num + "}" + "\n" + r"\end{equation*}"
+    label = f"eq:eq{_eq_counter[0]}"
+    return r"\begin{equation}" + "\n" + body + "\n" + r"\label{" + label + "}" + "\n" + r"\end{equation}"
 
 final_text = re.sub(
     r"\$\$(.*?)\\eqno\{(\((?:\d+|[ivx]+)\))\}\$\$",

@@ -640,9 +640,10 @@ tutarlı biçimde.
 büyüklüğüdür, iki sınıftaki ($a$: zararsız, $b$: saldırı, boyutlar
 $n_a$, $n_b$) bir özniteliğin değerleri arasındaki Mann--Whitney $U$
 istatistiğinden hesaplanır:
-\begin{equation*}
-\hat{\delta} = \frac{2U}{n_a n_b} - 1 \in [-1, 1],\tag{i}
-\end{equation*}
+\begin{equation}
+\hat{\delta} = \frac{2U}{n_a n_b} - 1 \in [-1, 1],
+\label{eq:eq1}
+\end{equation}
 $|\hat\delta|$ geleneksel olarak ihmal edilebilir ($<0.147$), küçük
 ($<0.33$), orta ($<0.474$) veya büyük ($\geq 0.474$) olarak
 yorumlanır~\cite{ref31,ref32}. Ortalama veya medyanlardaki bir farktan
@@ -652,18 +653,20 @@ sinyali neden geri kazandığını açıklar (Bölüm~\ref{sec:results}-G).
 
 \textbf{Wasserstein-1 uzaklığı} (toprak-taşıma / earth mover's distance),
 iki tek-boyutlu ampirik dağılım $F_a, F_b$ arasında şudur:
-\begin{equation*}
-W_1(F_a, F_b) = \int_{-\infty}^{\infty} |F_a(x) - F_b(x)|\, dx,\tag{ii}
-\end{equation*}
+\begin{equation}
+W_1(F_a, F_b) = \int_{-\infty}^{\infty} |F_a(x) - F_b(x)|\, dx,
+\label{eq:eq2}
+\end{equation}
 hata-örüntüsü analizinde (Bölüm~\ref{sec:results}-G), aynı dağılımsal
 kaymanın ikinci, farklı ölçekli bir etki-büyüklüğü ölçüsü olarak Cliff's
 delta ile birlikte kullanılır.
 
 \textbf{Karşılıklı bilgi} (mutual information), bir öznitelik $X$ ile
 ikili etiket $Y$ arasında,
-\begin{equation*}
-I(X;Y) = \sum_{y \in \{0,1\}} \int p(x,y) \log\frac{p(x,y)}{p(x)p(y)}\, dx,\tag{iii}
-\end{equation*}
+\begin{equation}
+I(X;Y) = \sum_{y \in \{0,1\}} \int p(x,y) \log\frac{p(x,y)}{p(x)p(y)}\, dx,
+\label{eq:eq3}
+\end{equation}
 bir $k$-en-yakın-komşu entropi kestiricisiyle ($k=3$)~\cite{ref33}
 kestirilir; sürekli öznitelikleri kutulara ayırmayı gerektirmediği için
 seçilmiştir, bedeli yukarıda belirtilen neredeyse-sabit değişkenlerdeki
@@ -718,9 +721,10 @@ lojistik regresyon, random forest, üç gradyan-artırma uygulaması
 katman, 64, 32 ve 16 birim). Kasıtlı olarak zayıf, doğrusal-sınır bir
 kontrol olarak dahil edilen lojistik regresyon dışında hepsi karar
 fonksiyonlarının toplamsal veya ortalamalı topluluklarıdır:
-\begin{equation*}
-P(y{=}1\mid x) = \sigma(w^\top x + b), \qquad \sigma(z)=\frac{1}{1+e^{-z}},\tag{1}
-\end{equation*}
+\begin{equation}
+P(y{=}1\mid x) = \sigma(w^\top x + b), \qquad \sigma(z)=\frac{1}{1+e^{-z}},
+\label{eq:eq4}
+\end{equation}
 log-loss $L(y,p) = -[y\log p + (1-y)\log(1-p)]$'nin en aza indirilmesiyle
 uydurulur (fit edilir).
 
@@ -732,21 +736,24 @@ negatif gradyanına uydurarak toplamsal bir model $F_M(x) = \sum_{m=1}^M
 LightGBM~\cite{ref28} ve CatBoost~\cite{ref29} tarafından kullanılan
 ikinci-derece (Newton) formülasyonunda, adım $t$'deki kayıp, ikinci
 dereceye kadar Taylor açılımıyla yaklaşıklanır:
-\begin{equation*}
-\mathcal{L}^{(t)} \approx \sum_i \left[g_i f_t(x_i) + \tfrac12 h_i f_t(x_i)^2\right] + \Omega(f_t),\tag{2}
-\end{equation*}
+\begin{equation}
+\mathcal{L}^{(t)} \approx \sum_i \left[g_i f_t(x_i) + \tfrac12 h_i f_t(x_i)^2\right] + \Omega(f_t),
+\label{eq:eq5}
+\end{equation}
 burada $g_i,h_i$, mevcut tahminde kaybın birinci ve ikinci türevleridir
 ve $\Omega$, ağaç karmaşıklığı üzerinde açık bir düzenlileştirme
 (regularization) terimidir. Sabit bir ağaç yapısı için, $j$ yaprağının
 kaybı en aza indiren ağırlığı kapalı biçimde şudur:
-\begin{equation*}
-w_j^{*} = -\frac{G_j}{H_j+\lambda},\tag{3}
-\end{equation*}
+\begin{equation}
+w_j^{*} = -\frac{G_j}{H_j+\lambda},
+\label{eq:eq6}
+\end{equation}
 ($G_j,H_j$: $j$ yaprağına yönlendirilen örneklerin toplam gradyan/Hessian
 değerleri) ve aday bir bölünmenin kazancı şudur:
-\begin{equation*}
-\text{Kazanç} = \tfrac12\!\left[\tfrac{G_L^2}{H_L+\lambda} + \tfrac{G_R^2}{H_R+\lambda} - \tfrac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right] - \gamma.\tag{4}
-\end{equation*}
+\begin{equation}
+\text{Kazanç} = \tfrac12\!\left[\tfrac{G_L^2}{H_L+\lambda} + \tfrac{G_R^2}{H_R+\lambda} - \tfrac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right] - \gamma.
+\label{eq:eq7}
+\end{equation}
 XGBoost, ağaçları derinlik-öncelikli büyütür ve bu kazancı, bu veri
 kümesinin ölçeğinde işlenebilirlik için her özniteliğin histogram-kutulu
 bir yaklaşıklaması üzerinden değerlendirir. LightGBM bunun yerine
@@ -775,9 +782,10 @@ yeniden örneklemi üzerinde ve her bölünmede rastgele bir öznitelik alt
 kümesi dikkate alınarak uydurulan $B$ ağacın ortalamasını alır. Eşit
 varyanslı $\sigma^2$ ve ikili korelasyonu $\rho$ olan $B$ ağaç için,
 topluluğun ortalama tahmininin varyansı şudur:
-\begin{equation*}
-\text{Var}(\bar f) = \rho\sigma^2 + \frac{1-\rho}{B}\sigma^2\tag{5}
-\end{equation*}
+\begin{equation}
+\text{Var}(\bar f) = \rho\sigma^2 + \frac{1-\rho}{B}\sigma^2
+\label{eq:eq8}
+\end{equation}
 : ortalamalama, $B$ büyüdükçe ikinci terimi sıfıra doğru sürükler,
 ancak tamamen ağaçlar-arası korelasyonla belirlenen birinci terim,
 ortalamalamanın tek başına kaldıramayacağı bir tabandır --- bölünme-başına
@@ -953,9 +961,10 @@ Kazanan model, birbirinden matematiksel olarak bağımsız olmaları
 nedeniyle seçilen iki yöntemle açıklanır; böylece aralarındaki uyuşma,
 ikisinden birinin yönteme özgü bir yapaylık olmadığına dair kanıttır.
 SHAP~\cite{ref21}, her özniteliğe $j$ bir Shapley değeri atar:
-\begin{equation*}
-\phi_j = \sum_{S \subseteq F\setminus\{j\}} \frac{|S|!\,(|F|-|S|-1)!}{|F|!}\left[f_x(S\cup\{j\}) - f_x(S)\right]\tag{6}
-\end{equation*}
+\begin{equation}
+\phi_j = \sum_{S \subseteq F\setminus\{j\}} \frac{|S|!\,(|F|-|S|-1)!}{|F|!}\left[f_x(S\cup\{j\}) - f_x(S)\right]
+\label{eq:eq9}
+\end{equation}
 --- kalan özniteliklerin her olası sıralaması genelinde ortalama marjinal
 katkısı --- yerel doğruluğu (açıklama modelin çıktısına tam olarak
 toplanır), eksikliği (bulunmayan bir öznitelik sıfır katkı alır) ve
@@ -964,9 +973,10 @@ azalamaz) sağlayan tek tahsistir. Ağaç toplulukları için, TreeSHAP bu
 değerleri, ağaç yapısını doğrudan kullanarak, üstel yerine polinom
 zamanda tam olarak hesaplar. LIME~\cite{ref22} bunun yerine yerel bir
 vekil (surrogate) model uydurur:
-\begin{equation*}
-\xi(x) = \arg\min_{g \in G} \mathcal{L}(f,g,\pi_x) + \Omega(g),\tag{7}
-\end{equation*}
+\begin{equation}
+\xi(x) = \arg\min_{g \in G} \mathcal{L}(f,g,\pi_x) + \Omega(g),
+\label{eq:eq10}
+\end{equation}
 burada $g$, bir yakınlık çekirdeği $\pi_x$ ile ağırlıklandırılmış, $x$'in
 rastgele bozulmalarına (perturbations) uydurulmuş basit (doğrusal) bir
 modeldir ve $\Omega$, vekil karmaşıklığını cezalandırır. LIME'ın

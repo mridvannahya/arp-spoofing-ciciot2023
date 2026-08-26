@@ -2342,13 +2342,20 @@ p(r"\end{document}")
 
 final_text = "\n".join(W) + "\n"
 
-# Convert "$$ ... \eqno{(N)} $$" (plain-TeX display+eqno) into amsmath-safe
-# "\begin{equation*} ... \tag{N} \end{equation*}" so numbering renders
-# correctly under amsmath without $$ ... $$ warnings.
+# Convert "$$ ... \eqno{(N)} $$" (plain-TeX display+eqno) into a real
+# auto-numbered "\begin{equation}\label{eq:eqK}...\end{equation}" so every
+# equation in the paper (previously a mix of manually-tagged roman (i)-(iii)
+# and arabic (1)-(7)) numbers consecutively as (1)-(10) in true physical
+# order of appearance, with no hand-maintained number that can drift out of
+# sync; K is this match's 1-based position among all equations in the
+# document (P2-1). The original \eqno{(...)} value is discarded -- it is no
+# longer used for numbering.
+_eq_counter = [0]
 def _eq_repl(m):
+    _eq_counter[0] += 1
     body = m.group(1).strip()
-    num = m.group(2).strip("()")  # \tag{} already adds parens itself
-    return r"\begin{equation*}" + "\n" + body + r"\tag{" + num + "}" + "\n" + r"\end{equation*}"
+    label = f"eq:eq{_eq_counter[0]}"
+    return r"\begin{equation}" + "\n" + body + "\n" + r"\label{" + label + "}" + "\n" + r"\end{equation}"
 
 final_text = re.sub(
     r"\$\$(.*?)\\eqno\{(\((?:\d+|[ivx]+)\))\}\$\$",
