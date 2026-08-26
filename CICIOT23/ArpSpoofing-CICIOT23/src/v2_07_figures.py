@@ -85,12 +85,14 @@ def fig03_feature_dist_corr(train, feature_cols):
                        plt.Rectangle((0, 0), 1, 1, fc=class_colors[1], alpha=0.55)]
     fig.legend(legend_handles, ["Benign", "ARP Spoofing"], loc="upper center",
                ncol=2, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 1.04))
+    fig.text(0.01, 0.98, "(a)", fontsize=10, fontweight="bold", ha="left", va="top")
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     save_both(fig, str(FIGURES_DIR / "fig03a_feature_distributions"))
     plt.close(fig)
 
     corr_mat = train[top15].corr(method="spearman")
     fig2, ax2 = plt.subplots(figsize=(SINGLE_COL_IN + 2.2, SINGLE_COL_IN + 2.2))
+    fig2.text(0.01, 0.99, "(b)", fontsize=10, fontweight="bold", ha="left", va="top")
     im = ax2.imshow(corr_mat, cmap="RdBu_r", vmin=-1, vmax=1)
     ax2.set_xticks(range(len(top15))); ax2.set_xticklabels(top15, rotation=90, fontsize=10)
     ax2.set_yticks(range(len(top15))); ax2.set_yticklabels(top15, fontsize=10)
