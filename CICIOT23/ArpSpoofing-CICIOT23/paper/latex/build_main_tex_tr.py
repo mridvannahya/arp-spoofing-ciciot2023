@@ -1887,7 +1887,7 @@ fig_wide("fig:f10", "fig10_shap_dependence.pdf",
 p(r"\begin{figure*}[!t]")
 p(r"\centering")
 p(r"\includegraphics[width=0.92\textwidth]{fig11a_bump_chart.pdf}")
-p(r"\caption{" + cp("SHAP-vs-LIME ilk-10 sıralama karşılaştırması (bump chart), LightGBM; ilgili ilk-15 sıralamalar Tablo~\\ref{tab:top15}'te listelenmiştir.") + "}")
+p(r"\caption{" + cp("SHAP-vs-LIME sıralama karşılaştırması (bump chart), LightGBM --- her iki yöntemin sıralamasının ilk-10 birleşimi; ilgili ilk-15 sıralamalar Tablo~\\ref{tab:top15}'te listelenmiştir.") + "}")
 p(r"\label{fig:f11a}")
 p(r"\end{figure*}")
 p()
