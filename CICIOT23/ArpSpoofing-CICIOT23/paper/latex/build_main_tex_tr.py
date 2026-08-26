@@ -1351,7 +1351,7 @@ p(cp(ivd1))
 p()
 
 fig_wide("fig:f4", "fig04_cv_boxplot.pdf",
-    cp("Beş-katlamalı çapraz doğrulama F1 dağılımı, altı model; her kutu, model başına 5 katlama değerini özetler."))
+    cp("Beş-katlamalı çapraz doğrulama F1 dağılımı, altı model; her kutu, model başına 5 katlama değerini özetler. Modeller, soldan sağa kendi beş-katlamalı ÇD medyan F1'ine göre (azalan) sıralanmıştır, bu da Random Forest'ı CatBoost'un önüne yerleştirir; bu, Tablo~\\ref{tab:finaltest}'in test-F1 sıralamasından (Bölüm~\\ref{sec:results}E) farklıdır, orada CatBoost, Random Forest'ın önündedir ve bu makaledeki her diğer şekil ve tablo o sabit test-F1 sırasını kullanır."))
 
 p(cp(ivd_hpo))
 p()
@@ -1424,7 +1424,11 @@ doğrulama F1 = 0.9157) öncü aday --- kendi eşit-bütçeli arama-bulunmuş
 konfigürasyonuna (doğrulama F1 = 0.9180) karşı, yalnızca-doğrulama bir
 eşleştirilmiş bootstrap (1.000 yeniden örneklem) ile karşılaştırılmıştır:
 fark (arama-bulunmuş eksi elle-seçilmiş) +0.0024, \%95 GA [+0.0015,
-+0.0033] idi, sıfırı dışlıyor ve arama-bulunmuş konfigürasyonu
++0.0033] idi --- 1.000 bootstrap yeniden örneklemi genelindeki eşleştirilmiş
+farkın ortalaması, yukarıdaki iki nokta-tahmini F1 skoru arasındaki fark
+değil (0.9180 $-$ 0.9157 = 0.0023); Tablo~\ref{tab:pairdiff}'te olduğu gibi, iki
+nicelik yakındır ama kuruluş gereği sayısal olarak özdeş değildir ---
+sıfırı dışlıyor ve arama-bulunmuş konfigürasyonu
 destekliyordu, bu nedenle LightGBM'in nihai konfigürasyonu olarak
 benimsenmiştir. XGBoost, CatBoost ve Random Forest --- öncü aday
 olmayan üç ağaç-topluluğu ailesi --- her biri kendi eşit-bütçeli
@@ -1662,7 +1666,7 @@ p()
 p(r"\FloatBarrier")
 
 fig_wide("fig:f7", "fig07_confusion_matrices.pdf",
-    cp("Test-bölümü karışıklık matrisleri, en yüksek F1'li üç model; her hücre ham satır sayısını ve, parantez içinde, satır-normalize edilmiş yüzdeyi (o satırın gerçek sınıfının payı) gösterir."))
+    cp("Test-bölümü karışıklık matrisleri, en yüksek F1'li üç model; her hücre ham satır sayısını ve, parantez içinde, satır-normalize edilmiş yüzdeyi (o satırın gerçek sınıfının payı) gösterir. Bu sayılar, tam, yeniden örneklenmemiş test bölümü üzerinde tek bir geçiştir, oysa Tablo~\\ref{tab:finaltest}'in kesinlik/duyarlılık/YPO değerleri, \\%95 GA için kullanılan 1.000 eşleştirilmiş bootstrap yeniden örnekleminin ortalamalarıdır; ikisi arasında 4. ondalık basamakta küçük farklar (örn., bu şekildeki sayılardan türetilen bir duyarlılık ya da YPO değeri ile Tablo~\\ref{tab:finaltest}'teki karşılığı arasında) bu nedenle beklenir."))
 
 fig_wide("fig:f8", "fig08_pr_roc_curves.pdf",
     cp("(a) Kesinlik-duyarlılık ve (b) ROC eğrileri, altı model, test bölümü."))

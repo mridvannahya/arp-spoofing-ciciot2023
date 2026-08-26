@@ -1241,7 +1241,7 @@ p(cp(ivd1))
 p()
 
 fig_wide("fig:f4", "fig04_cv_boxplot.pdf",
-    cp("Five-fold cross-validation F1 distribution, all six models; each box summarizes 5 fold values per model."))
+    cp("Five-fold cross-validation F1 distribution, all six models; each box summarizes 5 fold values per model. Models are ordered left to right by their own five-fold CV median F1 (descending), which places Random Forest ahead of CatBoost; this differs from Table~\\ref{tab:finaltest}'s test-F1 ordering (Section~\\ref{sec:results}E), where CatBoost outranks Random Forest, and every other figure and table in this paper uses that fixed test-F1 order."))
 
 p(cp(ivd_hpo))
 p()
@@ -1314,7 +1314,11 @@ candidate under the hand-picked six-model comparison (Section~\ref{sec:results}D
 validation F1 = 0.9157) --- was compared against its own equal-budget
 search-found configuration (validation F1 = 0.9180) via a validation-only
 paired bootstrap (1,000 resamples): the difference (search-found minus
-hand-picked) was +0.0024, 95\% CI [+0.0015, +0.0033], excluding zero and
+hand-picked) was +0.0024, 95\% CI [+0.0015, +0.0033] --- the mean of the
+paired difference across the 1,000 bootstrap resamples, not the
+difference between the two point-estimate F1 scores above (0.9180
+$-$ 0.9157 = 0.0023); as with Table~\ref{tab:pairdiff}, the two quantities are close
+but not numerically identical by construction --- excluding zero and
 favoring the search-found configuration, which was therefore adopted as
 LightGBM's final configuration (Fig.~\ref{fig:f5} shows the corresponding
 threshold-selection curve). XGBoost, CatBoost, and Random Forest ---
@@ -1562,7 +1566,7 @@ p(cp(ive9))
 p()
 
 fig_wide("fig:f7", "fig07_confusion_matrices.pdf",
-    cp("Test-partition confusion matrices for the three highest-F1 models; each cell shows the raw row count and, in parentheses, the row-normalized percentage (share of that row's actual class)."))
+    cp("Test-partition confusion matrices for the three highest-F1 models; each cell shows the raw row count and, in parentheses, the row-normalized percentage (share of that row's actual class). These counts are a single pass over the full, unresampled test partition, whereas Table~\\ref{tab:finaltest}'s precision/recall/FPR values are means of the 1,000 paired bootstrap resamples used for its 95\\% CI; small 4th-decimal differences between the two (e.g., a recall or FPR value derived from this figure's counts vs.\\ its Table~\\ref{tab:finaltest} counterpart) are therefore expected."))
 
 fig_wide("fig:f8", "fig08_pr_roc_curves.pdf",
     cp("(a) Precision-recall and (b) ROC curves, all six models, test partition."))
