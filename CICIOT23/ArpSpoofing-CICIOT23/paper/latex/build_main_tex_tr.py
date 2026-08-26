@@ -2266,11 +2266,11 @@ kopyası sağlanacaktır.
 \begin{itemize}
   \item \textbf{Kod deposu:} \url{https://github.com/mridvannahya/arp-spoofing-ciciot2023}
   \item \textbf{Veri ve ek dosyalar:} yukarıdaki kod deposunun içinde
-        (\texttt{results/tables\_v2/}); ham CICIoT2023 veri kümesinin
+        (\texttt{results/}); ham CICIoT2023 veri kümesinin
         kendisi doğrudan orijinal yayıncısından temin edilir (aşağıdaki
         Veri kümesi maddesine bakınız), burada yeniden barındırılmaz.
-  \item \textbf{Kod sürümü:} commit \texttt{1c024fb}, sürüm
-        \texttt{v1.0}, 2026-08-25 tarihli
+  \item \textbf{Kod sürümü:} commit \texttt{d2b4536}, sürüm
+        \texttt{v1.1}, 2026-08-26 tarihli
   \item \textbf{Veri kümesi:} CICIoT2023, Kanada Siber Güvenlik
         Enstitüsü tarafından kamuya açık olarak yayınlanmıştır~\cite{ref7};
         bu çalışma ondan türetilmiş bir ikili alt küme (zararsız $+$
