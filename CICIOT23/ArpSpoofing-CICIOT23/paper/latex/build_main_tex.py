@@ -105,8 +105,8 @@ control, equal-budget hyperparameter search, more than one
 explainability method --- obscuring whether a higher score reflects a
 better model or weaker auditing. This study executes a fully audited
 protocol on CICIoT2023: exact-duplicate rows are removed \textit{before}, not
-after, the train/validation/test split, eliminating cross-partition
-leakage by construction; six model families are compared under
+after, the train/validation/test split, eliminating exact-duplicate
+cross-partition leakage by construction; six model families are compared under
 identical preprocessing; the four tree-ensemble families share an
 equal, published hyperparameter-search budget, repeated under a second
 sampler seed for robustness; the winning configuration is validated by
@@ -629,7 +629,22 @@ duplication-rate discrepancy against prior work on the same dataset~\cite{ref10}
 is explained by differences in attack-category composition rather than by
 a difference in measurement method."""
 
+iiib2 = r"""This guarantee is scoped precisely to exact-duplicate, row-level
+leakage. CICIoT2023's rows are per-flow summaries; consecutive flows
+from the same capture session or device can be highly correlated
+without being byte-identical, and a stratified 70/15/15 split applied
+without a session or device identifier can still assign such
+near-duplicate, non-identical flows to different partitions. The
+publicly released CSV distribution used here carries no row-level
+session or device identifier, so a grouped (session- or device-aware)
+split could not be constructed or verified in this study; the
+zero-overlap guarantee above therefore rules out one specific, exactly
+measurable leakage channel and should not be read as a claim that no
+form of cross-partition correlation exists."""
+
 p(cp(iiib1))
+p()
+p(cp(iiib2))
 p()
 
 p(r"\subsection{Exploratory Analysis}")
@@ -1036,7 +1051,8 @@ every partition, Fig.~\ref{fig:f2}). \textbf{Cross-partition verification confir
 residual overlap}: hashing all 39 features plus the label for every row
 in each partition and intersecting the three resulting sets pairwise
 gives train--validation = 0 rows, train--test = 0 rows, validation--test =
-0 rows. Cross-partition overlap is structurally impossible here, because
+0 rows. Exact-duplicate-row cross-partition overlap is structurally
+impossible here (Section~\ref{sec:method}B), because
 the split is performed on an already-deduplicated population. Separately,
 and by design not removed, 1,060 rows (0.08\% of the deduplicated
 population) have 39 features identical to a row of the opposite class ---
@@ -1927,7 +1943,14 @@ from secondary sources may not exactly match a live JCR lookup, and the
 review, while broader than the ten-study comparison matrix in Table~\ref{tab:related},
 cannot be assumed exhaustive. Exact duplicate rows are removed before splitting
 (Section~\ref{sec:method}A) and zero residual cross-partition overlap
-is verified (Section~\ref{sec:results}A). The separate, smaller phenomenon of label-ambiguous
+is verified (Section~\ref{sec:results}A); this guarantee, as Section~\ref{sec:method}B
+notes, covers only exact-duplicate rows and not session- or
+device-correlated, non-identical flows, since the released CSV
+distribution carries no row-level session or device identifier that
+would allow a grouped split to be constructed or verified --- the
+reported test-partition F1 should accordingly be read as an upper
+bound on what a session- or device-grouped split would show, not as a
+result already free of that class of leakage. The separate, smaller phenomenon of label-ambiguous
 rows (identical features, different labels; Section~\ref{sec:results}A) is a
 data-quality ceiling, not a leakage artifact, and is retained by design.
 The uncertainty intervals used for model selection (five-fold
@@ -1951,7 +1974,7 @@ p(r"\section{Conclusion and Future Work}\label{sec:conclusion}")
 
 vi1 = r"""This study set out to answer a narrower question than ``which model is
 best'': given an audited, disclosed protocol --- pre-split deduplication
-that makes train-test leakage structurally impossible rather than merely
+that makes exact-duplicate train-test leakage structurally impossible rather than merely
 measured, an equal-budget hyperparameter search across every plausible
 competitor and checked for seed-robustness, a paired bootstrap confidence
 interval matched to the evaluation design rather than reused from
@@ -1992,9 +2015,14 @@ feature-importance findings reflect the data rather than one specific
 fitted model. Future work could extend this audited protocol to
 CICIoT2023's other 32 attack types, test whether the cross-model
 explainability agreement observed here for two boosting frameworks
-extends to architecturally more distant model families, and evaluate
+extends to architecturally more distant model families, evaluate
 whether a larger or differently-structured hyperparameter-search budget
-narrows Random Forest's comparatively high selection-variance gap."""
+narrows Random Forest's comparatively high selection-variance gap, and
+repeat this protocol under a session- or device-grouped split once a
+row-level session or device identifier is available, to bound the
+exact-duplicate-only leakage guarantee established here
+(Section~\ref{sec:method}B, \ref{sec:discussion}C) against
+non-identical, session-correlated flow leakage."""
 
 for para in (vi1, vi2):
     p(cp(para))

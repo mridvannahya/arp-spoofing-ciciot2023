@@ -143,7 +143,7 @@ birden fazla açıklanabilirlik yöntemi --- eksiktir. Bu çalışma,
 CICIoT2023 üzerinde tam denetimli bir protokol
 yürütür: tam yinelenen satırlar, bölme
 \textit{sonrasında} değil \textit{öncesinde} çıkarılır, böylece bölümler
-arası sızıntı yapısal olarak imkânsız hâle gelir;
+arası tam-yinelenen sızıntı yapısal olarak imkânsız hâle gelir;
 altı model ailesi özdeş ön işleme altında karşılaştırılır; dört
 ağaç-topluluğu ailesi eşit, yayımlanmış bir bütçe
 altında aranır ve arama ikinci bir bağımsız
@@ -702,7 +702,23 @@ yineleme-oranı tutarsızlığının ölçüm yöntemindeki bir farktan çok
 saldırı-kategorisi bileşimindeki farklarla açıklanıp açıklanmadığını
 test etmek için uygulanmıştır."""
 
+iiib2 = r"""Bu güvence tam olarak, tam-yinelenen, satır-düzeyi sızıntıyla
+sınırlıdır. CICIoT2023'ün satırları akış-başına özetlerdir; aynı
+yakalama oturumundan veya aynı cihazdan gelen ardışık akışlar,
+bayt-özdeş olmadan yüksek korelasyonlu olabilir ve bir oturum veya
+cihaz tanımlayıcısı olmadan uygulanan katmanlı bir 70/15/15 bölme,
+bu tür neredeyse-özdeş ama özdeş-olmayan akışları yine de farklı
+bölümlere atayabilir. Burada kullanılan kamuya açık CSV dağıtımı
+satır düzeyinde bir oturum veya cihaz tanımlayıcısı taşımadığından,
+bu çalışmada gruplandırılmış (oturum veya cihaz duyarlı) bir bölme
+oluşturulamamış veya doğrulanamamıştır; yukarıdaki sıfır-örtüşme
+güvencesi bu nedenle yalnızca tek, tam olarak ölçülebilir bir sızıntı
+kanalını dışlar ve bölümler-arası korelasyonun hiçbir biçiminin
+bulunmadığı iddiası olarak okunmamalıdır."""
+
 p(cp(iiib1))
+p()
+p(cp(iiib2))
 p()
 
 p(r"\subsection{Keşifsel Analiz}")
@@ -1128,8 +1144,8 @@ belgelenen yinelemedeki keskin sınıf asimetrisiyle tutarlı) çıkarmış,
 \textbf{Bölümler-arası doğrulama sıfır kalan örtüşmeyi doğrular}: her
 bölümdeki her satır için 39 özniteliği artı etiketi özetleyip ortaya
 çıkan üç kümeyi ikili olarak kesiştirmek, eğitim--doğrulama = 0 satır,
-eğitim--test = 0 satır, doğrulama--test = 0 satır verir. Bölümler-arası
-örtüşme burada yapısal olarak imkânsızdır, çünkü
+eğitim--test = 0 satır, doğrulama--test = 0 satır verir. Tam-yinelenen-satır
+bölümler-arası örtüşme burada yapısal olarak imkânsızdır (Bölüm~\ref{sec:method}B), çünkü
 bölme zaten-tekilleştirilmiş bir popülasyon üzerinde yapılmaktadır.
 Ayrı olarak, ve tasarım gereği kaldırılmadan, 1,060 satırın (tekilleştirilmiş
 popülasyonun \%0.08'i) 39 özniteliği karşı sınıfın bir satırıyla özdeştir
@@ -2049,7 +2065,15 @@ olarak eşleşmeyebilir ve derleme, Tablo~\ref{tab:related}'teki on-çalışmal�
 karşılaştırma matrisinden daha geniş olsa da, kapsamlı olduğu
 varsayılamaz. Tam yinelenen satırlar bölmeden \textit{önce}
 kaldırılır (Bölüm~\ref{sec:method}A) ve sıfır kalan bölümler-arası örtüşme
-doğrulanır (Bölüm~\ref{sec:results}A). Ayrı, daha küçük etiket-belirsiz
+doğrulanır (Bölüm~\ref{sec:results}A); Bölüm~\ref{sec:method}B'nin
+belirttiği gibi bu güvence yalnızca tam-yinelenen satırları kapsar,
+oturum- veya cihaz-korelasyonlu, özdeş-olmayan akışları kapsamaz, çünkü
+yayımlanan CSV dağıtımı, gruplandırılmış bir bölmenin oluşturulmasına
+veya doğrulanmasına izin verecek satır-düzeyi bir oturum veya cihaz
+tanımlayıcısı taşımaz --- raporlanan test-bölümü F1'i buna göre, o
+sızıntı sınıfından zaten arındırılmış bir sonuç değil, oturum- veya
+cihaz-gruplandırılmış bir bölmenin göstereceği değerin bir üst sınırı
+olarak okunmalıdır. Ayrı, daha küçük etiket-belirsiz
 satırlar olgusu (özdeş öznitelikler, farklı etiketler;
 Bölüm~\ref{sec:results}A) bir sızıntı yapaylığı değil bir veri-kalitesi
 tavanıdır ve tasarım gereği korunur. Model seçimi için kullanılan
@@ -2077,7 +2101,7 @@ p(r"\section{Sonuç ve Gelecek Çalışmalar}\label{sec:conclusion}")
 
 vi1 = r"""Bu çalışma, ``hangi model en iyi'' sorusundan daha dar bir soruyu
 yanıtlamaya çıktı: denetimli, açıklanmış bir protokol verildiğinde ---
-eğitim-test sızıntısını yalnızca ölçülmüş olmaktan çok yapısal olarak
+tam-yinelenen eğitim-test sızıntısını yalnızca ölçülmüş olmaktan çok yapısal olarak
 imkânsız kılan bölme-öncesi tekilleştirme, gerçekçi her rakip genelinde
 ve tohum-sağlamlığı kontrol edilmiş eşit-bütçeli bir hiperparametre
 araması, çapraz doğrulamadan yeniden kullanılmak yerine değerlendirme
@@ -2123,7 +2147,12 @@ genişletebilir, burada iki artırma çerçevesi için gözlemlenen
 ailelerine uzayıp uzamadığını sınayabilir ve daha büyük veya farklı
 yapılandırılmış bir hiperparametre-arama bütçesinin Random Forest'ın
 nispeten yüksek seçim-varyansı farkını daraltıp daraltmadığını
-değerlendirebilir."""
+değerlendirebilir, ve satır-düzeyi bir oturum veya cihaz tanımlayıcısı
+mevcut olduğunda bu protokolü oturum- veya cihaz-gruplandırılmış bir
+bölme altında tekrarlayarak burada kurulan yalnızca-tam-yinelenen
+sızıntı güvencesini (Bölüm~\ref{sec:method}B, \ref{sec:discussion}C)
+özdeş-olmayan, oturum-korelasyonlu akış sızıntısına karşı
+sınırlandırabilir."""
 
 for para in (vi1, vi2):
     p(cp(para))
