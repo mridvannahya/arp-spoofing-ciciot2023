@@ -176,7 +176,7 @@ p(cp(abstract))
 p(r"\end{abstract}")
 p()
 p(r"\begin{IEEEkeywords}")
-p("ARP spoofing, CICIoT2023, model seçimi, hiperparametre adilliği, bootstrap güven aralığı, açıklayıcı yöntem uyuşmazlığı.")
+p("ARP spoofing, CICIoT2023, saldırı tespiti, model seçimi, açıklanabilir yapay zeka, SHAP, LIME, gradyan artırma.")
 p(r"\end{IEEEkeywords}")
 p()
 

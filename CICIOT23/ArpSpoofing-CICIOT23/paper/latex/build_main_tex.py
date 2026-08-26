@@ -133,7 +133,7 @@ p(cp(abstract))
 p(r"\end{abstract}")
 p()
 p(r"\begin{IEEEkeywords}")
-p("ARP spoofing, CICIoT2023, model selection, hyperparameter fairness, bootstrap confidence interval, explainer disagreement.")
+p("ARP spoofing, CICIoT2023, intrusion detection, model selection, explainable AI, SHAP, LIME, gradient boosting.")
 p(r"\end{IEEEkeywords}")
 p()
 
