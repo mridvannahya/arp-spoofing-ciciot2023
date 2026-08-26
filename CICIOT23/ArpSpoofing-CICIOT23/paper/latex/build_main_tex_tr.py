@@ -87,11 +87,12 @@ p(r"""\documentclass[10pt,conference]{IEEEtran}
 \title{CICIoT2023 Üzerinde ARP Sahtekârlığı (ARP Spoofing) Tespiti için Tekrarlanabilir Bir Model Seçim Protokolü: Hiperparametre Adilliği, Bootstrap Güven Aralıkları ve Açıklayıcı Yöntem Uyuşmazlığı}
 
 \author{
-\IEEEauthorblockN{Muhammed R\i dvan Nahya\thanks{Sorumlu yazar: ridvannahya@gmail.com.}, Umut Ayberk Zeybek}
+\IEEEauthorblockN{Muhammed R\i dvan Nahya\IEEEauthorrefmark{1}, Umut Ayberk Zeybek}
 \IEEEauthorblockA{Bilgisayar M\"{u}hendisli\u{g}i B\"{o}l\"{u}m\"{u}\\
 Bal\i kesir \"{U}niversitesi\\
 Bal\i kesir, T\"{u}rkiye\\
-\{ridvannahya, umutayberkzeybek1\}@gmail.com}
+\{ridvannahya, umutayberkzeybek1\}@gmail.com\\
+\IEEEauthorrefmark{1}Sorumlu yazar: ridvannahya@gmail.com}
 }
 
 \maketitle
@@ -779,8 +780,8 @@ duyarlı bir model (lojistik regresyon) üzerinde karşılaştırılmış ve
 ayrıca, bir kontrol olarak ölçeğe duyarsız bir model (LightGBM)
 üzerindeki etkileri kontrol edilmiştir. Gürbüz ölçekleme, birkaç
 özniteliğin Bölüm~\ref{sec:method}C'de belgelenen aşırı uç değerlerle
-ağır kuyruklu olması ve medyan/IQR çiftinin \%25'e varan bir kırılma
-noktasına (breakdown point) karşılık ortalama/standart-sapma çiftinin
+ağır kuyruklu olması ve medyan\slash IQR çiftinin \%25'e varan bir kırılma
+noktasına (breakdown point) karşılık ortalama\slash standart-sapma çiftinin
 \%0 olması gerekçesiyle tercih edilmiştir. Üç sınıf-dengesizliği
 stratejisi --- müdahalesiz, ters-frekans sınıf ağırlıklandırması
 ($w_c = N/(K \cdot N_c)$, $K$ sınıf, $N_c$: $c$ sınıfının örnek sayısı)
@@ -1651,7 +1652,7 @@ Hata-analizi etki büyüklükleri (Cliff's delta, yanlış/gerçek-pozitif/negat
 grup çifti başına ilk-5 SHAP özniteliği; Bölüm~\ref{sec:results}G), iki
 konfigürasyon genelinde en fazla 0.1098 kaymaktadır (\texttt{IAT},
 yanlış-pozitif-vs-gerçek-negatif grup çifti); bu kayma, on altı grup-çifti karşılaştırmasından
-üçünde nitel yorumu (ihmal edilebilir/küçük/orta/büyük) değiştirecek
+üçünde nitel yorumu (ihmal edilebilir\slash küçük\slash orta\slash büyük) değiştirecek
 kadar büyüktür --- \texttt{IAT}'nin ve \texttt{Time\_To\_Live}'ın
 yanlış-pozitif-vs-gerçek-negatif çiftleri ortadan küçüğe kayar ve
 \texttt{IAT}'nin yanlış-pozitif-vs-gerçek-pozitif çifti ihmal
@@ -1830,7 +1831,7 @@ p()
 p(r"\begin{figure}[!t]")
 p(r"\centering")
 p(r"\includegraphics[width=0.85\columnwidth]{fig11b_stability.pdf}")
-p(r"\caption{" + cp("LIME'ın kendi ilk-5 öznitelik kümesinin 20 bağımsız tohum genelinde, örnek başına, kararlılığı.") + "}")
+p(r"\caption{" + cp("LIME'ın kendi ilk-5 öznitelik kümesinin 20 bağımsız tohum genelinde, örnek başına, kararlılığı; dikey çizgi ortalamayı işaretler (0.3743).") + "}")
 p(r"\label{fig:f11b}")
 p(r"\end{figure}")
 p()
@@ -2176,7 +2177,8 @@ p(r"""\section*{Yazar Katkıları (CRediT)}
 \textbf{Yazım --- özgün taslak:} M.\,R.\ Nahya.
 \textbf{Yazım --- gözden geçirme ve düzenleme:} U.\,A.\ Zeybek.
 \textbf{Görselleştirme:} U.\,A.\ Zeybek.
-\textbf{Proje yönetimi:} M.\,R.\ Nahya.""")
+\textbf{Proje yönetimi:} M.\,R.\ Nahya.
+\textbf{Danışmanlık:} M.\,F.\ Ceylan (bkz.\ Teşekkür).""")
 p()
 
 p(r"""\section*{Teşekkür}
