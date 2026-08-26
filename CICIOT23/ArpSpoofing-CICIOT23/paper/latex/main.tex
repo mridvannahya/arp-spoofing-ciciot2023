@@ -72,33 +72,32 @@ Bal\i kesir, Turkey\\
 
 \begin{abstract}
 Reported performance for machine-learning-based ARP spoofing detectors
-varies widely, often without enough methodological detail --- leakage
-control, equal-budget hyperparameter search, more than one
-explainability method --- obscuring whether a higher score reflects a
-better model or weaker auditing. This study executes a fully audited
-protocol on CICIoT2023: exact-duplicate rows are removed \textit{before}, not
+varies widely, often without enough methodological detail to tell
+whether a higher score reflects a better model or weaker auditing.
+This study executes a fully audited protocol on CICIoT2023:
+exact-duplicate rows are removed \textit{before}, not
 after, the train/validation/test split, eliminating exact-duplicate
-cross-partition leakage by construction; six model families are compared under
-identical preprocessing; the four tree-ensemble families share an
-equal, published hyperparameter-search budget, repeated under a second
-sampler seed for robustness; the winning configuration is validated by
+cross-partition leakage by construction; six model families are
+compared under identical preprocessing, with the four tree ensembles
+sharing an equal, published hyperparameter-search budget repeated
+under a second sampler seed; the winning configuration is validated by
 a paired-bootstrap confidence interval on a test partition opened once
-for model selection, with training-seed variance then measured via 20
-further retrainings under that already-frozen configuration; and the winner is explained by
-two independent methods, SHAP and LIME, cross-checked via LIME's
-stability and a competitor model's SHAP ranking. LightGBM
+for model selection, with training-seed variance measured via 20
+further retrainings under that frozen configuration; and the winner is
+explained by two independent methods, SHAP and LIME, cross-checked via
+LIME's own stability and a competitor model's SHAP ranking. LightGBM
 attained the highest test F1 (0.9190, 95\% CI [0.9170, 0.9209]), a
-margin over the closest competitor, XGBoost, that is small (+0.0008),
-not statistically distinguishable from zero, and
-2.81 times LightGBM's own 20-seed training noise --- ruling
-out training stochasticity without establishing that the margin
-generalizes beyond this partition. SHAP's feature ranking agrees
-strongly with XGBoost's own SHAP ranking (Kendall's $\tau$ = 0.8920),
-evidence that the reported feature-importance findings reflect the data
-rather than one specific fitted model. SHAP and LIME diverge sharply
-for the winning model's final configuration ($\tau \approx -0.01$),
-attributable to LIME's own measured re-run instability rather than to
-either explainer disagreeing with the model.
+margin over XGBoost that is small (+0.0008), not statistically
+distinguishable from zero, and 2.81 times LightGBM's own 20-seed
+training noise --- ruling out training stochasticity without
+establishing that the margin generalizes beyond this partition. SHAP's
+feature ranking agrees strongly with XGBoost's own SHAP ranking
+(Kendall's $\tau$ = 0.8920), evidence the reported feature-importance
+findings reflect the data rather than one fitted model. SHAP and LIME
+diverge sharply for the winning model ($\tau \approx -0.01$), consistent
+with LIME's own measured re-run instability (top-5 seed stability
+0.3743) rather than a clear attribution to either explainer's
+disagreement with the model.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -249,10 +248,11 @@ inconsistently PR-AUC or per-class recall is reported across Table~\ref{tab:rela
 \subsection{Explainability: Single-Method Reporting and the Stability Gap}
 SHAP~\cite{ref21} and LIME~\cite{ref22} are the two explainability methods compared in
 this study (mathematical foundations in Section~\ref{sec:method}-H). Of the ten
-closely-compared studies, only \cite{ref8} and \cite{ref12} report any post-hoc
-explainability at all, and both use SHAP alone; Alani et al.~\cite{ref2},
-similarly, attaches a single explainability method to its detector.
-Gaspar et al.~\cite{ref24} and Hermosilla et al.~\cite{ref25} --- outside the
+closely-compared studies, four report some form of explanation
+(\cite{ref2} a single XAI method on its own detector, \cite{ref8} and
+\cite{ref12} SHAP alone, \cite{ref10} rule induction), and none reports
+two independent post-hoc explainability methods compared against each
+other. Gaspar et al.~\cite{ref24} and Hermosilla et al.~\cite{ref25} --- outside the
 ARP-spoofing-on-CICIoT2023 scope but directly relevant to the general
 question --- apply SHAP and LIME jointly to intrusion detection (on an IoT
 multilayer perceptron and on XGBoost/TabNet over UNSW-NB15,
@@ -315,7 +315,7 @@ disclosed protocol; this is the combination this study targets.
 \scriptsize
 \renewcommand{\arraystretch}{1.3}
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{1.9cm}p{0.3cm}p{2.1cm}p{1.9cm}p{1.6cm}p{1.5cm}p{1.7cm}p{1.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{0.3cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}
 \toprule
 Study & Yr. & Journal (Q, verif.) & Dataset \slash{} Task & Split\slash{}CV, Leakage & Imbalance & Model, XAI & Metrics \\
 \midrule
@@ -499,8 +499,7 @@ split, on the grounds that a coarser screen limited to the label
 column would miss rows with missing feature values that would otherwise
 enter the pipeline as silently-imputed NaNs. The subset was then
 deduplicated (described immediately below) and split into training,
-validation, and test partitions using a stratified 70/15/15 split with
-a fixed random seed. The training partition is sized
+validation, and test partitions as described below. The training partition is sized
 to support adequate statistical power for the five-fold cross-validation
 described in Section~\ref{sec:method}-F; the validation partition supports every
 tunable decision in this pipeline (scaler choice, class-balancing choice,
@@ -789,8 +788,8 @@ particular sampler seed, the entire 40-trial, three-fold search was
 re-run a second time with an independent sampler seed (\texttt{seed=43}, versus
 the primary \texttt{seed=42}), on the same training partition and the same
 pre-computed fold assignment, for all four tree-ensemble families;
-Section~\ref{sec:results}-D reports each family's best-found cross-validation F1 under
-both seeds side by side.
+Section~\ref{sec:results}-E reports each family's best-found cross-validation F1 under
+both seeds side by side (Table~\ref{tab:seedrobust}).
 
 \subsection{Evaluation Protocol and Metrics}
 MITM-ArpSpoofing is treated as the positive class throughout this
@@ -920,11 +919,13 @@ weighted by a proximity kernel $\pi_x$, and $\Omega$ penalizes surrogate
 complexity. Because LIME's perturbation sampling is stochastic, its
 per-instance explanation is seed-dependent; this is quantified directly
 by re-running the explainer under 20 different seeds on a fixed subset of
-instances and measuring the average pairwise Jaccard overlap
+30 instances (drawn from the same validation sample described below) and measuring the average pairwise Jaccard overlap
 ($J(A,B)=|A\cap B|/|A\cup B|$) of each instance's top-5 attributed
 features across seed pairs --- a stability index in the tradition of~\cite{ref23}.
-Both methods are run on the same, single, stratified sample of validation
-instances (rather than on differently-sized samples per method) so that
+Both methods are run on the same, single, stratified sample of $n=1{,}000$
+validation instances (stratified proportionally by class, matching the
+validation partition's own $\approx$79.6\%/20.4\% benign/attack balance,
+rather than on differently-sized samples per method) so that
 any divergence between their rankings cannot be attributed to a
 difference in the data each method was shown. Because LIME produces only
 per-instance (local) explanations, the aggregate LIME feature ranking
@@ -1009,6 +1010,20 @@ answering different questions, not a discrepancy.
 \end{figure}
 
 \subsection{Feature Engineering Results}
+The univariate screen described in Section~\ref{sec:method}-C, applied to all 39
+original features, agrees closely by two of its three statistics: the
+four strongest single features by direction-free ROC-AUC ---
+\texttt{IAT} (0.6987), \texttt{Rate} (0.6941), \texttt{Protocol\_Type} (0.5948), and
+\texttt{Time\_To\_Live} (0.5892) --- rank in the same order by absolute Cliff's
+delta (0.3974, 0.3882, 0.1895, 0.1784 respectively). Mutual information tells a
+partly different story: \texttt{Time\_To\_Live} (0.1161) and \texttt{Protocol\_Type}
+(0.1129) edge ahead of \texttt{IAT} (0.0579) and \texttt{Rate} (0.0547), the kind of
+disagreement Section~\ref{sec:method}-C attributes to the $k$-nearest-neighbor
+MI estimator's own instability rather than to a genuine ranking reversal.
+No single feature's ROC-AUC exceeds 0.70, consistent with this study's
+broader finding (Section~\ref{sec:discussion}-B) that no feature resolves this
+task in isolation.
+
 \textit{Every score in this subsection is measured on the training or validation
 partition of the deduplicated, split protocol (Section~\ref{sec:method}-A).}
 Of six candidate engineered features, two passed
@@ -1053,7 +1068,7 @@ SHAP-based importance ranking reported in Section~\ref{sec:results}-G.
 \includegraphics[width=0.85\textwidth]{fig03a_feature_distributions.pdf}
 \vspace{4pt}
 \includegraphics[width=0.4\textwidth]{fig03b_correlation_heatmap.pdf}
-\caption{(a) Class-wise distribution of the eight most discriminative features by univariate Spearman correlation with the label (1st--99th percentile range); (b) Spearman correlation heat map for the top 15 features by the same ranking. Panels are labeled (a)/(b) at their top-left corner; the Benign\slash{}ARP Spoofing legend shown above panel (a) applies to all eight of its sub-plots. Blank cells (\texttt{Telnet}, \texttt{SMTP}) indicate an undefined pairwise correlation for a near-constant feature, not a zero correlation.}
+\caption{(a) Class-wise distribution of the eight most discriminative features by univariate Spearman correlation with the label (1st--99th percentile range); (b) Spearman correlation heat map for the top 15 features by the same ranking. Panels are labeled (a)/(b) at their top-left corner; the Benign\slash{}ARP Spoofing legend shown above panel (a) applies to all eight of its sub-plots. Two features (\texttt{Telnet}, \texttt{SMTP}) are constant in the training partition, so their correlation with the label is undefined; they are excluded from both rankings rather than scored as uncorrelated.}
 \label{fig:f3}
 \end{figure*}
 
@@ -1096,7 +1111,7 @@ Section~\ref{sec:results}-E.} Under a single hand-picked configuration per model
 evaluated on the validation partition, the six families ranked LightGBM
 (0.9157) $>$ XGBoost (0.9135) $>$ Random Forest (0.9115) $>$ CatBoost (0.9095)
 $>$ MLP (0.9001) $>$ Logistic Regression (0.5279); five-fold cross-validation
-on the training partition (a third, distinct partition, used here only
+(computed on the training partition, used here only
 to check the \textit{ranking}, not to re-estimate the validation scores above)
 confirmed the same ranking (LightGBM 0.9148 $\pm$ 0.0023, the lowest
 fold-to-fold variance among the tree ensembles --- Fig.~\ref{fig:f4}).
@@ -1245,11 +1260,13 @@ CI [$-$0.0001, +0.0016]): the interval includes zero, so LightGBM's
 point-estimate lead over XGBoost specifically is not distinguishable from
 sampling noise on this test partition. Nor do the secondary selection
 criteria (Section~\ref{sec:method}-G) resolve this tie in LightGBM's favor: under
-their respective final configurations, XGBoost trained marginally faster
-(22.51\,s vs.\ 22.71\,s) and produced a marginally smaller model (7.142\,MB
-vs.\ 8.026\,MB) than LightGBM --- differences of the same small order of
-magnitude as the F1 gap itself, not a clear secondary-criterion advantage
-either way. LightGBM is reported as the
+their respective final configurations, XGBoost trained faster
+(22.51\,s vs.\ 22.71\,s, a negligible difference, under 1\%) and produced
+a smaller model (7.142\,MB vs.\ 8.026\,MB, a relative difference of
+roughly 11\%, markedly larger in proportion than the F1 gap itself)
+than LightGBM; both models nonetheless remain in the same
+deployment-size class, so this does not amount to a clear
+secondary-criterion advantage for XGBoost either. LightGBM is reported as the
 winning model on F1 point-estimate grounds, consistent with this study's
 primary selection criterion, and its use as such continues throughout
 the remainder of this paper (Sections~\ref{sec:results}-F, \ref{sec:results}-G, \ref{sec:discussion}-A) --- but the
@@ -1345,7 +1362,7 @@ significance bar against XGBoost specifically.
 \label{tab:pairdiff}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{1.6cm}p{2.6cm}p{0.9cm}p{1.7cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{0.85cm}>{\raggedright\arraybackslash}p{1.65cm}@{}}
 \toprule
 Competitor & Config. & Diff. & 95\% CI \\
 \midrule
@@ -1476,12 +1493,17 @@ LIME's own 20-seed stability measurement gives 0.3743 $\pm$ 0.0817 under the
 final configuration, against 0.3658 $\pm$ 0.0428 under the hand-picked one ---
 close in mean, though the final configuration's own stability has a
 notably wider spread (nearly double the standard deviation). The
-error-analysis effect sizes (Cliff's delta, top-5 SHAP feature by
-false/true-positive/negative group pair; Section~\ref{sec:results}-G) shift by at most
+error-analysis effect sizes (Cliff's delta, by
+false/true-positive/negative group pair, for the four SHAP features common
+to both configurations' top-5 lists --- \texttt{Max}, \texttt{Min}, \texttt{IAT}, \texttt{Time\_To\_Live};
+the fifth top-5 slot is not compared here because it is filled by a
+different feature under each configuration, \texttt{AVG} under
+hand-picked versus \texttt{HTTPS} under search-found; Section~\ref{sec:results}-G) shift by at most
 0.1098 across the two configurations (\texttt{IAT}, false-positive-vs-true-negative
 group pair); this shift is large
 enough to move the qualitative interpretation (negligible\slash small\slash
-medium\slash large) in three of the sixteen group-pair comparisons --- \texttt{IAT}'s and
+medium\slash large) in three of the sixteen group-pair comparisons (4 features
+$\times$ 4 group pairs) --- \texttt{IAT}'s and
 \texttt{Time\_To\_Live}'s false-positive-vs-true-negative pairs shift from medium
 to small, and \texttt{IAT}'s false-positive-vs-true-positive pair shifts from
 negligible to small --- so the error pattern is not reported as fully
@@ -1494,7 +1516,7 @@ sensitivity to the specific configuration.
 
 \subsection{Explainability Analysis of the Winning Model}
 \textit{Every score in this subsection is measured on the same, single,
-stratified sample of validation instances described in Section~\ref{sec:method}-H;
+stratified sample of $n=1{,}000$ validation instances described in Section~\ref{sec:method}-H;
 the test partition is not used for explainability analysis anywhere in
 this paper. Every Kendall's $\tau$ reported below is computed over the
 complete 39-feature ranking produced by each method, not over a
@@ -1601,7 +1623,7 @@ stratified validation sample (Section~\ref{sec:method}-H).}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\columnwidth]{fig11b_stability.pdf}
-\caption{LIME's own top-5 feature-set stability across 20 independent seeds, per instance; the vertical line marks the mean (0.3743).}
+\caption{LIME's own top-5 feature-set stability across 20 independent seeds, per instance, for a fixed subset of 30 instances drawn from the $n=1{,}000$ validation sample (Section~\ref{sec:method}-H); the vertical line marks the mean (0.3743).}
 \label{fig:f11b}
 \end{figure}
 
@@ -1684,9 +1706,10 @@ alternative explanation (that the margin is an artifact of LightGBM's
 training stochasticity) without establishing that it generalizes beyond
 this particular test partition. Model selection in this study is not
 additionally grounded in a secondary-criterion advantage: XGBoost trains
-marginally faster and produces a marginally smaller model than LightGBM
-under their respective final configurations (Section~\ref{sec:results}-E).
-LightGBM is reported as
+faster (a negligible difference, under 1\%) and produces a smaller
+model (roughly 11\% smaller, though both remain in the same
+deployment-size class) than LightGBM under their respective final
+configurations (Section~\ref{sec:results}-E). LightGBM is reported as
 the winning model on F1 point-estimate grounds alone, consistent with
 this study's primary, pre-specified selection criterion.
 
@@ -1825,7 +1848,8 @@ found the winning model's feature \textit{ranking} and explainability findings
 largely stable across its hand-picked and search-found configurations,
 but the error-pattern effect sizes are not fully configuration-invariant
 --- the largest shift (0.1098) was large enough to move the qualitative
-interpretation in three of sixteen group-pair comparisons --- so this
+interpretation in three of sixteen group-pair comparisons (4 shared
+top-5 SHAP features $\times$ 4 group pairs) --- so this
 robustness claim is reported as partial, not complete, rather than
 assumed from the ranking-level agreement alone. Section~\ref{sec:method}-F's
 second-seed re-run (Section~\ref{sec:results}-D, \ref{sec:results}-E) directly
@@ -1885,9 +1909,9 @@ CICIoT2023?
 
 The calibrated answer is: LightGBM, under its equal-budget search-found
 configuration, attains the highest test-partition F1 among six compared
-model families (0.9190, 95\% CI [0.9170, 0.9209]), on a population with
-zero structural cross-partition overlap rather than a measured-and-disclosed
-2.19\%. LightGBM's margin over its closest competitor,
+model families (0.9190, 95\% CI [0.9170, 0.9209]), on a population from
+which 2.19\% of rows were removed as exact duplicates before splitting,
+leaving zero verified cross-partition overlap. LightGBM's margin over its closest competitor,
 XGBoost, is small (+0.0008) and not statistically distinguishable from
 zero under a paired bootstrap; secondary criteria (training time, model size) do not additionally favor
 LightGBM here, so this study's selection rests on the F1 point estimate
@@ -1923,104 +1947,6 @@ exact-duplicate-only leakage guarantee established here
 (Section~\ref{sec:method}-B, \ref{sec:discussion}-C) against
 non-identical, session-correlated flow leakage.
 
-\section*{Reproducibility and Research Files}
-
-The complete source code implementing every step described in this
-paper, together with the seed manifest, the split specification, and
-the split-verification report, is maintained in a version-controlled
-repository. Access is currently restricted and shared with the
-supervising author; the repository will be made public, or an
-anonymized copy provided, according to the target venue's policy at
-submission time.
-% TODO(ask): no Zenodo/OSF DOI or separate anonymous-GitHub-link copy
-% currently exists in this repository (verified: no such reference found
-% anywhere in the repo). If one is to be created before submission, its
-% DOI/URL should replace the "according to the target venue's policy"
-% sentence above with a concrete link; otherwise this sentence is left
-% as the accurate, non-fabricated statement of current status.
-
-\begin{itemize}
-  \item \textbf{Code repository:} \url{https://github.com/mridvannahya/arp-spoofing-ciciot2023}
-  \item \textbf{Data and supplementary files:} included in the code
-        repository above (\texttt{results/}); the raw
-        CICIoT2023 dataset itself is obtained directly from its
-        original publisher (see Dataset entry below), not re-hosted
-        here.
-  \item \textbf{Code version:} commit \texttt{d2b4536}, release
-        \texttt{v1.1}, dated 2026-08-26
-  \item \textbf{Dataset:} CICIoT2023 is publicly released by the
-        Canadian Institute for Cybersecurity~\cite{ref7}; this study uses a
-        binary subset (benign $+$ MITM-ArpSpoofing) derived from it
-        under the dataset's own terms of use. No new data were
-        collected.
-\end{itemize}
-
-All experiments were run on an 11th Gen Intel Core i7-11800H CPU (8 cores,
-16 logical threads, 2.30~GHz base clock) with 16~GB RAM under Windows 11;
-no GPU acceleration was used. The Python
-scientific stack was pinned to fixed versions: pandas 3.0.3,
-NumPy 2.4.4, scikit-learn 1.8.0, SciPy 1.17.1, imbalanced-learn 0.14.1,
-LightGBM 4.6.0, XGBoost 3.2.0, CatBoost 1.2.10, matplotlib 3.10.9,
-seaborn 0.13.2, SHAP 0.52.0, LIME 0.2.0.1, and Optuna 4.9.0.
-Every random seed used anywhere in the pipeline is listed in the
-repository's seed manifest.
-
-\section*{Author Contributions (CRediT)}
-
-\textbf{Conceptualization:} M.\,R.\ Nahya.
-\textbf{Methodology:} M.\,R.\ Nahya.
-\textbf{Software:} M.\,R.\ Nahya.
-\textbf{Validation:} U.\,A.\ Zeybek.
-\textbf{Formal analysis:} U.\,A.\ Zeybek.
-\textbf{Investigation:} U.\,A.\ Zeybek.
-\textbf{Data curation:} M.\,R.\ Nahya.
-\textbf{Writing --- original draft:} M.\,R.\ Nahya.
-\textbf{Writing --- review \& editing:} U.\,A.\ Zeybek.
-\textbf{Visualization:} U.\,A.\ Zeybek.
-\textbf{Project administration:} M.\,R.\ Nahya.
-\textbf{Supervision:} M.\,F.\ Ceylan (see Acknowledgments).
-
-% TODO(ask): P2-4 -- CRediT decision. Listing a "Supervision" role for a
-% non-author (Ceylan is not a byline author) may read as an authorship
-% inconsistency to some venues. Two options, decision left to the user:
-%   (a) add Ceylan as a listed byline author and keep this CRediT line; or
-%   (b) remove this CRediT line and keep Ceylan only in Acknowledgments
-%       (current Acknowledgments text is already sufficient on its own).
-% Not resolved here -- current text (both CRediT line and Acknowledgments)
-% left unchanged pending the user's decision.
-
-\section*{Acknowledgments}
-
-The authors thank Mustafa Furkan Ceylan for supervision and guidance
-during this study.
-
-\section*{Declarations}
-
-\textbf{Conflict of interest:} The authors declare that they have no
-competing financial interests or personal relationships that could
-have appeared to influence the work reported in this paper.
-
-\textbf{Funding:} This research received no specific grant from any
-funding agency in the public, commercial, or not-for-profit sectors.
-
-\textbf{Ethics approval and data-use permission:} This study uses only
-the publicly released CICIoT2023 benchmark, which contains no human
-subjects and no personally identifying information; no ethics approval
-was required. The dataset is used in accordance with the terms under
-which its authors released it.
-
-\textbf{Data availability:} The CICIoT2023 dataset is publicly
-available from the Canadian Institute for Cybersecurity. The derived
-binary subset, the deduplication and split artifacts, and all
-intermediate results are available at the repository listed above.
-
-\textbf{Use of generative AI:} During the preparation of this work, the
-authors used Claude (Anthropic) to assist with data-processing and
-analysis code and with LaTeX document preparation. The experimental
-design, methodology, and interpretation of results are the authors'
-own. The authors reviewed and verified all AI-assisted content and
-take full responsibility for the final text.
-
 \clearpage
 \appendices
 \section{Hyperparameter Search Space and Final Configurations}\label{app:hp}
@@ -2028,7 +1954,7 @@ Table~\ref{tab:searchspace} lists the Optuna TPE search space
 searched for each of the four tree-ensemble families (Section~\ref{sec:method}-F);
 every distribution and bound below is read directly from the search
 script and is identical between the seed=42 and seed=43 runs
-(Section~\ref{sec:results}-D). Table~\ref{tab:finalconfigs} lists the resulting
+(Section~\ref{sec:results}-E). Table~\ref{tab:finalconfigs} lists the resulting
 parameter values for every model reported in this paper: the
 search-found configuration adopted as final for each of the four tree
 ensembles (Section~\ref{sec:results}-D--E), the hand-picked configuration used as a
@@ -2124,6 +2050,99 @@ that row's own configuration (Section~\ref{sec:results}-E, \ref{sec:results}-C).
 \end{table*}
 
 \FloatBarrier
+\section*{Reproducibility and Research Files}
+
+The complete source code implementing every step described in this
+paper, together with the seed manifest, the split specification, and
+the split-verification report, is maintained in a version-controlled
+repository. Access is currently restricted and shared with the
+supervising author; the repository will be made public, or an
+anonymized copy provided, according to the target venue's policy at
+submission time.
+% TODO(ask): no Zenodo/OSF DOI or separate anonymous-GitHub-link copy
+% currently exists in this repository (verified: no such reference found
+% anywhere in the repo). If one is to be created before submission, its
+% DOI/URL should replace the "according to the target venue's policy"
+% sentence above with a concrete link; otherwise this sentence is left
+% as the accurate, non-fabricated statement of current status.
+
+\begin{itemize}
+  \item \textbf{Code repository:} \url{https://github.com/mridvannahya/arp-spoofing-ciciot2023}
+  \item \textbf{Data and supplementary files:} included in the code
+        repository above (\texttt{results/}); the raw
+        CICIoT2023 dataset itself is obtained directly from its
+        original publisher (see Dataset entry below), not re-hosted
+        here.
+  \item \textbf{Code version:} commit \texttt{d2b4536}, release
+        \texttt{v1.1}, dated 2026-08-26
+  \item \textbf{Dataset:} CICIoT2023 is publicly released by the
+        Canadian Institute for Cybersecurity~\cite{ref7}; this study uses a
+        binary subset (benign $+$ MITM-ArpSpoofing) derived from it
+        under the dataset's own terms of use. No new data were
+        collected.
+\end{itemize}
+
+All experiments were run on an 11th Gen Intel Core i7-11800H CPU (8 cores,
+16 logical threads, 2.30~GHz base clock) with 16~GB RAM under Windows 11;
+no GPU acceleration was used. The Python
+scientific stack was pinned to fixed versions: pandas 3.0.3,
+NumPy 2.4.4, scikit-learn 1.8.0, SciPy 1.17.1, imbalanced-learn 0.14.1,
+LightGBM 4.6.0, XGBoost 3.2.0, CatBoost 1.2.10, matplotlib 3.10.9,
+seaborn 0.13.2, SHAP 0.52.0, LIME 0.2.0.1, and Optuna 4.9.0.
+Every random seed used anywhere in the pipeline is listed in the
+repository's seed manifest.
+
+\section*{Author Contributions (CRediT)}
+
+\textbf{Conceptualization:} M.\,R.\ Nahya.
+\textbf{Methodology:} M.\,R.\ Nahya.
+\textbf{Software:} M.\,R.\ Nahya.
+\textbf{Validation:} M.\,R.\ Nahya.
+\textbf{Formal analysis:} U.\,A.\ Zeybek.
+\textbf{Investigation:} M.\,R.\ Nahya.
+\textbf{Data curation:} M.\,R.\ Nahya.
+\textbf{Writing --- original draft:} U.\,A.\ Zeybek.
+\textbf{Writing --- review \& editing:} U.\,A.\ Zeybek.
+\textbf{Visualization:} M.\,R.\ Nahya.
+\textbf{Supervision:} M.\,R.\ Nahya.
+\textbf{Project administration:} U.\,A.\ Zeybek.
+
+\section*{Acknowledgments}
+
+The authors thank Mustafa Furkan Ceylan for supervision and guidance
+during this study.
+
+\section*{Declarations}
+
+\textbf{Conflict of interest:} The authors declare that they have no
+competing financial interests or personal relationships that could
+have appeared to influence the work reported in this paper.
+
+\textbf{Funding:} This research received no specific grant from any
+funding agency in the public, commercial, or not-for-profit sectors.
+
+\textbf{Ethics approval and data-use permission:} This study uses only
+the publicly released CICIoT2023 benchmark, which contains no human
+subjects and no personally identifying information; no ethics approval
+was required. The dataset is used in accordance with the terms under
+which its authors released it.
+
+\textbf{Data availability:} The CICIoT2023 dataset is publicly
+available from the Canadian Institute for Cybersecurity. The derived
+binary subset, the deduplication and split artifacts, and all
+intermediate results are maintained at the repository listed above;
+consistent with the Reproducibility and Research Files section, access
+to that repository is currently restricted to the supervising author
+and will be made public, or an anonymized copy provided, according to
+the target venue's policy at submission time.
+
+\textbf{Use of generative AI:} During the preparation of this work, the
+authors used Claude (Anthropic) to assist with data-processing and
+analysis code and with LaTeX document preparation. The experimental
+design, methodology, and interpretation of results are the authors'
+own. The authors reviewed and verified all AI-assisted content and
+take full responsibility for the final text.
+
 \clearpage
 
 \begin{thebibliography}{30}

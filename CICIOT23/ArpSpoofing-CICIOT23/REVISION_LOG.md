@@ -1499,3 +1499,139 @@ chased further). Page counts held at 28 EN / 32 TR. Re-ran the
 column-fill scan: the near-blank-column count is unchanged from before
 this addition (2 EN, 6 TR), confirming the extra reference-list lines
 did not introduce a new whitespace problem.
+
+## Round 4, CRediT reassignment + 19-item internal-consistency pass, 2026-08-26
+
+**CRediT.** Replaced the full Author Contributions block per explicit user
+spec: Supervision reassigned from M. F. Ceylan (removed from CRediT
+entirely, kept only in Acknowledgments, text there untouched) to M. R.
+Nahya; Validation, Investigation, Visualization moved from Zeybek to
+Nahya; Writing (original draft) and Project administration moved from
+Nahya to Zeybek. Resources/Funding acquisition left blank (unused
+roles), matching the existing convention and avoiding a conflict with
+Declarations' no-funding statement. Removed the now-resolved P2-4
+`% TODO(ask)` marker in both languages.
+
+**Items 1-16** (verified from source before editing, not just reworded):
+
+1. II-E's "only [8] and [12] report post-hoc explainability" contradicted
+   Table I's own [2]="single XAI"/[10]="rules" entries. Rewrote to "four
+   report some form of explanation ([2] single XAI, [8]/[12] SHAP alone,
+   [10] rule induction), none reports two independent methods compared
+   against each other"; folded the now-redundant Alani-repeat sentence
+   into it.
+2. Declarations > Data availability said intermediate results are
+   "available at the repository" while Reproducibility says access is
+   restricted to the supervising author. Made Data availability defer
+   to and match Reproducibility's actual status.
+3. VI's "zero structural cross-partition overlap rather than a
+   measured-and-disclosed 2.19%" conflated two different quantities
+   (2.19% is the exact-duplicate removal rate, not an overlap rate).
+   Reworded to "2.19% of rows removed as exact duplicates before
+   splitting, leaving zero verified cross-partition overlap."
+4. IV-E/V-A's "differences of the same small order of magnitude as the
+   F1 gap" was numerically wrong (train-time diff ~0.9%, model-size diff
+   ~11%, F1 diff ~0.09% -- verified by computing all three from the
+   already-published Table III numbers). Replaced with the actual
+   percentages and an accurate same-deployment-class characterization,
+   in both paragraphs.
+5. III-F.3's cross-reference to "Section IV-D" for the seed=42-vs-43
+   comparison was wrong (that table/discussion is in IV-E, confirmed by
+   the document's own subsection lettering). Fixed, plus a second,
+   identical error found by the requested document-wide scan in
+   Appendix A's intro sentence -- both corrected to IV-E.
+6. "three of the sixteen group-pair comparisons" -- verified the count
+   directly from `results/tables_v2/v2_error_pattern_config_sensitivity.csv`:
+   16 is correct (4 features x 4 group pairs), not the naively-expected
+   20 (5 features x 4), because the config-sensitivity check only
+   covers the 4 top-5 SHAP features shared by both configurations (the
+   5th slot differs: AVG hand-picked vs. HTTPS search-found, confirmed
+   against `v2_shap_config_sensitivity.csv`). Added the explanatory
+   parenthetical the user asked for rather than changing a number that
+   was already right.
+7. Fig. 3(a)'s "eight most discriminative by Spearman correlation"
+   included Telnet/SMTP, which panel (b)'s own caption said had
+   undefined correlation -- a real bug, not a wording issue. Traced to
+   `v2_07_figures.py::fig03_feature_dist_corr`: `sorted(corrs, key=corrs.get)`
+   was called on a dict whose NaN-valued entries (Telnet/SMTP are fully
+   constant, 921,446/921,446 zeros, confirmed by direct computation) sort
+   unpredictably instead of being excluded, so they could land anywhere
+   including the top-8/top-15. Fixed by dropping NaN before sorting;
+   regenerated both panels -- the corrected top-8/top-15 exclude
+   Telnet/SMTP entirely (replaced by AVG/Tot size in panel (a); the
+   heatmap now has zero blank cells). Removed the now-obsolete
+   "blank cells indicate undefined pairwise correlation" caption
+   sentence and replaced it with an explanation of why the two features
+   are absent.
+8. Added a 4-sentence "exploratory screening results" paragraph to the
+   start of IV-B (option (a), as instructed), reporting real, freshly
+   computed values for the true 39-feature univariate screen (Cliff's
+   delta / direction-free ROC-AUC / mutual information, same methodology
+   III-C already describes): top-4 agreement between ROC-AUC and Cliff's
+   delta (IAT/Rate/Protocol_Type/Time_To_Live), a genuine MI-ranking
+   disagreement for the same 4 (Time_To_Live/Protocol_Type outrank
+   IAT/Rate by MI), and the max-AUC=0.6987 figure cross-checked against
+   V-B's already-published "0.699" -- confirms the reproduction is
+   correct, not a new/different computation.
+9. Added the SHAP/LIME sample size (n=1,000, stratified proportionally
+   to the validation partition's own ~79.6%/20.4% class balance,
+   confirmed from `UNIFIED_SAMPLE_SIZE=1000` and the `stratify=y_val`
+   call in `v2_06_explainability.py`) to III-H, IV-G's opening, and
+   Fig. 15's caption; also clarified Fig. 15's own 20-seed stability
+   check runs on a fixed 30-instance subset of that 1,000
+   (`STABILITY_INSTANCES=30`), not the full sample.
+10. IV-D's "(a third, distinct partition...)" parenthetical about the
+    training partition was wrong (it's the same training partition used
+    elsewhere, not a third one) -- reworded to "(computed on the
+    training partition...)".
+11. Trimmed the Abstract from ~250-260 to 239 words (protocol-step
+    repetition cut, every numeric result kept: 0.9190, the CI, +0.0008,
+    2.81x, tau=0.8920, tau~-0.01); softened "attributable to LIME's own
+    measured re-run instability" to "consistent with LIME's own measured
+    re-run instability (top-5 seed stability 0.3743) rather than a clear
+    attribution," matching V-C's own hedging. Same trim/softening
+    applied to the TR abstract (which had one extra sentence EN didn't;
+    cut for parity rather than translated).
+12. Table IV's Competitor column (1.6cm) was too narrow for "Random
+    Forest" at \scriptsize with no good break point, visually merging
+    into the next column's text. Widened columns (2.0/2.3/0.85/1.65cm)
+    and added `\raggedright` to all four -- verified visually, "Random
+    Forest" now sits cleanly on its own.
+13. Table I's columns were too narrow for several cells ("minority"
+    running into the next column's "3-fold", etc.). Widened Journal/
+    Dataset-Task/Split-CV/Model-XAI/Metrics columns (using the ~4.5cm of
+    unused width the original 8-column layout left inside the table*
+    environment) and added `\raggedright` throughout -- verified
+    visually, no more cross-column crowding.
+14. III-A's opening paragraph and its "Deduplication precedes splitting"
+    paragraph both spelled out "a stratified 70/15/15 split with a fixed
+    random seed" almost verbatim. Shortened the first (earlier)
+    occurrence to "split as described below" / TR equivalent.
+15. Fig. 8 (fig13_seed_variance) and Fig. 9 (fig14_hpo_robustness) had
+    no explicit y-axis limits, so matplotlib's auto-scaling left the
+    XGBoost reference line (0.9182) and Random Forest's markers (~0.9058)
+    sitting right at the bottom edge. Added explicit `set_ylim` with 5%
+    padding (of the actual plotted data's own min/max range, computed
+    per-figure) to both; regenerated and verified visually -- both
+    reference points/markers now sit with clear margin.
+16. Reordered the end-of-document sections: Appendix A now comes
+    immediately after Conclusion and before Reproducibility/CRediT/
+    Acknowledgments/Declarations/References (was: ..."Declarations,
+    Appendix A, References). Done via a script-driven cut/reinsert on
+    both build scripts (not manual retyping, to avoid transcription
+    risk on a ~6KB block) and verified by locating every section by page
+    number in the recompiled PDF, in both languages.
+
+**Verification-only items (17-19), reported below in chat, not edited
+per the user's explicit instruction to report before touching anything.**
+
+All 16 edits re-verified after every change: 0 compile errors / 0
+undefined references in both languages. Final state: EN 29 pages (was
+28 after Round 4/Section B; the appendix move + new IV-B paragraph +
+Table I widening net out to +1), 20 overfull hboxes (unchanged from
+Section-B baseline), 0 overfull vboxes. TR 31 pages (was 32; net -1),
+21 overfull hboxes (was 22), 0 overfull vboxes. The small residual
+overfull hboxes on the Table I/Table IV pages were inspected visually at
+200 DPI and confirmed to be normal internal cell-wrapping tightness, not
+a visible defect (screenshotted and reviewed, not assumed clean from the
+warning magnitude alone).

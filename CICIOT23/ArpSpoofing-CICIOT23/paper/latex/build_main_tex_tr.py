@@ -147,38 +147,32 @@ abstract = r"""ARP spoofing tespit edicileri için raporlanan
 başarım literatür genelinde büyük ölçüde değişkenlik gösterir;
 genellikle bir skorun daha iyi bir modeli mi yoksa daha az
 denetlenmiş bir değerlendirmeyi mi yansıttığını yargılamaya yetecek
-metodolojik ayrıntı --- sızıntı kontrolü, eşit-bütçeli arama,
-birden fazla açıklanabilirlik yöntemi --- eksiktir. Bu çalışma,
+metodolojik ayrıntı eksiktir. Bu çalışma,
 CICIoT2023 üzerinde tam denetimli bir protokol
 yürütür: tam yinelenen satırlar, bölme
 \textit{sonrasında} değil \textit{öncesinde} çıkarılır, böylece bölümler
 arası tam-yinelenen sızıntı yapısal olarak imkânsız hâle gelir;
-altı model ailesi özdeş ön işleme altında karşılaştırılır; dört
+altı model ailesi özdeş ön işleme altında karşılaştırılır, dört
 ağaç-topluluğu ailesi eşit, yayımlanmış bir bütçe
-altında aranır ve arama ikinci bir bağımsız
-tohumla tekrarlanır; kazanan konfigürasyon, model seçimi için bir kez
+altında aranıp ikinci bir bağımsız
+tohumla tekrar aranarak; kazanan konfigürasyon, model seçimi için bir kez
 açılan bir test bölümü üzerinde eşleştirilmiş bootstrap güven
-aralığıyla doğrulanır, eğitim-tohumu varyansı ise bu dondurulmuş
-konfigürasyon altında 20 ek yeniden-eğitimle ardından ayrıca ölçülür; ve kazanan
-model SHAP ve
-LIME ile açıklanır, LIME kararlılık ölçümü ve
+aralığıyla doğrulanır, eğitim-tohumu varyansı bu dondurulmuş
+konfigürasyon altında 20 ek yeniden-eğitimle ölçülerek; ve kazanan
+model SHAP ve LIME ile, LIME'ın kendi kararlılığı ve
 bağımsız eğitilmiş bir rakip modelin kendi SHAP
-sıralamasıyla çapraz kontrol edilerek. LightGBM en yüksek test F1 skoruna
-(0.9190, \%95 GA [0.9170, 0.9209]) ulaşmıştır, ancak en yakın rakibi
-XGBoost'a karşı marjı küçüktür (+0.0008) ve eşleştirilmiş bootstrap
-altında sıfırdan istatistiksel olarak ayırt edilebilir değildir; ikincil
-ölçütler de (eğitim süresi, model boyutu) LightGBM'i desteklemez,
-bu nedenle seçim yalnızca F1 nokta tahminine dayanır.
-20-tohumlu bir eğitim-varyansı kontrolü, marjın LightGBM'in kendi
-eğitim-gürültüsünün 2.81 katı olduğunu gösterir; bu, eğitim
-rastgeleliğini eler, ancak marjın test bölümünün ötesine genellediğini
-kurmaz. SHAP'ın öznitelik sıralaması XGBoost'un kendi SHAP sıralamasıyla
-güçlü biçimde uyuşur (Kendall $\tau$ = 0.8920) --- bulguların tek bir
-uydurulmuş modelden çok veriyi yansıttığının kanıtı. SHAP ve LIME, kazanan
-modelin nihai konfigürasyonu için keskin biçimde ayrışır
-($\tau \approx -0.01$); bu, LIME'ın kendi ölçülen yeniden-çalıştırma
-kararsızlığından kaynaklanır, açıklayıcılardan birinin modelle
-uyuşmazlığından değil."""
+sıralamasıyla çapraz kontrol edilerek açıklanır. LightGBM en yüksek test F1 skoruna
+(0.9190, \%95 GA [0.9170, 0.9209]) ulaşmıştır, XGBoost'a karşı marjı
+küçüktür (+0.0008), sıfırdan istatistiksel olarak ayırt edilemez,
+ve LightGBM'in kendi 20-tohumlu eğitim gürültüsünün 2.81 katıdır ---
+bu, eğitim rastgeleliğini eler, ancak marjın bu bölümün ötesine
+genellediğini kurmaz. SHAP'ın öznitelik sıralaması XGBoost'un kendi SHAP
+sıralamasıyla güçlü biçimde uyuşur (Kendall $\tau$ = 0.8920), bulguların
+tek bir uydurulmuş modelden çok veriyi yansıttığının kanıtı. SHAP ve
+LIME, kazanan model için keskin biçimde ayrışır ($\tau \approx -0.01$),
+LIME'ın kendi ölçülen yeniden-çalıştırma kararsızlığıyla (ilk-5 tohum
+kararlılığı 0.3743) tutarlıdır, açıklayıcılardan birinin modelle
+uyuşmazlığına kesin bir atıf değil."""
 
 p(r"\begin{abstract}")
 p(cp(abstract))
@@ -379,10 +373,11 @@ p(r"\subsection{Açıklanabilirlik: Tek-Yöntemli Raporlama ve Kararlılık Boş
 
 iie1 = r"""SHAP~\cite{ref21} ve LIME~\cite{ref22}, bu çalışmada karşılaştırılan iki
 açıklanabilirlik yöntemidir (matematiksel temeller Bölüm~\ref{sec:method}H'de).
-En yakın on çalışmadan yalnızca \cite{ref8} ve \cite{ref12} herhangi bir
-sonradan-açıklama (post-hoc) raporlar ve ikisi de yalnızca SHAP kullanır;
-Alani ve ark.~\cite{ref2}, benzer biçimde, dedektörüne tek bir
-açıklanabilirlik yöntemi ekler. Gaspar ve ark.~\cite{ref24} ve Hermosilla
+En yakın on çalışmadan dördü bir tür açıklama raporlar
+(\cite{ref2} kendi dedektörüne eklenmiş tek bir XAI yöntemi,
+\cite{ref8} ve \cite{ref12} yalnızca SHAP, \cite{ref10} kural
+çıkarımı), ve hiçbiri birbirine karşı karşılaştırılan iki bağımsız
+sonradan-açıklama (post-hoc) yöntemi raporlamaz. Gaspar ve ark.~\cite{ref24} ve Hermosilla
 ve ark.~\cite{ref25} --- ARP-spoofing-CICIoT2023 kapsamının dışında ama
 genel soruyla doğrudan ilgili --- SHAP ve LIME'ı saldırı tespitine
 birlikte uygular (sırasıyla bir IoT çok katmanlı algılayıcısı ve
@@ -460,7 +455,7 @@ p(r"""\begin{table*}[!tbp]
 \scriptsize
 \renewcommand{\arraystretch}{1.3}
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{1.9cm}p{0.3cm}p{2.1cm}p{1.9cm}p{1.6cm}p{1.5cm}p{1.7cm}p{1.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{0.3cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}
 \toprule
 Çalışma & Yıl & Dergi (Ç, doğr.) & Veri kümesi \slash{} Görev & Bölme\slash{}ÇD, Sızıntı & Dengesizlik & Model, XAI & Ölçütler \\
 \midrule
@@ -658,9 +653,8 @@ bölmesinden önce tespit edilip çıkarılmıştır; bunun gerekçesi, yalnızc
 etiket sütunuyla sınırlı daha kaba bir taramanın, aksi halde işlem
 hattına sessizce doldurulmuş NaN'lar olarak girecek eksik öznitelik
 değerli satırları kaçıracak olmasıdır. Alt küme daha sonra (hemen
-aşağıda açıklandığı gibi) tekilleştirilmiş ve sabit
-bir rastgele tohum ile katmanlı bir 70/15/15 bölmeyle eğitim, doğrulama
-ve test bölümlerine ayrılmıştır. Eğitim bölümü, Bölüm~\ref{sec:method}F'de
+aşağıda açıklandığı gibi) tekilleştirilmiş ve aşağıda açıklandığı
+şekilde eğitim, doğrulama ve test bölümlerine ayrılmıştır. Eğitim bölümü, Bölüm~\ref{sec:method}F'de
 açıklanan beş-katlamalı çapraz doğrulama için yeterli istatistiksel güç
 sağlayacak büyüklüktedir; doğrulama bölümü bu işlem hattındaki her
 ayarlanabilir kararı (ölçekleyici seçimi, sınıf-dengeleme seçimi, karar
@@ -981,9 +975,9 @@ olmadığını sınamak için, tam 40-denemeli, üç-katlamalı arama, dört
 ağaç-topluluğu ailesinin tümü için, aynı eğitim bölümü ve aynı önceden
 hesaplanmış katlama ataması üzerinde, bağımsız bir örnekleyici tohumuyla
 (\texttt{tohum=43}, birincil \texttt{tohum=42}'ye karşı) ikinci kez
-yeniden çalıştırılmıştır; Bölüm~\ref{sec:results}D, her ailenin
+yeniden çalıştırılmıştır; Bölüm~\ref{sec:results}E, her ailenin
 en-iyi-bulunan çapraz-doğrulama F1'ini her iki tohum altında yan yana
-raporlar."""
+raporlar (Tablo~\ref{tab:seedrobust})."""
 
 p(cp(iiif4b))
 p()
@@ -1131,13 +1125,16 @@ burada $g$, bir yakınlık çekirdeği $\pi_x$ ile ağırlıklandırılmış, $x
 rastgele bozulmalarına (perturbations) uydurulmuş basit (doğrusal) bir
 modeldir ve $\Omega$, vekil karmaşıklığını cezalandırır. LIME'ın
 bozulma-örneklemesi rastgele (stochastic) olduğundan, örnek-başına
-açıklaması tohuma bağımlıdır; bu, açıklayıcıyı sabit bir örnek alt
-kümesi üzerinde 20 farklı tohum altında yeniden çalıştırarak ve her
+açıklaması tohuma bağımlıdır; bu, açıklayıcıyı (aşağıda açıklanan
+doğrulama örnekleminden alınan) sabit 30-örneklik bir alt küme üzerinde
+20 farklı tohum altında yeniden çalıştırarak ve her
 örneğin ilk-5 atfedilen özniteliğinin tohum çiftleri genelinde ortalama
 ikili Jaccard örtüşmesini ($J(A,B)=|A\cap B|/|A\cup B|$) ölçerek doğrudan
 nicelenir --- \cite{ref23} geleneğinde bir kararlılık indeksi. Her iki
 yöntem de, yöntem başına farklı boyutlu örneklemler yerine, aynı, tek,
-katmanlı doğrulama örneklemi üzerinde çalıştırılır; böylece sıralamaları
+katmanlı $n=1{,}000$ doğrulama örneklemi üzerinde (doğrulama bölümünün
+kendi \%79.6/20.4 zararsız/saldırı dengesiyle orantılı biçimde
+katmanlanmış) çalıştırılır; böylece sıralamaları
 arasındaki herhangi bir ayrışma, her yönteme gösterilen verideki bir
 farka atfedilemez. LIME yalnızca örnek-başına (yerel) açıklamalar
 ürettiğinden, bu çalışmada raporlanan toplu LIME öznitelik sıralaması,
@@ -1275,6 +1272,24 @@ yukarıdaki ablasyon-aday özniteliklerinde kullanılan Cliff's-delta etki
 büyüklüklerinden ve Bölüm~\ref{sec:results}G'de raporlanan SHAP-tabanlı
 önem sıralamasından ayrı bir tarama-aşaması sıralaması."""
 
+ivb0 = r"""Bölüm~\ref{sec:method}C'de açıklanan tek-değişkenli tarama, 39 özgün
+özniteliğin tümüne uygulandığında, üç istatistiğinden ikisinde yakından
+uyuşur: yön-bağımsız ROC-AUC'ye göre en güçlü dört tekil öznitelik ---
+\texttt{IAT} (0.6987), \texttt{Rate} (0.6941), \texttt{Protocol\_Type} (0.5948) ve
+\texttt{Time\_To\_Live} (0.5892) --- mutlak Cliff's delta'ya göre de aynı
+sırayla (sırasıyla 0.3974, 0.3882, 0.1895, 0.1784) sıralanır. Karşılıklı
+bilgi (mutual information) kısmen farklı bir tablo çizer:
+\texttt{Time\_To\_Live} (0.1161) ve \texttt{Protocol\_Type} (0.1129),
+\texttt{IAT} (0.0579) ve \texttt{Rate} (0.0547)'nin önüne geçer; Bölüm~\ref{sec:method}C'nin
+$k$-en-yakın-komşu MI kestiricisinin kendi kararsızlığına bağladığı türden
+bir uyuşmazlıktır bu, gerçek bir sıralama tersine dönmesi değil. Hiçbir
+tekil özniteliğin ROC-AUC'si 0.70'i geçmez, bu da bu çalışmanın daha
+geniş bulgusuyla (Bölüm~\ref{sec:discussion}B) tutarlıdır: hiçbir öznitelik bu
+görevi tek başına çözmez."""
+
+p(cp(ivb0))
+p()
+
 p(cp(ivb1))
 p()
 
@@ -1283,7 +1298,7 @@ p(r"\centering")
 p(r"\includegraphics[width=0.85\textwidth]{fig03a_feature_distributions.pdf}")
 p(r"\vspace{4pt}")
 p(r"\includegraphics[width=0.4\textwidth]{fig03b_correlation_heatmap.pdf}")
-p(r"\caption{" + cp("(a) Etiketle tek-değişkenli Spearman korelasyonuna göre en ayırt edici sekiz özniteliğin sınıf-bazlı dağılımı (1.--99. yüzdelik dilim aralığı); (b) aynı sıralamaya göre en iyi 15 özniteliğin Spearman korelasyon ısı haritası. Paneller sol-üst köşelerinde (a)/(b) olarak etiketlenmiştir; panel (a)'nın üstünde gösterilen Zararsız\\slash{}ARP Spoofing lejantı, panelin sekiz alt-grafiğinin tümüne uygulanır. Boş hücreler (\\texttt{Telnet}, \\texttt{SMTP}), neredeyse-sabit bir öznitelik için sıfır korelasyonu değil, tanımsız bir ikili korelasyonu gösterir.") + "}")
+p(r"\caption{" + cp("(a) Etiketle tek-değişkenli Spearman korelasyonuna göre en ayırt edici sekiz özniteliğin sınıf-bazlı dağılımı (1.--99. yüzdelik dilim aralığı); (b) aynı sıralamaya göre en iyi 15 özniteliğin Spearman korelasyon ısı haritası. Paneller sol-üst köşelerinde (a)/(b) olarak etiketlenmiştir; panel (a)'nın üstünde gösterilen Zararsız\\slash{}ARP Spoofing lejantı, panelin sekiz alt-grafiğinin tümüne uygulanır. İki öznitelik (\\texttt{Telnet}, \\texttt{SMTP}), eğitim bölümünde sabittir, bu nedenle etiketle korelasyonları tanımsızdır; sıfır korelasyonlu sayılmak yerine her iki sıralamadan da çıkarılmıştır.") + "}")
 p(r"\label{fig:f3}")
 p(r"\end{figure*}")
 p()
@@ -1335,8 +1350,8 @@ başvurulmaz.} Model başına tek bir elle-seçilmiş konfigürasyon altında,
 doğrulama bölümü üzerinde değerlendirildiğinde, altı aile şu sırayla
 sıralanmıştır: LightGBM (0.9157) $>$ XGBoost (0.9135) $>$ Random Forest
 (0.9115) $>$ CatBoost (0.9095) $>$ MLP (0.9001) $>$ Lojistik Regresyon
-(0.5279); eğitim bölümü üzerinde beş-katlamalı çapraz doğrulama (üçüncü,
-ayrı bir bölüm, burada yalnızca \textit{sıralamayı} kontrol etmek için
+(0.5279); beş-katlamalı çapraz doğrulama (eğitim bölümü üzerinde
+hesaplanır, burada yalnızca \textit{sıralamayı} kontrol etmek için
 kullanılır, yukarıdaki doğrulama skorlarını yeniden kestirmek için değil)
 aynı sıralamayı doğrulamıştır (LightGBM 0.9148 $\pm$ 0.0023, ağaç
 toplulukları arasında en düşük katlamadan-katlamaya varyans ---
@@ -1496,11 +1511,13 @@ sıfırı içerir, bu nedenle LightGBM'in nokta-tahmini üstünlüğü özellikl
 XGBoost'a karşı bu test bölümünde örnekleme gürültüsünden ayırt
 edilemez. İkincil seçim ölçütleri de (Bölüm~\ref{sec:method}G) bu berabere
 durumunu LightGBM lehine çözmez: kendi ilgili nihai konfigürasyonları
-altında, XGBoost marjinal olarak daha hızlı eğitilmiş (22.51~sn'ye
-karşı 22.71~sn) ve marjinal olarak daha küçük bir model üretmiştir
-(7.142~MB'a karşı 8.026~MB) --- F1 farkının kendisiyle aynı küçük
-büyüklük mertebesindeki farklar, ne yönde olursa olsun net bir
-ikincil-ölçüt avantajı değil. LightGBM,
+altında, XGBoost daha hızlı eğitilmiş (22.51~sn'ye
+karşı 22.71~sn, ihmal edilebilir bir fark, \%1'in altında) ve daha küçük
+bir model üretmiştir (7.142~MB'a karşı 8.026~MB, göreli olarak yaklaşık
+\%11'lik bir fark, F1 farkına oranla belirgin biçimde daha büyük); ancak
+her iki model de aynı dağıtım-boyutu sınıfında kalmaktadır, bu nedenle
+bu durum XGBoost için net bir ikincil-ölçüt avantajına denk gelmez.
+LightGBM,
 bu çalışmanın birincil seçim ölçütüyle tutarlı biçimde, F1
 nokta-tahmini gerekçesiyle kazanan model olarak raporlanır ve bu
 makalenin geri kalanında böyle kullanılmaya devam eder
@@ -1607,7 +1624,7 @@ p(r"""\begin{table}[htbp]
 \label{tab:pairdiff}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{1.6cm}p{2.6cm}p{0.9cm}p{1.7cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{0.85cm}>{\raggedright\arraybackslash}p{1.65cm}@{}}
 \toprule
 Rakip & Konfig. & Fark & \%95 GA \\
 \midrule
@@ -1737,9 +1754,14 @@ duyarlılığının en çok etki edebileceği yer burasıdır. LIME'ın kendi
 yakın, ancak nihai konfigürasyonun kendi kararlılığı belirgin biçimde
 daha geniş bir yayılıma sahiptir (standart sapma neredeyse iki katı).
 Hata-analizi etki büyüklükleri (Cliff's delta, yanlış/gerçek-pozitif/negatif
-grup çifti başına ilk-5 SHAP özniteliği; Bölüm~\ref{sec:results}G), iki
+grup çifti başına, her iki konfigürasyonun ilk-5 listesinde ortak olan
+dört SHAP özniteliği için --- \texttt{Max}, \texttt{Min}, \texttt{IAT}, \texttt{Time\_To\_Live};
+beşinci ilk-5 konumu burada karşılaştırılmaz çünkü her konfigürasyonda
+farklı bir öznitelikle doludur, elle-seçilmişte \texttt{AVG}, arama-bulunmuşta
+\texttt{HTTPS}; Bölüm~\ref{sec:results}G), iki
 konfigürasyon genelinde en fazla 0.1098 kaymaktadır (\texttt{IAT},
-yanlış-pozitif-vs-gerçek-negatif grup çifti); bu kayma, on altı grup-çifti karşılaştırmasından
+yanlış-pozitif-vs-gerçek-negatif grup çifti); bu kayma, on altı grup-çifti
+karşılaştırmasından (4 öznitelik $\times$ 4 grup çifti)
 üçünde nitel yorumu (ihmal edilebilir\slash küçük\slash orta\slash büyük) değiştirecek
 kadar büyüktür --- \texttt{IAT}'nin ve \texttt{Time\_To\_Live}'ın
 yanlış-pozitif-vs-gerçek-negatif çiftleri ortadan küçüğe kayar ve
@@ -1759,7 +1781,7 @@ p()
 p(r"\subsection{Kazanan Modelin Açıklanabilirlik Analizi}")
 
 ivg1 = r"""\textit{Bu alt bölümdeki her skor, Bölüm~\ref{sec:method}H'de açıklanan
-aynı, tek, katmanlı doğrulama örneği örneklemi üzerinde ölçülmüştür; test
+aynı, tek, katmanlı $n=1{,}000$ doğrulama örneği örneklemi üzerinde ölçülmüştür; test
 bölümü bu makalede hiçbir yerde açıklanabilirlik analizi için
 kullanılmamıştır. Aşağıda raporlanan her Kendall $\tau$, her yöntemin
 ürettiği tam 39-özniteliklik sıralama üzerinde hesaplanır, kısaltılmış
@@ -1928,7 +1950,7 @@ p()
 p(r"\begin{figure}[htbp]")
 p(r"\centering")
 p(r"\includegraphics[width=0.85\columnwidth]{fig11b_stability.pdf}")
-p(r"\caption{" + cp("LIME'ın kendi ilk-5 öznitelik kümesinin 20 bağımsız tohum genelinde, örnek başına, kararlılığı; dikey çizgi ortalamayı işaretler (0.3743).") + "}")
+p(r"\caption{" + cp("LIME'ın kendi ilk-5 öznitelik kümesinin 20 bağımsız tohum genelinde, örnek başına, kararlılığı; $n=1{,}000$ doğrulama örnekleminden (Bölüm~\\ref{sec:method}H) alınan, sabit 30 örnekten oluşan bir alt küme için. Dikey çizgi ortalamayı işaretler (0.3743).") + "}")
 p(r"\label{fig:f11b}")
 p(r"\end{figure}")
 p()
@@ -1966,8 +1988,9 @@ olduğunu) eler, ama bunun bu belirli test bölümünün ötesine genellediğini
 kurmaz. Bu çalışmada model
 seçimi ek olarak açık bir ikincil-ölçüt avantajına dayandırılamaz:
 XGBoost, kendi ilgili nihai konfigürasyonları altında (Bölüm~\ref{sec:results}E),
-LightGBM'den marjinal olarak daha hızlı eğitilir ve marjinal olarak daha
-küçük bir model üretir. LightGBM, bu çalışmanın birincil, önceden
+LightGBM'den daha hızlı eğitilir (ihmal edilebilir bir fark, \%1'in
+altında) ve daha küçük bir model üretir (yaklaşık \%11 daha küçük,
+ancak ikisi de aynı dağıtım-boyutu sınıfında kalır). LightGBM, bu çalışmanın birincil, önceden
 belirlenmiş seçim ölçütüyle tutarlı biçimde, yalnızca F1 nokta-tahmini
 gerekçesiyle kazanan model olarak raporlanır."""
 
@@ -2128,7 +2151,8 @@ açıklanabilirlik bulgularının, elle-seçilmiş ve arama-bulunmuş
 konfigürasyonları genelinde büyük ölçüde kararlı olduğunu bulmuştur, ama
 hata-örüntüsü etki büyüklükleri tam olarak konfigürasyondan-bağımsız
 değildir --- en büyük kayma (0.1098), on altı grup-çifti karşılaştırmasından
-üçünde nitel yorumu değiştirecek kadar büyüktü --- bu nedenle bu sağlamlık
+(ortak dört ilk-5 SHAP özniteliği $\times$ 4 grup çifti) üçünde nitel
+yorumu değiştirecek kadar büyüktü --- bu nedenle bu sağlamlık
 iddiası, yalnızca sıralama-düzeyi uyuşmadan varsayılmak yerine kısmi,
 tam olmayan olarak raporlanmıştır. Bölüm~\ref{sec:method}F'nin
 ikinci-tohumlu yeniden çalıştırması (Bölüm~\ref{sec:results}D, \ref{sec:results}E),
@@ -2202,8 +2226,9 @@ model-seçim kararı hakkında dürüstçe ne iddia edilebilir?"""
 vi2 = r"""Kalibre edilmiş cevap şudur: LightGBM, kendi eşit-bütçeli
 arama-bulunmuş konfigürasyonu altında, karşılaştırılan altı model
 ailesi arasında en yüksek test-bölümü F1'ine ulaşır (0.9190, \%95 GA
-[0.9170, 0.9209]), ölçülmüş-ve-açıklanmış \%2.19 yerine sıfır yapısal
-bölümler-arası örtüşmeye sahip bir popülasyon üzerinde.
+[0.9170, 0.9209]), bölme öncesinde satırların \%2.19'unun tam-yinelenen
+olarak çıkarıldığı, ardından sıfır doğrulanmış bölümler-arası örtüşme
+bırakan bir popülasyon üzerinde.
 LightGBM'in en yakın rakibi XGBoost'a karşı marjı küçüktür (+0.0008) ve
 eşleştirilmiş bir bootstrap altında sıfırdan istatistiksel olarak ayırt
 edilemez; ikincil ölçütler
@@ -2246,117 +2271,6 @@ for para in (vi1, vi2):
     p(cp(para))
     p()
 
-# ---------------------------------------------------- VERİ VE KOD ERİŞİMİ
-p(r"""\section*{Tekrarlanabilirlik ve Araştırma Dosyaları}
-
-Bu makalede açıklanan her adımı uygulayan tam kaynak kodu, tohum
-manifestosu, bölme şartnamesi ve bölme-doğrulama raporuyla birlikte,
-sürüm kontrollü bir depoda tutulmaktadır. Erişim şu anda kısıtlıdır ve
-danışman yazarla paylaşılmaktadır; depo, başvuru zamanında hedef
-derginin politikasına göre kamuya açılacak veya anonimleştirilmiş bir
-kopyası sağlanacaktır.
-% TODO(ask): bu depoda şu anda bir Zenodo/OSF DOI'si ya da ayrı bir
-% anonim-GitHub-bağlantısı kopyası bulunmuyor (doğrulandı: depo
-% içinde hiçbir yerde böyle bir referans bulunamadı). Başvurudan önce
-% biri oluşturulacaksa, DOI/URL'si yukarıdaki "hedef derginin
-% politikasına göre" cümlesinin yerine somut bir bağlantıyla
-% geçmelidir; aksi halde bu cümle mevcut durumun doğru,
-% uydurulmamış ifadesi olarak bırakılmıştır.
-
-\begin{itemize}
-  \item \textbf{Kod deposu:} \url{https://github.com/mridvannahya/arp-spoofing-ciciot2023}
-  \item \textbf{Veri ve ek dosyalar:} yukarıdaki kod deposunun içinde
-        (\texttt{results/}); ham CICIoT2023 veri kümesinin
-        kendisi doğrudan orijinal yayıncısından temin edilir (aşağıdaki
-        Veri kümesi maddesine bakınız), burada yeniden barındırılmaz.
-  \item \textbf{Kod sürümü:} commit \texttt{d2b4536}, sürüm
-        \texttt{v1.1}, 2026-08-26 tarihli
-  \item \textbf{Veri kümesi:} CICIoT2023, Kanada Siber Güvenlik
-        Enstitüsü tarafından kamuya açık olarak yayınlanmıştır~\cite{ref7};
-        bu çalışma ondan türetilmiş bir ikili alt küme (zararsız $+$
-        MITM-ArpSpoofing) kullanır, veri kümesinin kendi kullanım
-        koşulları altında. Yeni hiçbir veri toplanmamıştır.
-\end{itemize}
-
-Tüm deneyler 11.\ Nesil Intel Core i7-11800H CPU (8 çekirdek, 16 mantıksal
-iş parçacığı, 2,30~GHz taban saat hızı) ve 16~GB RAM ile Windows 11
-üzerinde çalıştırılmıştır; GPU hızlandırması kullanılmamıştır.
-Python bilimsel yığını sabit sürümlere sabitlenmiştir: pandas 3.0.3,
-NumPy 2.4.4, scikit-learn 1.8.0, SciPy 1.17.1, imbalanced-learn 0.14.1,
-LightGBM 4.6.0, XGBoost 3.2.0, CatBoost 1.2.10, matplotlib 3.10.9,
-seaborn 0.13.2, SHAP 0.52.0, LIME 0.2.0.1 ve Optuna 4.9.0.
-İşlem hattının herhangi bir yerinde kullanılan her rastgele tohum,
-deponun tohum manifestosunda listelenmiştir.""")
-p()
-
-p(r"""\section*{Yazar Katkıları (CRediT)}
-
-\textbf{Kavramsallaştırma:} M.\,R.\ Nahya.
-\textbf{Metodoloji:} M.\,R.\ Nahya.
-\textbf{Yazılım:} M.\,R.\ Nahya.
-\textbf{Doğrulama:} U.\,A.\ Zeybek.
-\textbf{Biçimsel analiz:} U.\,A.\ Zeybek.
-\textbf{Araştırma:} U.\,A.\ Zeybek.
-\textbf{Veri küratörlüğü:} M.\,R.\ Nahya.
-\textbf{Yazım --- özgün taslak:} M.\,R.\ Nahya.
-\textbf{Yazım --- gözden geçirme ve düzenleme:} U.\,A.\ Zeybek.
-\textbf{Görselleştirme:} U.\,A.\ Zeybek.
-\textbf{Proje yönetimi:} M.\,R.\ Nahya.
-\textbf{Danışmanlık:} M.\,F.\ Ceylan (bkz.\ Teşekkür).""")
-p()
-p(r"""% TODO(ask): P2-4 -- CRediT kararı. Yazar olmayan biri (Ceylan bir
-% yazar değildir) için "Danışmanlık" rolü listelenmesi bazı dergilerde
-% yazarlık tutarsızlığı olarak okunabilir. İki seçenek, karar
-% kullanıcıya bırakılmıştır:
-%   (a) Ceylan'ı listelenmiş bir yazar olarak ekle ve bu CRediT satırını
-%       koru; veya
-%   (b) bu CRediT satırını kaldır ve Ceylan'ı yalnızca Teşekkür'de tut
-%       (mevcut Teşekkür metni kendi başına zaten yeterlidir).
-% Burada çözülmemiştir -- mevcut metin (hem CRediT satırı hem Teşekkür)
-% kullanıcının kararı beklenirken değiştirilmeden bırakılmıştır.""")
-p()
-
-p(r"""\section*{Teşekkür}
-
-Yazarlar, bu çalışma boyunca danışmanlığı ve rehberliği için Mustafa
-Furkan Ceylan'a teşekkür eder.""")
-p()
-
-p(r"""\section*{Beyanlar}
-
-\textbf{Çıkar çatışması:} Yazarlar, bu makalede raporlanan çalışmayı
-etkilemiş gibi görünebilecek herhangi bir rekabetçi mali çıkarları veya
-kişisel ilişkileri olmadığını beyan eder.
-
-\textbf{Finansman:} Bu araştırma kamu, ticari veya kâr amacı gütmeyen
-sektörlerdeki herhangi bir finansman kuruluşundan özel bir hibe
-almamıştır.
-
-\textbf{Etik onay ve veri kullanım izni:} Bu çalışma yalnızca kamuya
-açık CICIoT2023 kıyaslama kümesini kullanır, bu kümede insan denek ve
-kişisel olarak tanımlayıcı hiçbir bilgi yoktur; hiçbir etik onay
-gerekmemiştir. Veri kümesi, yazarlarının yayınladığı koşullara uygun
-olarak kullanılmıştır.
-
-\textbf{Veri erişilebilirliği:} CICIoT2023 veri kümesi Kanada Siber
-Güvenlik Enstitüsü'nden kamuya açık olarak erişilebilirdir. Türetilmiş
-ikili alt küme, tekilleştirme ve bölme çıktıları, ve tüm ara sonuçlar
-yukarıda listelenen depoda mevcuttur.
-
-\textbf{Üretken yapay zekâ kullanımı:} Bu çalışmanın hazırlanması
-sırasında yazarlar, veri işleme ve analiz kodlarının hazırlanmasında ve
-LaTeX belge hazırlığında Claude'dan (Anthropic) yararlanmıştır.
-Deneysel tasarım, metodoloji ve sonuçların yorumlanması yazarlara
-aittir. Yazarlar yapay zekâ yardımıyla üretilen tüm içeriği gözden
-geçirip doğrulamış ve nihai metnin tüm sorumluluğunu üstlenmiştir.""")
-p()
-
-# ------------------------------------------------------------ (Ek A/B çıkarıldı;
-# Karar Kaydı tablosu build_ek_materyal_tr.py -> ek_materyal_tr.tex'e
-# taşındı (ayrı ek materyal PDF'i). Değişiklik Günlüğü + Boşluk
-# Doğrulama Skoru paper/arsiv/eski_ek_B_changelog_ve_gap_score.md'ye
-# arşivlendi, hiçbir yerde yayınlanmıyor. Bkz. AJAN_PROMPT_v2_TAM.md Görev B.
-
 # ------------------------------------------------------------- EK A (P0-3)
 p(r"\clearpage")
 p(r"\appendices")
@@ -2365,7 +2279,7 @@ p(r"\section{Hiperparametre Arama Uzayı ve Nihai Konfigürasyonlar}\label{app:h
 appa_intro_tr = r"""Tablo~\ref{tab:searchspace}, dört ağaç-topluluğu ailesinin
 her biri için (Bölüm~\ref{sec:method}F) taranan Optuna TPE arama uzayını listeler;
 aşağıdaki her dağılım ve sınır doğrudan arama betiğinden okunmuştur ve
-seed=42 ile seed=43 çalışmaları arasında özdeştir (Bölüm~\ref{sec:results}D).
+seed=42 ile seed=43 çalışmaları arasında özdeştir (Bölüm~\ref{sec:results}E).
 Tablo~\ref{tab:finalconfigs}, bu çalışmada raporlanan her model için ortaya
 çıkan parametre değerlerini listeler: dört ağaç topluluğunun her biri için
 nihai olarak benimsenen arama-ile-bulunmuş konfigürasyon
@@ -2468,6 +2382,111 @@ bölümünde F1-optimal değerdir (Bölüm~\ref{sec:results}E, \ref{sec:results}
 """)
 
 p(r"\FloatBarrier")
+
+
+# ---------------------------------------------------- VERİ VE KOD ERİŞİMİ
+p(r"""\section*{Tekrarlanabilirlik ve Araştırma Dosyaları}
+
+Bu makalede açıklanan her adımı uygulayan tam kaynak kodu, tohum
+manifestosu, bölme şartnamesi ve bölme-doğrulama raporuyla birlikte,
+sürüm kontrollü bir depoda tutulmaktadır. Erişim şu anda kısıtlıdır ve
+danışman yazarla paylaşılmaktadır; depo, başvuru zamanında hedef
+derginin politikasına göre kamuya açılacak veya anonimleştirilmiş bir
+kopyası sağlanacaktır.
+% TODO(ask): bu depoda şu anda bir Zenodo/OSF DOI'si ya da ayrı bir
+% anonim-GitHub-bağlantısı kopyası bulunmuyor (doğrulandı: depo
+% içinde hiçbir yerde böyle bir referans bulunamadı). Başvurudan önce
+% biri oluşturulacaksa, DOI/URL'si yukarıdaki "hedef derginin
+% politikasına göre" cümlesinin yerine somut bir bağlantıyla
+% geçmelidir; aksi halde bu cümle mevcut durumun doğru,
+% uydurulmamış ifadesi olarak bırakılmıştır.
+
+\begin{itemize}
+  \item \textbf{Kod deposu:} \url{https://github.com/mridvannahya/arp-spoofing-ciciot2023}
+  \item \textbf{Veri ve ek dosyalar:} yukarıdaki kod deposunun içinde
+        (\texttt{results/}); ham CICIoT2023 veri kümesinin
+        kendisi doğrudan orijinal yayıncısından temin edilir (aşağıdaki
+        Veri kümesi maddesine bakınız), burada yeniden barındırılmaz.
+  \item \textbf{Kod sürümü:} commit \texttt{d2b4536}, sürüm
+        \texttt{v1.1}, 2026-08-26 tarihli
+  \item \textbf{Veri kümesi:} CICIoT2023, Kanada Siber Güvenlik
+        Enstitüsü tarafından kamuya açık olarak yayınlanmıştır~\cite{ref7};
+        bu çalışma ondan türetilmiş bir ikili alt küme (zararsız $+$
+        MITM-ArpSpoofing) kullanır, veri kümesinin kendi kullanım
+        koşulları altında. Yeni hiçbir veri toplanmamıştır.
+\end{itemize}
+
+Tüm deneyler 11.\ Nesil Intel Core i7-11800H CPU (8 çekirdek, 16 mantıksal
+iş parçacığı, 2,30~GHz taban saat hızı) ve 16~GB RAM ile Windows 11
+üzerinde çalıştırılmıştır; GPU hızlandırması kullanılmamıştır.
+Python bilimsel yığını sabit sürümlere sabitlenmiştir: pandas 3.0.3,
+NumPy 2.4.4, scikit-learn 1.8.0, SciPy 1.17.1, imbalanced-learn 0.14.1,
+LightGBM 4.6.0, XGBoost 3.2.0, CatBoost 1.2.10, matplotlib 3.10.9,
+seaborn 0.13.2, SHAP 0.52.0, LIME 0.2.0.1 ve Optuna 4.9.0.
+İşlem hattının herhangi bir yerinde kullanılan her rastgele tohum,
+deponun tohum manifestosunda listelenmiştir.""")
+p()
+
+p(r"""\section*{Yazar Katkıları (CRediT)}
+
+\textbf{Kavramsallaştırma:} M.\,R.\ Nahya.
+\textbf{Metodoloji:} M.\,R.\ Nahya.
+\textbf{Yazılım:} M.\,R.\ Nahya.
+\textbf{Doğrulama:} M.\,R.\ Nahya.
+\textbf{Biçimsel analiz:} U.\,A.\ Zeybek.
+\textbf{Araştırma:} M.\,R.\ Nahya.
+\textbf{Veri küratörlüğü:} M.\,R.\ Nahya.
+\textbf{Yazım --- özgün taslak:} U.\,A.\ Zeybek.
+\textbf{Yazım --- gözden geçirme ve düzenleme:} U.\,A.\ Zeybek.
+\textbf{Görselleştirme:} M.\,R.\ Nahya.
+\textbf{Danışmanlık:} M.\,R.\ Nahya.
+\textbf{Proje yönetimi:} U.\,A.\ Zeybek.""")
+p()
+
+p(r"""\section*{Teşekkür}
+
+Yazarlar, bu çalışma boyunca danışmanlığı ve rehberliği için Mustafa
+Furkan Ceylan'a teşekkür eder.""")
+p()
+
+p(r"""\section*{Beyanlar}
+
+\textbf{Çıkar çatışması:} Yazarlar, bu makalede raporlanan çalışmayı
+etkilemiş gibi görünebilecek herhangi bir rekabetçi mali çıkarları veya
+kişisel ilişkileri olmadığını beyan eder.
+
+\textbf{Finansman:} Bu araştırma kamu, ticari veya kâr amacı gütmeyen
+sektörlerdeki herhangi bir finansman kuruluşundan özel bir hibe
+almamıştır.
+
+\textbf{Etik onay ve veri kullanım izni:} Bu çalışma yalnızca kamuya
+açık CICIoT2023 kıyaslama kümesini kullanır, bu kümede insan denek ve
+kişisel olarak tanımlayıcı hiçbir bilgi yoktur; hiçbir etik onay
+gerekmemiştir. Veri kümesi, yazarlarının yayınladığı koşullara uygun
+olarak kullanılmıştır.
+
+\textbf{Veri erişilebilirliği:} CICIoT2023 veri kümesi Kanada Siber
+Güvenlik Enstitüsü'nden kamuya açık olarak erişilebilirdir. Türetilmiş
+ikili alt küme, tekilleştirme ve bölme çıktıları, ve tüm ara sonuçlar
+yukarıda listelenen depoda tutulmaktadır; Tekrarlanabilirlik ve
+Araştırma Dosyaları bölümüyle tutarlı biçimde, bu depoya erişim şu anda
+danışman yazarla sınırlıdır ve başvuru zamanında hedef derginin
+politikasına göre kamuya açılacak veya anonimleştirilmiş bir kopyası
+sağlanacaktır.
+
+\textbf{Üretken yapay zekâ kullanımı:} Bu çalışmanın hazırlanması
+sırasında yazarlar, veri işleme ve analiz kodlarının hazırlanmasında ve
+LaTeX belge hazırlığında Claude'dan (Anthropic) yararlanmıştır.
+Deneysel tasarım, metodoloji ve sonuçların yorumlanması yazarlara
+aittir. Yazarlar yapay zekâ yardımıyla üretilen tüm içeriği gözden
+geçirip doğrulamış ve nihai metnin tüm sorumluluğunu üstlenmiştir.""")
+p()
+
+# ------------------------------------------------------------ (Ek A/B çıkarıldı;
+# Karar Kaydı tablosu build_ek_materyal_tr.py -> ek_materyal_tr.tex'e
+# taşındı (ayrı ek materyal PDF'i). Değişiklik Günlüğü + Boşluk
+# Doğrulama Skoru paper/arsiv/eski_ek_B_changelog_ve_gap_score.md'ye
+# arşivlendi, hiçbir yerde yayınlanmıyor. Bkz. AJAN_PROMPT_v2_TAM.md Görev B.
 
 # --------------------------------------------------------------- KAYNAKLAR
 # NOT: Kaynakça, akademik gelenek gereği özgün (İngilizce) dilinde

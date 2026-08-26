@@ -68,7 +68,16 @@ def fig03_feature_dist_corr(train, feature_cols):
     ranked = pd.read_csv(TABLES_DIR / "v2_candidate_features.csv") if (TABLES_DIR / "v2_candidate_features.csv").exists() else None
     # Basit siralama: mutlak korelasyon ile etiket arasi (Spearman) -- gorsellestirme icin yeterli
     y = train["binary_label"]
-    corrs = {f: abs(train[f].corr(y, method="spearman")) for f in feature_cols}
+    # NaN-korelasyonlu (tamamen sabit) oznitelikleri sirlamadan ONCE at --
+    # aksi halde Telnet/SMTP gibi sabit ozniteliklerin NaN anahtar degeri
+    # sorted(..., reverse=True) sirasinda ongorulemez sekilde herhangi bir
+    # konuma (top-8/top-15 dahil) dusebilir, cunku NaN karsilastirmalari
+    # daima False dondurur ve toplam siralamayi bozar.
+    corrs = {}
+    for f in feature_cols:
+        c = train[f].corr(y, method="spearman")
+        if pd.notna(c):
+            corrs[f] = abs(c)
     top8 = sorted(corrs, key=corrs.get, reverse=True)[:8]
     top15 = sorted(corrs, key=corrs.get, reverse=True)[:15]
 
@@ -332,6 +341,10 @@ def fig13_seed_variance():
     ax.axhline(mean_f1, color="#0072B2", ls="-", lw=1.0, label=f"{summ['kazanan_model']} seed-mean")
     runner_f1 = float(summ["en_yakin_rakip_f1"])
     ax.axhline(runner_f1, color="#D55E00", ls="--", lw=1.2, label=f"{summ['en_yakin_rakip']} (seed=42)")
+    all_y = list(sv["f1_test"].values) + [mean_f1, runner_f1]
+    y_lo, y_hi = min(all_y), max(all_y)
+    pad = (y_hi - y_lo) * 0.05 or 0.0005
+    ax.set_ylim(y_lo - pad, y_hi + pad)
     ax.set_xlabel("Random seed (training only)"); ax.set_ylabel("Test F1")
     ax.legend(frameon=False, fontsize=6)
     fig.tight_layout()
@@ -353,6 +366,10 @@ def fig14_hpo_robustness():
     for i, (model, a, b) in enumerate(rows):
         ax.plot([0, 1], [a, b], color=MODEL_COLORS[model], marker=MODEL_MARKERS[model], markersize=6, lw=1.2, label=LABELS[model])
     ax.set_xticks([0, 1]); ax.set_xticklabels(["seed=42", "seed=43"])
+    all_y = [v for _, a, b in rows for v in (a, b)]
+    y_lo, y_hi = min(all_y), max(all_y)
+    pad = (y_hi - y_lo) * 0.05 or 0.0005
+    ax.set_ylim(y_lo - pad, y_hi + pad)
     ax.set_ylabel("Best CV F1 (equal-budget search)")
     ax.legend(frameon=False, fontsize=6, loc="lower right")
     fig.tight_layout()
