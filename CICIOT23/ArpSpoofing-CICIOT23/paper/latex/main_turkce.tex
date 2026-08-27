@@ -124,10 +124,10 @@ bu, eğitim rastgeleliğini eler, ancak marjın bu bölümün ötesine
 genellediğini kurmaz. SHAP'ın öznitelik sıralaması XGBoost'un kendi SHAP
 sıralamasıyla güçlü biçimde uyuşur (Kendall $\tau$ = 0.8920), bulguların
 tek bir uydurulmuş modelden çok veriyi yansıttığının kanıtı. SHAP ve
-LIME, kazanan model için keskin biçimde ayrışır ($\tau \approx -0.01$),
-LIME'ın kendi ölçülen yeniden-çalıştırma kararsızlığıyla (ilk-5 tohum
-kararlılığı 0.3743) tutarlıdır, açıklayıcılardan birinin modelle
-uyuşmazlığına kesin bir atıf değil.
+LIME, kazanan model için keskin biçimde ayrışır ($\tau \approx -0.01$);
+LIME'ın kendi ölçülen yeniden-çalıştırma kararsızlığı (ilk-5 tohum
+kararlılığı 0.3743) bu ayrışmayı açıklamaya yeterlidir, bu nedenle
+açıklayıcılardan birinin modelle uyuşmazlığı olarak okunmaz.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -638,12 +638,16 @@ bulunmadığı iddiası olarak okunmamalıdır.
 her öznitelikle ikili Spearman korelasyonu açısından profillenmiştir.
 Bir özniteliğin iki sınıf arasındaki ayırt edici sinyali, üç bağımsız,
 birbirini tamamlayan istatistikle --- Cliff's delta, tek-öznitelik ROC-AUC
-ve etiketle karşılıklı bilgi (mutual information) --- üçgenlenmiştir;
+ve etiketle karşılıklı bilgi (mutual information) --- keşfedilmiştir;
 çünkü bir $k$-en-yakın-komşu karşılıklı-bilgi kestiricisinin düşük-kardinaliteli
 veya neredeyse-sabit değişkenlerde kararsız olduğu bilinmektedir, bu
 nedenle herhangi birinin tek başına değil, farklı yönde yanlı üç
-istatistik arasındaki uzlaşmanın kendisi, bir özniteliğin görünürdeki
-önemi için kabul ölçütü olmuştur. Aşağıdaki üç istatistiğin tümü yalnızca
+istatistik arasındaki uzlaşmanın kendisi, bu keşifsel, önceden-ilan
+öncesi aşamada hangi özniteliklerin daha yakından incelenmeyi hak
+ettiğine yön vermiştir; bu üç istatistik bir keşif ve profilleme
+aracıdır, resmî kabul ölçütünün kendisi değildir --- mühendislik
+öznitelik adayları için o ölçüt, Bölüm~\ref{sec:method}-D'de tanımlanan
+ayrı, dört-eşikli önceden-ilan edilmiş taramadır. Aşağıdaki üç istatistiğin tümü yalnızca
 eğitim bölümü üzerinde hesaplanır (asla doğrulama veya test üzerinde
 değil), bu makaledeki her diğer keşifsel veya öznitelik-seçim kararıyla
 tutarlı biçimde.
@@ -1093,7 +1097,9 @@ farklı soruları yanıtlarlar, bir tutarsızlık değil.
 \end{figure}
 
 \subsection{Öznitelik Mühendisliği Bulguları}
-Bölüm~\ref{sec:method}-C'de açıklanan tek-değişkenli tarama, 39 özgün
+\textit{Bu alt bölümdeki her skor, tekilleştirilmiş, bölünmüş protokolün
+(Bölüm~\ref{sec:method}-A) eğitim veya doğrulama bölümü üzerinde
+ölçülmüştür.} Bölüm~\ref{sec:method}-C'de açıklanan tek-değişkenli tarama, 39 özgün
 özniteliğin tümüne uygulandığında, üç istatistiğinden ikisinde yakından
 uyuşur: yön-bağımsız ROC-AUC'ye göre en güçlü dört tekil öznitelik ---
 \texttt{IAT} (0.6987), \texttt{Rate} (0.6941), \texttt{Protocol\_Type} (0.5948) ve
@@ -1108,9 +1114,7 @@ tekil özniteliğin ROC-AUC'si 0.70'i geçmez, bu da bu çalışmanın daha
 geniş bulgusuyla (Bölüm~\ref{sec:discussion}-B) tutarlıdır: hiçbir öznitelik bu
 görevi tek başına çözmez.
 
-\textit{Bu alt bölümdeki her skor, tekilleştirilmiş, bölünmüş protokolün
-(Bölüm~\ref{sec:method}-A) eğitim veya doğrulama bölümü üzerinde
-ölçülmüştür.} Altı aday mühendislik özniteliğinden
+Altı aday mühendislik özniteliğinden
 ikisi önceden ilan edilmiş taramayı geçmiştir (\texttt{ttl\_deviation}:
 Cliff's delta = 0.1810, MI = 0.0717, \texttt{Time\_To\_Live}'a karşı
 $\max|\rho|$ = 0.641, sabit-oran = 0.0818; \texttt{size\_range\_ratio}:
@@ -1146,9 +1150,15 @@ kendisi raporlanan bir bulgudur.
 Şekil~\ref{fig:f3}, bağlam için, etiketle tek-değişkenli Spearman
 korelasyonuna göre en ayırt edici \textit{özgün} özniteliklerin
 sınıf-bazlı dağılımlarını ve ikili korelasyon yapısını göstermektedir ---
-yukarıdaki ablasyon-aday özniteliklerinde kullanılan Cliff's-delta etki
-büyüklüklerinden ve Bölüm~\ref{sec:results}-G'de raporlanan SHAP-tabanlı
-önem sıralamasından ayrı bir tarama-aşaması sıralaması.
+üçüncü, tarama-aşaması bir sıralama, şunların hepsinden ayrı: (i) bu
+alt bölümü açan ROC-AUC/Cliff's-delta/karşılıklı-bilgi sıralaması,
+aynı 39 özgün öznitelik üzerinde ama Spearman korelasyonundan farklı üç
+istatistikle hesaplanmış; (ii) yukarıda altı mühendislik-aday
+özniteliği için kullanılan Cliff's-delta etki büyüklükleri ve bunların
+önceden ilan edilmiş eşikleri; ve (iii) Bölüm~\ref{sec:results}-G'de raporlanan,
+kazanan modelin SHAP-tabanlı önem sıralaması. Dört sıralamanın tümü
+meşru, farklı amaçlara hizmet eden öznitelik-önem bakış açılarıdır ve
+birebir uyuşmaları beklenmez.
 
 \begin{figure*}[!tbp]
 \centering
@@ -1972,7 +1982,7 @@ değildir --- en büyük kayma (0.1098), on altı grup-çifti karşılaştırmas
 yorumu değiştirecek kadar büyüktü --- bu nedenle bu sağlamlık
 iddiası, yalnızca sıralama-düzeyi uyuşmadan varsayılmak yerine kısmi,
 tam olmayan olarak raporlanmıştır. Bölüm~\ref{sec:method}-F'nin
-ikinci-tohumlu yeniden çalıştırması (Bölüm~\ref{sec:results}-D, \ref{sec:results}-E),
+ikinci-tohumlu yeniden çalıştırması (Bölüm~\ref{sec:results}-E, Tablo~\ref{tab:seedrobust}),
 aramanın kendi sonucunun örnekleyicinin tohumuna duyarlı olup olmadığını,
 yalnızca ilan etmek yerine doğrudan kontrol eder. LIME'ın toplu öznitelik
 sıralaması, SHAP'ın aksiyomlarına benzer bir toplama garantisi olmayan,
@@ -2082,6 +2092,7 @@ sınırlandırabilir.
 \clearpage
 \appendices
 \section{Hiperparametre Arama Uzayı ve Nihai Konfigürasyonlar}\label{app:hp}
+\FloatBarrier
 Tablo~\ref{tab:searchspace}, dört ağaç-topluluğu ailesinin
 her biri için (Bölüm~\ref{sec:method}-F) taranan Optuna TPE arama uzayını listeler;
 aşağıdaki her dağılım ve sınır doğrudan arama betiğinden okunmuştur ve
@@ -2094,7 +2105,7 @@ kullanılan elle-seçilmiş konfigürasyon, ve Bölüm~\ref{sec:results}-E ikisi
 karşılaştırdığı için, LightGBM'in arama-ile-bulunmuş konfigürasyonunun
 yanında kendi elle-seçilmiş konfigürasyonu.
 
-\begin{table*}[!tbp]
+\begin{table*}[!h]
 \centering
 \caption{Optuna TPE Arama Uzayı, Dört Ağaç-Topluluğu Ailesi (40 Deneme, 3-Katlamalı ÇD, Seed=42/43)}
 \label{tab:searchspace}
@@ -2149,7 +2160,7 @@ eksendir (Bölüm~\ref{sec:results}-D).}
 \end{table*}
 
 \FloatBarrier
-\begin{table*}[!tbp]
+\begin{table*}[!h]
 \centering
 \caption{Bu Çalışmada Raporlanan Her Model İçin Nihai Konfigürasyonlar (Parametreler ve Karar Eşiği)}
 \label{tab:finalconfigs}

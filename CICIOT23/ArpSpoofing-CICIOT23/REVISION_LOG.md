@@ -1635,3 +1635,46 @@ overfull hboxes on the Table I/Table IV pages were inspected visually at
 200 DPI and confirmed to be normal internal cell-wrapping tightness, not
 a visible defect (screenshotted and reviewed, not assumed clean from the
 warning magnitude alone).
+
+## Round 5, 6-item precision pass, 2026-08-26
+
+1. Abstract's final sentence replaced verbatim with the user-supplied
+   text (softened attribution phrasing). Final count: 244 words (was
+   239), under the 250 limit.
+2. V-C's "Section III-F's second-seed re-run (Section IV-D, IV-E)" was
+   a leftover from the prior round's cross-reference scan -- fixed to
+   "(Section IV-E, Table V)". Re-scanned every remaining
+   `Section~\ref{sec:results}D` occurrence in both files (17 in EN, 17
+   in TR): all are legitimate D-content (hand-picked six-model
+   comparison, or the explicitly-protected Table II top-10-range
+   references) -- none else needed changing.
+3. III-C's "agreement...was the acceptance criterion for a feature's
+   apparent importance" reworded to describe the 3-statistic screen as
+   an exploratory/profiling tool, with the actual formal acceptance
+   criterion (III-D's 4-threshold pre-registered screen) named
+   explicitly. III-D's own thresholds/numbers untouched.
+4. Table VII/VIII were floating to the physical top of the Appendix's
+   fresh page, rendering *above* the "Appendix A" heading despite
+   coming after it in source. `\FloatBarrier` right after the heading
+   did **not** fix this (floats can still seek page-top within a
+   barrier-satisfied page); `[!ht]` didn't either. What worked: dropping
+   the "t" (top-of-page-seeking) placement option entirely --
+   `[!tbp]` -> `[!h]` for these two tables only. Verified by re-rendering
+   at 150 DPI in both languages: Appendix A heading + intro now sits
+   alone on its own page, both tables follow correctly on the next
+   page. Net effect on page count: zero (EN 29, TR 31, both unchanged).
+5. Moved III-B's (recte IV-B's) scope sentence to the true start of the
+   subsection, ahead of the new ROC-AUC/Cliff/MI paragraph. Expanded
+   the closing Fig. 3 sentence to explicitly name all three other
+   rankings in this paper (opening ROC-AUC/Cliff/MI, ablation-candidate
+   Cliff's-delta thresholds, IV-G's SHAP ranking) and state plainly that
+   none of the four is expected to agree with another.
+6. Bumped Fig. 8/Fig. 9's y-axis padding from the prior round's 5% to
+   8% per this round's instruction, regenerated, and re-verified
+   visually at 200 DPI -- both reference points now sit with clearly
+   more margin from the axis floor.
+
+Re-verified after all six: 0 compile errors / 0 undefined references,
+both languages; hbox-overfull unchanged (EN 20, TR 21); 0 overfull
+vboxes; numeric-integrity script confirms zero existing values changed
+or removed in either language.

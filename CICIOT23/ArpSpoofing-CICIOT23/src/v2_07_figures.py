@@ -343,7 +343,7 @@ def fig13_seed_variance():
     ax.axhline(runner_f1, color="#D55E00", ls="--", lw=1.2, label=f"{summ['en_yakin_rakip']} (seed=42)")
     all_y = list(sv["f1_test"].values) + [mean_f1, runner_f1]
     y_lo, y_hi = min(all_y), max(all_y)
-    pad = (y_hi - y_lo) * 0.05 or 0.0005
+    pad = (y_hi - y_lo) * 0.08 or 0.0008
     ax.set_ylim(y_lo - pad, y_hi + pad)
     ax.set_xlabel("Random seed (training only)"); ax.set_ylabel("Test F1")
     ax.legend(frameon=False, fontsize=6)
@@ -368,7 +368,7 @@ def fig14_hpo_robustness():
     ax.set_xticks([0, 1]); ax.set_xticklabels(["seed=42", "seed=43"])
     all_y = [v for _, a, b in rows for v in (a, b)]
     y_lo, y_hi = min(all_y), max(all_y)
-    pad = (y_hi - y_lo) * 0.05 or 0.0005
+    pad = (y_hi - y_lo) * 0.08 or 0.0008
     ax.set_ylim(y_lo - pad, y_hi + pad)
     ax.set_ylabel("Best CV F1 (equal-budget search)")
     ax.legend(frameon=False, fontsize=6, loc="lower right")

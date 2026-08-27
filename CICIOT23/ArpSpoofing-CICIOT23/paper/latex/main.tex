@@ -94,10 +94,10 @@ establishing that the margin generalizes beyond this partition. SHAP's
 feature ranking agrees strongly with XGBoost's own SHAP ranking
 (Kendall's $\tau$ = 0.8920), evidence the reported feature-importance
 findings reflect the data rather than one fitted model. SHAP and LIME
-diverge sharply for the winning model ($\tau \approx -0.01$), consistent
-with LIME's own measured re-run instability (top-5 seed stability
-0.3743) rather than a clear attribution to either explainer's
-disagreement with the model.
+diverge sharply for the winning model ($\tau \approx -0.01$); LIME's own
+measured re-run instability (top-5 seed stability 0.3743) is sufficient
+to account for this divergence, so it is not read as either explainer
+disagreeing with the model.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -575,12 +575,16 @@ form of cross-partition correlation exists.
 Every one of the 39 features was profiled for its marginal distribution,
 constant-value ratio, and pairwise Spearman correlation with every other
 feature. A feature's discriminative signal between the two classes was
-triangulated with three independent, complementary statistics --- Cliff's
+explored with three independent, complementary statistics --- Cliff's
 delta, single-feature ROC-AUC, and mutual information with the label ---
 because a $k$-nearest-neighbor mutual-information estimator is known to be
 unstable on low-cardinality or near-constant variables, so agreement
-across three differently-biased statistics, rather than any single one, was the
-acceptance criterion for a feature's apparent importance. All three
+across three differently-biased statistics, rather than any single one, guided
+which features warranted closer attention at this exploratory,
+pre-registration stage; these three statistics are a discovery and
+profiling tool, not the formal acceptance criterion itself, which for
+the engineered-feature candidates is the separate, four-threshold
+pre-registered screen defined in Section~\ref{sec:method}-D. All three
 statistics below are computed on the training partition only (never on
 validation or test), consistent with every other exploratory or
 feature-selection decision in this paper.
@@ -1010,6 +1014,8 @@ answering different questions, not a discrepancy.
 \end{figure}
 
 \subsection{Feature Engineering Results}
+\textit{Every score in this subsection is measured on the training or validation
+partition of the deduplicated, split protocol (Section~\ref{sec:method}-A).}
 The univariate screen described in Section~\ref{sec:method}-C, applied to all 39
 original features, agrees closely by two of its three statistics: the
 four strongest single features by direction-free ROC-AUC ---
@@ -1024,8 +1030,6 @@ No single feature's ROC-AUC exceeds 0.70, consistent with this study's
 broader finding (Section~\ref{sec:discussion}-B) that no feature resolves this
 task in isolation.
 
-\textit{Every score in this subsection is measured on the training or validation
-partition of the deduplicated, split protocol (Section~\ref{sec:method}-A).}
 Of six candidate engineered features, two passed
 the pre-registered screen (\texttt{ttl\_deviation}: Cliff's delta = 0.1810,
 MI = 0.0717, $\max|\rho|$ = 0.641 against \texttt{Time\_To\_Live}, constant-ratio =
@@ -1059,9 +1063,15 @@ itself a reported finding.
 Fig.~\ref{fig:f3} shows the class-wise distributions and pairwise
 correlation structure of the most discriminative \textit{original}
 features by univariate Spearman correlation with the label, for context ---
-a screening-stage ranking distinct from the Cliff's-delta effect sizes
-used for the ablation-candidate features above and from the
-SHAP-based importance ranking reported in Section~\ref{sec:results}-G.
+a third, screening-stage ranking, distinct from all of: (i) the
+ROC-AUC/Cliff's-delta/mutual-information ranking opening this
+subsection, itself computed on the same 39 original features but by
+three different statistics than Spearman correlation; (ii) the
+Cliff's-delta effect sizes and their pre-registered thresholds used
+above for the six engineered-feature candidates; and (iii) the
+SHAP-based importance ranking of the winning model reported in
+Section~\ref{sec:results}-G. All four rankings are legitimate, differently-purposed
+views of feature importance and are not expected to agree exactly.
 
 \begin{figure*}[!tbp]
 \centering
@@ -1852,7 +1862,7 @@ interpretation in three of sixteen group-pair comparisons (4 shared
 top-5 SHAP features $\times$ 4 group pairs) --- so this
 robustness claim is reported as partial, not complete, rather than
 assumed from the ranking-level agreement alone. Section~\ref{sec:method}-F's
-second-seed re-run (Section~\ref{sec:results}-D, \ref{sec:results}-E) directly
+second-seed re-run (Section~\ref{sec:results}-E, Table~\ref{tab:seedrobust}) directly
 checks --- rather than merely asserts --- whether the search's own conclusion
 is sensitive to the sampler's seed. LIME's aggregate feature ranking
 is an average of per-instance local surrogate coefficients with no
@@ -1950,6 +1960,7 @@ non-identical, session-correlated flow leakage.
 \clearpage
 \appendices
 \section{Hyperparameter Search Space and Final Configurations}\label{app:hp}
+\FloatBarrier
 Table~\ref{tab:searchspace} lists the Optuna TPE search space
 searched for each of the four tree-ensemble families (Section~\ref{sec:method}-F);
 every distribution and bound below is read directly from the search
@@ -1962,7 +1973,7 @@ fixed control for logistic regression and the MLP (Section~\ref{sec:method}-F), 
 because Section~\ref{sec:results}-E directly compares the two, LightGBM's own
 hand-picked configuration alongside its search-found one.
 
-\begin{table*}[!tbp]
+\begin{table*}[!h]
 \centering
 \caption{Optuna TPE Search Space, Four Tree-Ensemble Families (40 Trials, 3-Fold CV, Seed=42/43)}
 \label{tab:searchspace}
@@ -2017,7 +2028,7 @@ analogue under the other three families' default growth strategies
 \end{table*}
 
 \FloatBarrier
-\begin{table*}[!tbp]
+\begin{table*}[!ht]
 \centering
 \caption{Final Model Configurations (Parameters and Decision Threshold) for Every Model Reported in This Paper}
 \label{tab:finalconfigs}
