@@ -262,6 +262,11 @@ def fig09_10_shap(winner):
     for ax, feat in zip(axes, top2):
         shap.dependence_plot(feat, shap_vals, X_unified, feature_names=feature_cols, ax=ax, show=False)
         ax.tick_params(labelsize=6)
+        # shap's default ylabel template ("SHAP value for\n%s") hardcodes a
+        # line break that wraps onto two lines in this narrow, two-panel
+        # layout; override with a single-line label at a size that fits the
+        # panel's vertical extent.
+        ax.set_ylabel(f"SHAP value for {feat}", fontsize=9)
     fig2.tight_layout()
     save_both(fig2, str(FIGURES_DIR / "fig10_shap_dependence"))
     plt.close(fig2)
@@ -371,7 +376,7 @@ def fig14_hpo_robustness():
     pad = (y_hi - y_lo) * 0.08 or 0.0008
     ax.set_ylim(y_lo - pad, y_hi + pad)
     ax.set_ylabel("Best CV F1 (equal-budget search)")
-    ax.legend(frameon=False, fontsize=6, loc="lower right")
+    ax.legend(loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False, fontsize=6)
     fig.tight_layout()
     save_both(fig, str(FIGURES_DIR / "fig14_hpo_robustness"))
     plt.close(fig)
