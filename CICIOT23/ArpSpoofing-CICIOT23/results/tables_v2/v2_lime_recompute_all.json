@@ -1,0 +1,72 @@
+{
+  "n_ornek": 1000,
+  "num_samples": 500,
+  "toplulastirma": "as_map (oznitelik indeksi) -- hicbir terim dusmez",
+  "kararlilik_nihai": {
+    "ort": 0.40584307992202723,
+    "sd": 0.04496141677932132
+  },
+  "kararlilik_el_secilmis": {
+    "ort": 0.36930033416875524,
+    "sd": 0.03402425927579701
+  },
+  "shap_lime": {
+    "tau": 0.10733943348003247,
+    "p": 0.33865789358052534,
+    "agirlikli_tau": 0.31171715737388056,
+    "top10_jaccard": 0.17647058823529413,
+    "top15_jaccard": 0.25
+  },
+  "lime_konfig": {
+    "tau": 0.8248974008207934,
+    "p": 2.628164659601719e-13,
+    "agirlikli_tau": 0.904609999293734
+  },
+  "lime_ilk15_nihai": [
+    "SSH",
+    "Min",
+    "Max",
+    "ece_flag_number",
+    "cwr_flag_number",
+    "DHCP",
+    "rst_count",
+    "IGMP",
+    "rst_flag_number",
+    "IAT",
+    "ICMP",
+    "HTTPS",
+    "fin_count",
+    "Header_Length",
+    "fin_flag_number"
+  ],
+  "shap_ilk15": [
+    "Max",
+    "Min",
+    "IAT",
+    "Time_To_Live",
+    "HTTPS",
+    "HTTP",
+    "Tot sum",
+    "AVG",
+    "psh_flag_number",
+    "Std",
+    "SSH",
+    "Header_Length",
+    "Rate",
+    "ARP",
+    "Tot size"
+  ],
+  "ortak_ilk15": [
+    "HTTPS",
+    "Header_Length",
+    "IAT",
+    "Max",
+    "Min",
+    "SSH"
+  ],
+  "ortak_ilk10": [
+    "IAT",
+    "Max",
+    "Min"
+  ]
+}

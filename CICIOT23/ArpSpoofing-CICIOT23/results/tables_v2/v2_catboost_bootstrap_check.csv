@@ -1,0 +1,3 @@
+varyant,fiili_bootstrap_type,test_f1,test_pr_auc,test_roc_auc,f1_fark_vs_MVS
+MVS (raporlanan nihai),MVS,0.9165480288872208,0.9597426836062972,0.9776860205667169,0.0
+Bernoulli (aramanin kullandigi),Bernoulli,0.915816986698411,0.9598469784966216,0.9778128632689862,-0.0007310421888097052

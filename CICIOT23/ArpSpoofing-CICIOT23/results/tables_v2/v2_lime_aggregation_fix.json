@@ -1,0 +1,80 @@
+{
+  "n_ornek": 1000,
+  "num_samples": 500,
+  "dusen_terim": 9629,
+  "toplam_terim": 39000,
+  "dusen_oran": 0.2468974358974359,
+  "iki_toplulastirma_tau": 0.8331053351573187,
+  "hatali_as_list": {
+    "shap_lime_tau": -0.004076181018229081,
+    "shap_lime_p": 0.9710152795369952,
+    "shap_lime_agirlikli_tau": 0.21555204471646905,
+    "top10_jaccard": 0.1111111111111111,
+    "top15_jaccard": 0.1111111111111111,
+    "ilk10": [
+      "SSH",
+      "Min",
+      "Max",
+      "ece_flag_number",
+      "cwr_flag_number",
+      "DHCP",
+      "rst_count",
+      "IGMP",
+      "rst_flag_number",
+      "ICMP"
+    ],
+    "ilk15": [
+      "SSH",
+      "Min",
+      "Max",
+      "ece_flag_number",
+      "cwr_flag_number",
+      "DHCP",
+      "rst_count",
+      "IGMP",
+      "rst_flag_number",
+      "ICMP",
+      "fin_count",
+      "fin_flag_number",
+      "syn_flag_number",
+      "syn_count",
+      "IRC"
+    ]
+  },
+  "dogru_as_map": {
+    "shap_lime_tau": 0.10733943348003247,
+    "shap_lime_p": 0.33865789358052534,
+    "shap_lime_agirlikli_tau": 0.31171715737388056,
+    "top10_jaccard": 0.17647058823529413,
+    "top15_jaccard": 0.25,
+    "ilk10": [
+      "SSH",
+      "Min",
+      "Max",
+      "ece_flag_number",
+      "cwr_flag_number",
+      "DHCP",
+      "rst_count",
+      "IGMP",
+      "rst_flag_number",
+      "IAT"
+    ],
+    "ilk15": [
+      "SSH",
+      "Min",
+      "Max",
+      "ece_flag_number",
+      "cwr_flag_number",
+      "DHCP",
+      "rst_count",
+      "IGMP",
+      "rst_flag_number",
+      "IAT",
+      "ICMP",
+      "HTTPS",
+      "fin_count",
+      "Header_Length",
+      "fin_flag_number"
+    ]
+  }
+}

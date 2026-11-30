@@ -1,0 +1,48 @@
+{
+  "n_ornek": 1000,
+  "feature_perturbation": "tree_path_dependent",
+  "rf_ilk10": [
+    "Max",
+    "Min",
+    "IAT",
+    "Time_To_Live",
+    "AVG",
+    "Rate",
+    "Tot size",
+    "Tot sum",
+    "HTTPS",
+    "psh_flag_number"
+  ],
+  "rf_vs_LightGBM": {
+    "tau": 0.7870198746357405,
+    "p": 1.891337348526203e-12,
+    "agirlikli_tau": 0.8689488604052154,
+    "top10_jaccard": 0.6666666666666666,
+    "ortak_ilk10": [
+      "AVG",
+      "HTTPS",
+      "IAT",
+      "Max",
+      "Min",
+      "Time_To_Live",
+      "Tot sum",
+      "psh_flag_number"
+    ]
+  },
+  "rf_vs_XGBoost": {
+    "tau": 0.8357015163657864,
+    "p": 7.55347610805424e-14,
+    "agirlikli_tau": 0.9002309658990084,
+    "top10_jaccard": 0.6666666666666666,
+    "ortak_ilk10": [
+      "AVG",
+      "HTTPS",
+      "IAT",
+      "Max",
+      "Min",
+      "Rate",
+      "Time_To_Live",
+      "psh_flag_number"
+    ]
+  }
+}

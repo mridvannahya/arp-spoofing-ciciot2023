@@ -1,3 +1,5 @@
 ,deger
-ortalama_jaccard_kararliligi,0.3743178780284043
-std,0.08166164792298927
+ortalama_jaccard_kararliligi,0.40584307992202723
+std_jaccard_kararliligi,0.04496141677932132
+n_ornek,30.0
+n_tohum,20.0

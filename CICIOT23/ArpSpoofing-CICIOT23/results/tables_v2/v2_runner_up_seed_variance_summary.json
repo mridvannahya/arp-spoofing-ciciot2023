@@ -1,0 +1,17 @@
+{
+  "kazanan": "LightGBM",
+  "ikinci": "XGBoost",
+  "n_tohum": 20,
+  "kazanan_f1_ort": 0.9190431198983255,
+  "kazanan_f1_sd": 0.0002789673695875866,
+  "ikinci_f1_ort": 0.9183334334364892,
+  "ikinci_f1_sd": 0.00029765611835903713,
+  "eslestirilmis_fark_ort": 0.0007096864618364951,
+  "eslestirilmis_fark_sd": 0.0004441822644746185,
+  "eslestirilmis_fark_p2.5": -4.817488237523928e-07,
+  "eslestirilmis_fark_p97.5": 0.0015389434300404395,
+  "farkin_sifirdan_buyuk_oldugu_tohum_sayisi": 19,
+  "bagimsizlik_varsayimli_birlesik_sd": 0.00040794847479943625,
+  "oran_eslestirilmis_sd_ile": 1.5977370520993597,
+  "oran_birlesik_sd_ile": 1.7396472978245727
+}

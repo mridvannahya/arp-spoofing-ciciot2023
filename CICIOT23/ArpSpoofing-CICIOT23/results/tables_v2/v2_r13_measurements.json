@@ -1,0 +1,64 @@
+{
+  "gecikme": {
+    "lgbm_ham_ms": 7.148,
+    "xgb_ham_ms": 5.364,
+    "throughput_orani": 1.3325876211782253,
+    "throughput_yuzde_fazla": 33.25876211782253,
+    "sure_yuzde_az": 24.958030218242865,
+    "yuvarlanmis_throughput_yuzde": 33.395522388059696,
+    "yuvarlanmis_sure_yuzde_az": 25.034965034965033
+  },
+  "taus": {
+    "shap_konfig": {
+      "n": 39,
+      "tau": 0.7651821862348178,
+      "tau_p": 6.937981082786122e-12,
+      "tau_beklenen": 0.7652,
+      "tau_uyuyor": true,
+      "agirlikli_tau": 0.8882581606829383
+    },
+    "lime_konfig": {
+      "n": 39,
+      "tau": 0.8515519568151148,
+      "tau_p": 2.2912772883106244e-14,
+      "tau_beklenen": 0.8516,
+      "tau_uyuyor": true,
+      "agirlikli_tau": 0.8638011307736734
+    },
+    "weightedtau_p_var_mi": false,
+    "weightedtau_pvalue_ham": null
+  },
+  "catboost": {
+    "mvs_f1": 0.9165480288872208,
+    "bernoulli_f1": 0.915816986698411,
+    "lgbm_f1_nokta": 0.9190082403659032,
+    "nokta_fark_mvs": 0.0024602114786824725,
+    "nokta_fark_bernoulli": 0.0031912536674921776
+  },
+  "oran160": {
+    "oran": 1.5977370520993033,
+    "phi_eksi_oran": 0.05505075451820459,
+    "phi_eksi_160": 0.054799291699557974,
+    "gozlenen_ters_donme": 1,
+    "n_tohum": 20,
+    "gozlenen_oran": 0.05
+  },
+  "mlp": {
+    "n_iter_": 41,
+    "max_iter": 150,
+    "early_stopping": true,
+    "n_iter_no_change": 10,
+    "tol": 0.0001,
+    "best_validation_score": 0.9602365836453416,
+    "erken_durdu": true
+  },
+  "lr_robust": {
+    "yakinsadi": true,
+    "n_iter": 4045,
+    "esik": 0.31999999999999995,
+    "val_f1": 0.48113874287733555,
+    "test_f1": 0.4856194080072372,
+    "olcekleme": "robust",
+    "solver": "saga"
+  }
+}
