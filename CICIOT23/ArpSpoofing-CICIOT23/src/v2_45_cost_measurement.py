@@ -31,5 +31,5 @@ for m,f in files.items():
 import platform, sklearn, lightgbm, xgboost, catboost
 out["env"]={"cpu_count":os.cpu_count(),"platform":platform.platform(),"python":platform.python_version(),
  "sklearn":sklearn.__version__,"lightgbm":lightgbm.__version__,"xgboost":xgboost.__version__,"catboost":catboost.__version__,
- "cpu":open("/proc/cpuinfo").read().split("model name")[1].split("\n")[0].strip(": ") if os.path.exists("/proc/cpuinfo") else ""}
+ "processor":platform.processor(),"machine":platform.machine(),"cpu":open("/proc/cpuinfo").read().split("model name")[1].split("\n")[0].strip(": ") if os.path.exists("/proc/cpuinfo") else ""}
 json.dump(out,open(OUT+"/s3_cost.json","w"),indent=1); print(out["env"])

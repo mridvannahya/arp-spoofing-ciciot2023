@@ -5,7 +5,10 @@ import json, numpy as np, pandas as pd
 from scipy.stats import kendalltau, weightedtau
 from v2_42_revision_common import *
 fc=[c for c in pd.read_csv(D+"/validation.csv",nrows=1).columns if c not in ("multiclass_label","binary_label")]
-sv=np.concatenate([np.load(OUT+"/rf_shap_part0_2.npy"),np.load(OUT+"/rf_shap_part1_2.npy")])
+import glob, re
+parts=sorted(glob.glob(OUT+"/rf_shap_part*_*.npy"),key=lambda p:int(re.search(r"part(\d+)_",p).group(1)))
+parts=[p for p in parts if not p.endswith("_lim.npy")]
+sv=np.concatenate([np.load(p) for p in parts])
 assert sv.shape==(1000,39)
 imp=np.abs(sv).mean(0); rf_rank=pd.Series(imp,index=fc).rank(ascending=False)
 pd.DataFrame({"feature":fc,"mean_abs_shap":imp,"rank":rf_rank.values}).sort_values("rank").to_csv(OUT+"/shap_importance_RandomForest_hand.csv",index=False)
