@@ -1,0 +1,44 @@
+{
+ "started": "2026-12-04 16:36:24",
+ "python": "C:\\Users\\MRN20\\OneDrive\\Masa\u00fcst\u00fc\\AISC\\.venv\\Scripts\\python.exe",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "steps": [
+  {
+   "step": "43_rf_refit",
+   "rc": 0,
+   "seconds": 140.5
+  },
+  {
+   "step": "44_eval",
+   "rc": 0,
+   "seconds": 58.8
+  },
+  {
+   "step": "45_cost",
+   "rc": 0,
+   "seconds": 74.6
+  },
+  {
+   "step": "46_rf_shap",
+   "rc": 0,
+   "seconds": 1242.8
+  },
+  {
+   "step": "46b_merge",
+   "rc": 0,
+   "seconds": 2.1
+  },
+  {
+   "step": "48_rf_prauc",
+   "rc": 0,
+   "seconds": 1132.8
+  },
+  {
+   "step": "47_lime_fidelity",
+   "rc": 0,
+   "seconds": 34.2
+  }
+ ],
+ "finished": "2026-12-04 17:21:10",
+ "done": true
+}
