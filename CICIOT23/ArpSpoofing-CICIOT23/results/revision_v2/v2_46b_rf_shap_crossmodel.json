@@ -1,0 +1,85 @@
+{
+ "rf_top15": [
+  "Max",
+  "Min",
+  "IAT",
+  "Time_To_Live",
+  "Rate",
+  "AVG",
+  "Tot size",
+  "psh_flag_number",
+  "Tot sum",
+  "HTTPS",
+  "Std",
+  "Variance",
+  "Header_Length",
+  "HTTP",
+  "TCP"
+ ],
+ "rf_vs_LightGBM": {
+  "tau": 0.7805538578815677,
+  "p": 2.7002287685910016e-12,
+  "agirlikli_tau": 0.8576191201527031,
+  "top10_jaccard": 0.6666666666666666,
+  "shared_top10": [
+   "AVG",
+   "HTTPS",
+   "IAT",
+   "Max",
+   "Min",
+   "Time_To_Live",
+   "Tot sum",
+   "psh_flag_number"
+  ]
+ },
+ "LightGBM_top15": [
+  "Max",
+  "Min",
+  "IAT",
+  "Time_To_Live",
+  "HTTPS",
+  "HTTP",
+  "Tot sum",
+  "AVG",
+  "psh_flag_number",
+  "Std",
+  "SSH",
+  "Header_Length",
+  "Rate",
+  "ARP",
+  "Tot size"
+ ],
+ "rf_vs_XGBoost": {
+  "tau": 0.8291696690991048,
+  "p": 1.1023259076817715e-13,
+  "agirlikli_tau": 0.8957099540283915,
+  "top10_jaccard": 0.6666666666666666,
+  "shared_top10": [
+   "AVG",
+   "HTTPS",
+   "IAT",
+   "Max",
+   "Min",
+   "Rate",
+   "Time_To_Live",
+   "psh_flag_number"
+  ]
+ },
+ "XGBoost_top15": [
+  "Max",
+  "Min",
+  "IAT",
+  "Time_To_Live",
+  "HTTPS",
+  "AVG",
+  "Std",
+  "Rate",
+  "psh_flag_number",
+  "Header_Length",
+  "HTTP",
+  "Tot sum",
+  "ARP",
+  "Tot size",
+  "ack_flag_number"
+ ]
+}
