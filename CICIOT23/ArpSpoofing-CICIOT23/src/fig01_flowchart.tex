@@ -32,20 +32,20 @@
 \draw[ar, dashed] (dedup.north) -- (abl.south);
 
 % ---------------- Partitions ----------------
-\node[part] (tr) at ( 28, -22) {\textbf{Training}\\921,446};
+\node[part] (tr) at ( 26, -22) {\textbf{Training}\\921,446};
 \node[part] (va) at ( 88, -22) {\textbf{Validation}\\197,453};
 \node[part] (te) at (148, -22) {\textbf{Test}\\197,453};
 \draw[line width=.5pt, draw=black!80] (split.south) -- (114,-11) ;
-\draw[line width=.5pt, draw=black!80] (28,-11) -- (148,-11);
-\foreach \x/\n in {28/tr, 88/va, 148/te} \draw[ar] (\x,-11) -- (\n.north);
+\draw[line width=.5pt, draw=black!80] (26,-11) -- (148,-11);
+\foreach \x/\n in {26/tr, 88/va, 148/te} \draw[ar] (\x,-11) -- (\n.north);
 
 % ---------------- Model development and selection ----------------
-\node[list=44mm] (tune) at (28,-45) {\textbf{Training partition}\\[1pt]
+\node[list=43mm] (tune) at (26,-45) {\textbf{Training partition}\\[1pt]
   $\bullet$ Robust scaler fitted here only\\
   $\bullet$ RF, XGBoost, LightGBM, CatBoost\\
   $\bullet$ Matched-trial TPE search:\\\phantom{$\bullet$} 40 trials per family, shared 3-fold CV\\
   $\bullet$ Search repeated with seed 43};
-\node[list=44mm] (sel) at (88,-45) {\textbf{Validation partition}\\[1pt]
+\node[list=42mm] (sel) at (88,-45) {\textbf{Validation partition}\\[1pt]
   $\bullet$ Scaling, imbalance, feature ablation\\
   $\bullet$ Same rule for every family:\\\phantom{$\bullet$} search-found vs.\ hand-picked\\\phantom{$\bullet$} (paired bootstrap of F1)\\
   $\bullet$ F1-optimal threshold; final model};
@@ -66,7 +66,7 @@
   $\bullet$ SHAP of XGBoost and Random Forest (cross-model agreement)\\
   $\bullet$ Error-pattern analysis of the validation predictions};
 \node[box=30mm] (rep) at (148,-74) {\textbf{Reported results}\\performance, uncertainty, cost and explanations};
-\draw[ar] (sel.south) -- (88,-65.2);
+\draw[ar] (sel.south) -- (sel.south |- xai.north);
 \draw[ar] (eval.south) -- (rep.north);
 \draw[ar] (xai.east) -- (rep.west);
 
