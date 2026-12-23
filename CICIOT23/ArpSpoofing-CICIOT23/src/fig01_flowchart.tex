@@ -1,0 +1,79 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\begin{document}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{tikzpicture}[
+  x=1mm, y=1mm, font=\scriptsize, >={Stealth[length=1.6mm,width=1.2mm]},
+  box/.style   = {rectangle, draw=black!80, fill=white, rounded corners=1pt,
+                  text width=#1, minimum height=10mm, align=center, inner sep=1.6pt, line width=.45pt},
+  box/.default = 21mm,
+  part/.style  = {cylinder, shape border rotate=90, aspect=0.16, draw=black!80, fill=white,
+                  text width=17mm, minimum height=9mm, align=center, inner sep=1.4pt, line width=.45pt},
+  list/.style  = {rectangle, draw=black!80, fill=white, rounded corners=1pt,
+                  text width=#1, align=left, inner sep=2.2pt, line width=.45pt},
+  side/.style  = {rectangle, draw=black!60, dashed, fill=white, rounded corners=1pt,
+                  text width=#1, align=center, inner sep=1.6pt, line width=.45pt},
+  lane/.style  = {font=\scriptsize\bfseries, text=black!70, align=right, text width=15mm, anchor=east},
+  ar/.style    = {->, line width=.5pt, draw=black!80},
+  lab/.style   = {font=\scriptsize\itshape, text=black!70, inner sep=1pt},
+]
+% ---------------- Data preparation ----------------
+\node[box=24mm] (wf)    at ( 14, 0) {\textbf{Working file}\\CICIoT2023, 45,019,243 records\\SHA-256 verified};
+\node[box=30mm] (sub)   at ( 47, 0) {\textbf{Binary subset}\\benign + MITM-ArpSpoofing;\\records with missing\\values dropped ($-$78)};
+\node[box=27mm] (dedup) at ( 82, 0) {\textbf{Pre-split deduplication}\\39 features + label\\($-$29,412)};
+\node[box=24mm] (split) at (114, 0) {\textbf{Stratified split}\\70/15/15, seed 42\\1,316,352 records};
+\node[box=27mm] (ovl)   at (146, 0) {\textbf{Exact-overlap check}\\0 shared feature-and-label\\vectors between partitions};
+\foreach \a/\b in {wf/sub, sub/dedup, dedup/split, split/ovl} \draw[ar] (\a) -- (\b);
+\node[side=58mm] (abl) at (82, 17) {\textbf{Deduplication-protocol ablation}: before / none / after the split;\\same configuration and threshold; no selection};
+\draw[ar, dashed] (dedup.north) -- (abl.south);
+
+% ---------------- Partitions ----------------
+\node[part] (tr) at ( 28, -22) {\textbf{Training}\\921,446};
+\node[part] (va) at ( 88, -22) {\textbf{Validation}\\197,453};
+\node[part] (te) at (148, -22) {\textbf{Test}\\197,453};
+\draw[line width=.5pt, draw=black!80] (split.south) -- (114,-11) ;
+\draw[line width=.5pt, draw=black!80] (28,-11) -- (148,-11);
+\foreach \x/\n in {28/tr, 88/va, 148/te} \draw[ar] (\x,-11) -- (\n.north);
+
+% ---------------- Model development and selection ----------------
+\node[list=44mm] (tune) at (28,-45) {\textbf{Training partition}\\[1pt]
+  $\bullet$ Robust scaler fitted here only\\
+  $\bullet$ RF, XGBoost, LightGBM, CatBoost\\
+  $\bullet$ Matched-trial TPE search:\\\phantom{$\bullet$} 40 trials per family, shared 3-fold CV\\
+  $\bullet$ Search repeated with seed 43};
+\node[list=44mm] (sel) at (88,-45) {\textbf{Validation partition}\\[1pt]
+  $\bullet$ Scaling, imbalance, feature ablation\\
+  $\bullet$ Same rule for every family:\\\phantom{$\bullet$} search-found vs.\ hand-picked\\\phantom{$\bullet$} (paired bootstrap of F1)\\
+  $\bullet$ F1-optimal threshold; final model};
+\node[list=40mm] (eval) at (148,-45) {\textbf{Test partition}\\[1pt]
+  $\bullet$ Frozen configurations and\\\phantom{$\bullet$} thresholds, evaluated once\\
+  $\bullet$ Paired bootstrap, 95\% CI\\
+  $\bullet$ 20-seed retraining (secondary)\\
+  $\bullet$ Classification and cost metrics};
+\draw[ar] (tr.south) -- (tune.north);
+\draw[ar] (va.south) -- (sel.north);
+\draw[ar] (te.south) -- (eval.north);
+\draw[ar] (tune.east) -- node[lab, above]{candidate} node[lab, below]{configurations} (sel.west);
+\draw[ar] (sel.east) -- node[lab, above]{frozen} node[lab, below]{models} (eval.west);
+
+% ---------------- Explainability ----------------
+\node[list=104mm] (xai) at (58,-74) {\textbf{Explainability on a validation sample} ($n$ = 1,000)\\[1pt]
+  $\bullet$ TreeSHAP of the selected model \quad $\bullet$ LIME with a 20-seed stability analysis\\
+  $\bullet$ SHAP of XGBoost and Random Forest (cross-model agreement)\\
+  $\bullet$ Error-pattern analysis of the validation predictions};
+\node[box=30mm] (rep) at (148,-74) {\textbf{Reported results}\\performance, uncertainty, cost and explanations};
+\draw[ar] (sel.south) -- (88,-65.2);
+\draw[ar] (eval.south) -- (rep.north);
+\draw[ar] (xai.east) -- (rep.west);
+
+% ---------------- lane labels ----------------
+\node[lane] at (1,   0) {Data\\preparation};
+\node[lane] at (1, -22) {Partitions};
+\node[lane] at (1, -45) {Model\\development};
+\node[lane] at (1, -74) {Explain-\\ability};
+\end{tikzpicture}
+\end{document}
