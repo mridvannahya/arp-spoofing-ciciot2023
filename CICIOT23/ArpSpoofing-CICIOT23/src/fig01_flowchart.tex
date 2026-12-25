@@ -29,7 +29,7 @@
 \node[box=27mm] (ovl)   at (146, 0) {\textbf{Exact-overlap check}\\0 shared feature-and-label\\vectors between partitions};
 \foreach \a/\b in {wf/sub, sub/dedup, dedup/split, split/ovl} \draw[ar] (\a) -- (\b);
 \node[side=58mm] (abl) at (82, 17) {\textbf{Deduplication-protocol ablation}: before / none / after the split;\\same configuration and threshold; no selection};
-\draw[ar, dashed] (dedup.north) -- (abl.south);
+\draw[ar, dashed] (sub.north) |- (abl.west);
 
 % ---------------- Partitions ----------------
 \node[part] (tr) at ( 26, -22) {\textbf{Training}\\921,446};
