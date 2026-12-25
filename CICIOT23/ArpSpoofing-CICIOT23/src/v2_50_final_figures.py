@@ -323,9 +323,10 @@ def threshold_curve(va):
     print(f"  threshold curve: max F1 {f1[:-1].max():.4f} at {th[f1[:-1].argmax()]:.4f}", flush=True)
     fig, ax = plt.subplots(figsize=(0.5 * SUPP_W, 2.4))
     ax.plot(th, f1[:-1], color=B_C, lw=1.2)
-    ax.axvline(0.4307, color=A_C, ls="--", lw=1.0, label="selected threshold (0.4307)")
+    ax.axvline(0.4307, color=A_C, ls="--", lw=1.0)
+    ax.text(0.455, 0.30, "selected threshold\n(0.4307)", color=A_C, fontsize=7.5, ha="left", va="center")
     ax.set_xlabel("Decision threshold"); ax.set_ylabel("F1 (validation)")
-    ax.legend(frameon=False, loc="lower center"); ax.grid(True, color="#e5e5e5", lw=0.4); ax.set_axisbelow(True)
+    ax.grid(True, color="#e5e5e5", lw=0.4); ax.set_axisbelow(True)
     fig.tight_layout(); save(fig, "figS06_threshold_curve")
 
 def confusion():
